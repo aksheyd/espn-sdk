@@ -348,7 +348,7 @@ dependencies = [
 
 [[package]]
 name = "espn_sdk"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "reqwest",
  "serde",
@@ -365,7 +365,7 @@ dependencies = [
 
 [[package]]
 name = "espn_sdk_node"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "espn_sdk",
  "napi",
@@ -377,7 +377,7 @@ dependencies = [
 
 [[package]]
 name = "espn_sdk_playground"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "axum",
  "dotenvy",
@@ -394,7 +394,7 @@ dependencies = [
 
 [[package]]
 name = "espn_sdk_py"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "espn_sdk",
  "pyo3",

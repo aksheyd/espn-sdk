@@ -203,7 +203,7 @@ jobs:
         with:
           node-version: "24"
           registry-url: "https://registry.npmjs.org"
-      - run: npm install -g "npm@>=11.5.1"
+      - run: npm install -g "npm@>=11.21.3"
       - run: python3 ../../scripts/check_version.py "$TAG" node
       - id: existing
         run: |
@@ -225,4 +225,4 @@ jobs:
           done
       - run: npm pack --dry-run
       - if: steps.existing.outputs.skip == 'false'
-        run: npm publish --provenance --access public
+        run: npm stage publish --provenance --access public

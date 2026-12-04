@@ -36,6 +36,8 @@ Before the first tag, and after any change to the build setup, run the workflow 
 
 Only a plain `vX.Y.Z` tag publishes. Pre-release tags such as `v1.0.0-rc.1` are rejected. Each publish job fails when the tag differs from its package's version, and no publish job starts until every build passes.
 
+5. crates.io and PyPI publish directly. npm stages the package with `npm stage publish`, so it is not public yet. Approve it on npmjs.com under the package's staged versions, or run `npm stage list espn-sdk` and `npm stage approve <stage-id>`, which asks for 2FA.
+
 ## When a job fails
 
 Re-run only the failed jobs from the workflow run page. Each publish job skips a version that its registry already has, so a re-run finishes the registries that were missed and leaves the others alone.

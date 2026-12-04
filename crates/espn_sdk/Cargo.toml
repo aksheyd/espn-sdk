@@ -1,6 +1,6 @@
 [package]
 name = "espn_sdk"
-version = "0.1.0"
+version = "0.1.1"
 edition = "2021"
 license = "MIT"
 description = "Unofficial ESPN Fantasy Football SDK: typed reads of ESPN's fantasy football web APIs. Not affiliated with ESPN."
