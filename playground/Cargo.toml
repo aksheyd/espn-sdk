@@ -1,0 +1,24 @@
+[package]
+name = "espn_sdk_playground"
+version = "0.1.0"
+edition = "2021"
+publish = false
+license = "MIT"
+description = "Local docs, route map, and live playground for espn_sdk"
+
+[dependencies]
+axum = "0.8"
+dotenvy = "0.15"
+espn_sdk = { path = "../crates/espn_sdk" }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+tokio = { version = "1", features = ["macros", "rt-multi-thread", "net", "signal"] }
+tower-http = { version = "0.6", features = ["fs"] }
+
+[build-dependencies]
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+serde_yaml = "0.9"
+quote = "1"
+syn = { version = "2", features = ["full", "parsing"] }
+walkdir = "2"

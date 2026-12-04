@@ -1,0 +1,3 @@
+[workspace]
+members = ["crates/espn_sdk", "crates/espn_sdk_py", "crates/espn_sdk_node", "playground"]
+resolver = "2"

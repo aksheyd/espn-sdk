@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>espn_sdk</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="top">
+    <div class="top-brand">
+      <span class="mark" aria-hidden="true"></span>
+      <div>
+        <h1>espn_sdk</h1>
+        <p class="sub">Local docs and playground. Cookies stay on this machine.</p>
+      </div>
+    </div>
+    <div class="session" id="session" aria-live="polite">
+      <span class="pill" id="auth-pill">auth</span>
+      <span class="meta" id="session-meta"></span>
+    </div>
+  </header>
+
+  <div class="shell">
+    <aside class="side">
+      <div class="tabs" role="tablist" aria-label="Sections">
+        <button type="button" role="tab" id="tab-methods" aria-selected="true" aria-controls="panel-methods">Methods</button>
+        <button type="button" role="tab" id="tab-routes" aria-selected="false" aria-controls="panel-routes">Routes</button>
+        <button type="button" role="tab" id="tab-models" aria-selected="false" aria-controls="panel-models">Models</button>
+        <button type="button" role="tab" id="tab-ids" aria-selected="false" aria-controls="panel-ids">Ids</button>
+      </div>
+      <div class="search-wrap">
+        <label class="sr" for="search">Filter</label>
+        <input id="search" type="search" placeholder="Filter" autocomplete="off">
+      </div>
+      <nav class="nav-body" id="nav-body" aria-label="Catalog"></nav>
+    </aside>
+
+    <main id="main">
+      <section class="panel" id="panel-methods" role="tabpanel" aria-labelledby="tab-methods">
+        <div class="method-head" id="method-head"></div>
+        <form class="run" id="run-form" hidden>
+          <div class="fields" id="fields"></div>
+          <div class="run-row">
+            <button type="submit" class="primary" id="run-btn">Run</button>
+            <span class="hint" id="run-hint"></span>
+          </div>
+        </form>
+        <div class="result" id="result" hidden>
+          <div class="result-head">
+            <div class="result-tabs" role="tablist" aria-label="Result">
+              <button type="button" id="res-summary" aria-selected="true">Summary</button>
+              <button type="button" id="res-raw" aria-selected="false">Raw ESPN JSON</button>
+            </div>
+            <span class="meta" id="result-meta"></span>
+          </div>
+          <pre class="json" id="result-body" tabindex="0"></pre>
+        </div>
+        <p class="empty" id="method-empty">Pick a method.</p>
+      </section>
+
+      <section class="panel" id="panel-routes" role="tabpanel" aria-labelledby="tab-routes" hidden>
+        <h2>Hosts and paths</h2>
+        <p class="lead">Values come from <code>data/http.yaml</code> and <code>data/urls.yaml</code>. The client fills <code>{season}</code> and <code>{league_id}</code>.</p>
+        <div id="routes-body"></div>
+      </section>
+
+      <section class="panel" id="panel-models" role="tabpanel" aria-labelledby="tab-models" hidden>
+        <h2>Types</h2>
+        <p class="lead">Public structs and enums in <code>src/payload</code>, <code>src/models</code>, and the id modules. Unknown ESPN keys live in <code>extras</code>.</p>
+        <div id="models-body"></div>
+      </section>
+
+      <section class="panel" id="panel-ids" role="tabpanel" aria-labelledby="tab-ids" hidden>
+        <h2>Id tables</h2>
+        <p class="lead">Generated at compile time from <code>data/*.yaml</code>. An unknown id becomes <code>Unknown(id)</code>.</p>
+        <div id="ids-body"></div>
+      </section>
+    </main>
+  </div>
+  <script src="/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,13 @@
+{
+  "fake_league_id": 123456,
+  "fake_guid_prefix": "00000000-0000-0000-0000-",
+  "league_name": "Example League",
+  "logo": "https://example.invalid/logo.png",
+  "message": "message text",
+  "author": "member",
+  "member_prefix": "member",
+  "team_name_prefix": "Team ",
+  "team_abbrev_prefix": "T",
+  "team_location": "Team",
+  "division_prefix": "Division "
+}

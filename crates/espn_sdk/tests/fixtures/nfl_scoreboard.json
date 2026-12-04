@@ -1,0 +1,607 @@
+{
+  "events": [
+    {
+      "id": "401772947",
+      "competitionId": "401772947",
+      "uid": "s:20~l:28~e:401772947~c:401772947",
+      "date": "2025-12-05T01:15:00Z",
+      "timeValid": true,
+      "period": 4,
+      "clock": "0:00",
+      "status": "post",
+      "summary": "Final",
+      "percentComplete": 100,
+      "venue": {
+        "fullName": "Ford Field"
+      },
+      "fullStatus": {
+        "clock": 0.0,
+        "displayClock": "0:00",
+        "period": 4,
+        "type": {
+          "id": "3",
+          "name": "STATUS_FINAL",
+          "state": "post",
+          "completed": true,
+          "description": "Final",
+          "detail": "Final",
+          "shortDetail": "Final"
+        }
+      },
+      "link": "https://www.espn.com/nfl/game/_/gameId/401772947/cowboys-lions",
+      "broadcast": "Prime Video",
+      "fantasySource": {
+        "id": "3",
+        "description": "scrubbed",
+        "state": "full"
+      },
+      "competitors": [
+        {
+          "id": "8",
+          "homeAway": "home",
+          "abbreviation": "DET",
+          "score": 44.0,
+          "winner": true,
+          "record": "8-5",
+          "name": "Lions"
+        },
+        {
+          "id": "6",
+          "homeAway": "away",
+          "abbreviation": "DAL",
+          "score": 30.0,
+          "winner": false,
+          "record": "6-6-1",
+          "name": "Cowboys"
+        }
+      ],
+      "pickcenter": [
+        {
+          "$ref": "http://sports.core.api.espn.pvt/v2/sports/football/leagues/nfl/events/401772947/competitions/401772947/odds/100?lang=en&region=us",
+          "provider": {
+            "id": "100",
+            "name": "DraftKings"
+          },
+          "details": "DET -3.5",
+          "overUnder": 55.5,
+          "spread": -3.5,
+          "overOdds": -110.0,
+          "underOdds": -110.0,
+          "awayTeamOdds": {
+            "favorite": false,
+            "underdog": true,
+            "moneyLine": 154,
+            "spreadOdds": -110.0,
+            "teamId": "6"
+          },
+          "homeTeamOdds": {
+            "favorite": true,
+            "underdog": false,
+            "moneyLine": -185,
+            "spreadOdds": -110.0,
+            "teamId": "8"
+          },
+          "moneylineWinner": false,
+          "spreadWinner": false,
+          "close": {
+            "over": {
+              "value": 1.9,
+              "displayValue": "10/11",
+              "alternateDisplayValue": "-110",
+              "decimal": 1.9,
+              "fraction": "10/11",
+              "american": "-110"
+            },
+            "under": {
+              "value": 1.9,
+              "displayValue": "10/11",
+              "alternateDisplayValue": "-110",
+              "decimal": 1.9,
+              "fraction": "10/11",
+              "american": "-110"
+            },
+            "total": {
+              "alternateDisplayValue": "55.5",
+              "american": "55.5"
+            }
+          },
+          "moneyline": {
+            "displayName": "Moneyline",
+            "shortDisplayName": "ML",
+            "home": {
+              "close": {
+                "odds": "-185"
+              },
+              "open": {
+                "odds": "-218"
+              }
+            },
+            "away": {
+              "close": {
+                "odds": "+154"
+              },
+              "open": {
+                "odds": "+180"
+              }
+            }
+          },
+          "pointSpread": {
+            "displayName": "Spread",
+            "shortDisplayName": "Spread",
+            "home": {
+              "close": {
+                "line": "-3.5",
+                "odds": "-110"
+              },
+              "open": {
+                "line": "-3.5",
+                "odds": "-115"
+              }
+            },
+            "away": {
+              "close": {
+                "line": "+3.5",
+                "odds": "-110"
+              },
+              "open": {
+                "line": "+3.5",
+                "odds": "-105"
+              }
+            }
+          },
+          "total": {
+            "displayName": "Total",
+            "shortDisplayName": "Total",
+            "over": {
+              "close": {
+                "line": "o55.5",
+                "odds": "-110"
+              },
+              "open": {
+                "line": "o54.5",
+                "odds": "-115"
+              }
+            },
+            "under": {
+              "close": {
+                "line": "u55.5",
+                "odds": "-110"
+              },
+              "open": {
+                "line": "u54.5",
+                "odds": "-110"
+              }
+            }
+          },
+          "link": {
+            "text": "See More Odds",
+            "language": "en-US",
+            "rel": [
+              "main",
+              "desktop",
+              "bets"
+            ],
+            "href": "https://sportsbook.draftkings.com",
+            "isExternal": true,
+            "isPremium": false
+          },
+          "header": {
+            "logo": {
+              "dark": "https://a.espncdn.com/i/espnbet/dark/espn-bet-square-off.svg",
+              "light": "https://a.espncdn.com/i/espnbet/espn-bet-square-off.svg",
+              "exclusivesLogoDark": "https://a.espncdn.com/i/espnbet/espn-bet-square-mint.svg",
+              "exclusivesLogoLight": "https://a.espncdn.com/i/espnbet/espn-bet-square-mint.svg"
+            },
+            "text": "Game Odds"
+          },
+          "footer": {
+            "disclaimer": "GAMBLING PROBLEM? CALL 1-800-GAMBLER or 1-800-MY-RESET, (800) 327-5050 or visit gamblinghelplinema.org (MA). Call 877-8-HOPENY/text HOPENY (467369) (NY). Call 888-789-7777/visit ccpg.org (CT), or visit www.mdgamblinghelp.org (MD), 1-800-981-0023 (PR). 21+ and present in most states. (18+ DC/KY/NH/PR/WY). Void in ONT. Eligibility restrictions apply. Terms: draftkings.com/sportsbook. On behalf of Boot Hill Casino (KS). Pass-thru of per wager tax may apply in IL."
+          }
+        }
+      ],
+      "odds": []
+    },
+    {
+      "id": "401772900",
+      "competitionId": "401772900",
+      "uid": "s:20~l:28~e:401772900~c:401772900",
+      "date": "2025-12-07T18:00:00Z",
+      "timeValid": true,
+      "period": 4,
+      "clock": "0:00",
+      "status": "post",
+      "summary": "Final",
+      "percentComplete": 100,
+      "venue": {
+        "fullName": "Mercedes-Benz Stadium"
+      },
+      "fullStatus": {
+        "clock": 0.0,
+        "displayClock": "0:00",
+        "period": 4,
+        "type": {
+          "id": "3",
+          "name": "STATUS_FINAL",
+          "state": "post",
+          "completed": true,
+          "description": "Final",
+          "detail": "Final",
+          "shortDetail": "Final"
+        }
+      },
+      "link": "https://www.espn.com/nfl/game/_/gameId/401772900/seahawks-falcons",
+      "broadcast": "Fox",
+      "fantasySource": {
+        "id": "3",
+        "description": "scrubbed",
+        "state": "full"
+      },
+      "competitors": [
+        {
+          "id": "1",
+          "homeAway": "home",
+          "abbreviation": "ATL",
+          "score": 9.0,
+          "winner": false,
+          "record": "4-9",
+          "name": "Falcons"
+        },
+        {
+          "id": "26",
+          "homeAway": "away",
+          "abbreviation": "SEA",
+          "score": 37.0,
+          "winner": true,
+          "record": "10-3",
+          "name": "Seahawks"
+        }
+      ],
+      "pickcenter": [
+        {
+          "$ref": "http://sports.core.api.espn.pvt/v2/sports/football/leagues/nfl/events/401772900/competitions/401772900/odds/100?lang=en&region=us",
+          "provider": {
+            "id": "100",
+            "name": "DraftKings"
+          },
+          "details": "SEA -7",
+          "overUnder": 44.5,
+          "spread": 7.0,
+          "overOdds": -112.0,
+          "underOdds": -108.0,
+          "awayTeamOdds": {
+            "favorite": true,
+            "underdog": false,
+            "moneyLine": -360,
+            "spreadOdds": 100.0,
+            "teamId": "26"
+          },
+          "homeTeamOdds": {
+            "favorite": false,
+            "underdog": true,
+            "moneyLine": 285,
+            "spreadOdds": -120.0,
+            "teamId": "1"
+          },
+          "moneylineWinner": false,
+          "spreadWinner": false,
+          "close": {
+            "over": {
+              "value": 1.89,
+              "displayValue": "25/28",
+              "alternateDisplayValue": "-112",
+              "decimal": 1.89,
+              "fraction": "25/28",
+              "american": "-112"
+            },
+            "under": {
+              "value": 1.92,
+              "displayValue": "25/27",
+              "alternateDisplayValue": "-108",
+              "decimal": 1.92,
+              "fraction": "25/27",
+              "american": "-108"
+            },
+            "total": {
+              "alternateDisplayValue": "44.5",
+              "american": "44.5"
+            }
+          },
+          "moneyline": {
+            "displayName": "Moneyline",
+            "shortDisplayName": "ML",
+            "home": {
+              "close": {
+                "odds": "+285"
+              },
+              "open": {
+                "odds": "+320"
+              }
+            },
+            "away": {
+              "close": {
+                "odds": "-360"
+              },
+              "open": {
+                "odds": "-425"
+              }
+            }
+          },
+          "pointSpread": {
+            "displayName": "Spread",
+            "shortDisplayName": "Spread",
+            "home": {
+              "close": {
+                "line": "+7",
+                "odds": "-120"
+              },
+              "open": {
+                "line": "+7.5",
+                "odds": "-110"
+              }
+            },
+            "away": {
+              "close": {
+                "line": "-7",
+                "odds": "+100"
+              },
+              "open": {
+                "line": "-7.5",
+                "odds": "-110"
+              }
+            }
+          },
+          "total": {
+            "displayName": "Total",
+            "shortDisplayName": "Total",
+            "over": {
+              "close": {
+                "line": "o44.5",
+                "odds": "-112"
+              },
+              "open": {
+                "line": "o44.5",
+                "odds": "-110"
+              }
+            },
+            "under": {
+              "close": {
+                "line": "u44.5",
+                "odds": "-108"
+              },
+              "open": {
+                "line": "u44.5",
+                "odds": "-110"
+              }
+            }
+          },
+          "link": {
+            "text": "See More Odds",
+            "language": "en-US",
+            "rel": [
+              "main",
+              "desktop",
+              "bets"
+            ],
+            "href": "https://sportsbook.draftkings.com",
+            "isExternal": true,
+            "isPremium": false
+          },
+          "header": {
+            "logo": {
+              "dark": "https://a.espncdn.com/i/espnbet/dark/espn-bet-square-off.svg",
+              "light": "https://a.espncdn.com/i/espnbet/espn-bet-square-off.svg",
+              "exclusivesLogoDark": "https://a.espncdn.com/i/espnbet/espn-bet-square-mint.svg",
+              "exclusivesLogoLight": "https://a.espncdn.com/i/espnbet/espn-bet-square-mint.svg"
+            },
+            "text": "Game Odds"
+          },
+          "footer": {
+            "disclaimer": "GAMBLING PROBLEM? CALL 1-800-GAMBLER or 1-800-MY-RESET, (800) 327-5050 or visit gamblinghelplinema.org (MA). Call 877-8-HOPENY/text HOPENY (467369) (NY). Call 888-789-7777/visit ccpg.org (CT), or visit www.mdgamblinghelp.org (MD), 1-800-981-0023 (PR). 21+ and present in most states. (18+ DC/KY/NH/PR/WY). Void in ONT. Eligibility restrictions apply. Terms: draftkings.com/sportsbook. On behalf of Boot Hill Casino (KS). Pass-thru of per wager tax may apply in IL."
+          }
+        }
+      ],
+      "odds": []
+    },
+    {
+      "id": "401772902",
+      "competitionId": "401772902",
+      "uid": "s:20~l:28~e:401772902~c:401772902",
+      "date": "2025-12-07T18:00:00Z",
+      "timeValid": true,
+      "period": 4,
+      "clock": "0:00",
+      "status": "post",
+      "summary": "Final",
+      "percentComplete": 100,
+      "venue": {
+        "fullName": "Highmark Stadium (Old)"
+      },
+      "fullStatus": {
+        "clock": 0.0,
+        "displayClock": "0:00",
+        "period": 4,
+        "type": {
+          "id": "3",
+          "name": "STATUS_FINAL",
+          "state": "post",
+          "completed": true,
+          "description": "Final",
+          "detail": "Final",
+          "shortDetail": "Final"
+        }
+      },
+      "link": "https://www.espn.com/nfl/game/_/gameId/401772902/bengals-bills",
+      "broadcast": "Fox",
+      "fantasySource": {
+        "id": "3",
+        "description": "scrubbed",
+        "state": "full"
+      },
+      "competitors": [
+        {
+          "id": "2",
+          "homeAway": "home",
+          "abbreviation": "BUF",
+          "score": 39.0,
+          "winner": true,
+          "record": "9-4",
+          "name": "Bills"
+        },
+        {
+          "id": "4",
+          "homeAway": "away",
+          "abbreviation": "CIN",
+          "score": 34.0,
+          "winner": false,
+          "record": "4-9",
+          "name": "Bengals"
+        }
+      ],
+      "pickcenter": [
+        {
+          "$ref": "http://sports.core.api.espn.pvt/v2/sports/football/leagues/nfl/events/401772902/competitions/401772902/odds/100?lang=en&region=us",
+          "provider": {
+            "id": "100",
+            "name": "DraftKings"
+          },
+          "details": "BUF -6",
+          "overUnder": 54.5,
+          "spread": -6.0,
+          "overOdds": -112.0,
+          "underOdds": -108.0,
+          "awayTeamOdds": {
+            "favorite": false,
+            "underdog": true,
+            "moneyLine": 230,
+            "spreadOdds": -108.0,
+            "teamId": "4"
+          },
+          "homeTeamOdds": {
+            "favorite": true,
+            "underdog": false,
+            "moneyLine": -285,
+            "spreadOdds": -112.0,
+            "teamId": "2"
+          },
+          "moneylineWinner": false,
+          "spreadWinner": false,
+          "close": {
+            "over": {
+              "value": 1.89,
+              "displayValue": "25/28",
+              "alternateDisplayValue": "-112",
+              "decimal": 1.89,
+              "fraction": "25/28",
+              "american": "-112"
+            },
+            "under": {
+              "value": 1.92,
+              "displayValue": "25/27",
+              "alternateDisplayValue": "-108",
+              "decimal": 1.92,
+              "fraction": "25/27",
+              "american": "-108"
+            },
+            "total": {
+              "alternateDisplayValue": "54.5",
+              "american": "54.5"
+            }
+          },
+          "moneyline": {
+            "displayName": "Moneyline",
+            "shortDisplayName": "ML",
+            "home": {
+              "close": {
+                "odds": "-285"
+              },
+              "open": {
+                "odds": "-340"
+              }
+            },
+            "away": {
+              "close": {
+                "odds": "+230"
+              },
+              "open": {
+                "odds": "+245"
+              }
+            }
+          },
+          "pointSpread": {
+            "displayName": "Spread",
+            "shortDisplayName": "Spread",
+            "home": {
+              "close": {
+                "line": "-6",
+                "odds": "-112"
+              },
+              "open": {
+                "line": "-6.5",
+                "odds": "-110"
+              }
+            },
+            "away": {
+              "close": {
+                "line": "+6",
+                "odds": "-108"
+              },
+              "open": {
+                "line": "+6.5",
+                "odds": "-110"
+              }
+            }
+          },
+          "total": {
+            "displayName": "Total",
+            "shortDisplayName": "Total",
+            "over": {
+              "close": {
+                "line": "o54.5",
+                "odds": "-112"
+              },
+              "open": {
+                "line": "o53.5",
+                "odds": "-110"
+              }
+            },
+            "under": {
+              "close": {
+                "line": "u54.5",
+                "odds": "-108"
+              },
+              "open": {
+                "line": "u53.5",
+                "odds": "-110"
+              }
+            }
+          },
+          "link": {
+            "text": "See More Odds",
+            "language": "en-US",
+            "rel": [
+              "main",
+              "desktop",
+              "bets"
+            ],
+            "href": "https://sportsbook.draftkings.com",
+            "isExternal": true,
+            "isPremium": false
+          },
+          "header": {
+            "logo": {
+              "dark": "https://a.espncdn.com/i/espnbet/dark/espn-bet-square-off.svg",
+              "light": "https://a.espncdn.com/i/espnbet/espn-bet-square-off.svg",
+              "exclusivesLogoDark": "https://a.espncdn.com/i/espnbet/espn-bet-square-mint.svg",
+              "exclusivesLogoLight": "https://a.espncdn.com/i/espnbet/espn-bet-square-mint.svg"
+            },
+            "text": "Game Odds"
+          },
+          "footer": {
+            "disclaimer": "GAMBLING PROBLEM? CALL 1-800-GAMBLER or 1-800-MY-RESET, (800) 327-5050 or visit gamblinghelplinema.org (MA). Call 877-8-HOPENY/text HOPENY (467369) (NY). Call 888-789-7777/visit ccpg.org (CT), or visit www.mdgamblinghelp.org (MD), 1-800-981-0023 (PR). 21+ and present in most states. (18+ DC/KY/NH/PR/WY). Void in ONT. Eligibility restrictions apply. Terms: draftkings.com/sportsbook. On behalf of Boot Hill Casino (KS). Pass-thru of per wager tax may apply in IL."
+          }
+        }
+      ],
+      "odds": []
+    }
+  ]
+}

@@ -1,0 +1,42 @@
+[package]
+name = "espn_sdk"
+version = "0.1.0"
+edition = "2021"
+license = "MIT"
+description = "Unofficial ESPN Fantasy Football SDK: typed reads of ESPN's fantasy football web APIs. Not affiliated with ESPN."
+authors = ["Akshey Deokule"]
+repository = "https://github.com/aksheyd/espn-sdk"
+readme = "README.md"
+keywords = ["espn", "fantasy", "football", "nfl"]
+categories = ["api-bindings"]
+include = [
+    "build.rs",
+    "build/*.rs",
+    "data/*.yaml",
+    "src/**/*.rs",
+    "tests/fixtures/*.json",
+    "tests/scrub.json",
+    "examples/*.rs",
+    "README.md",
+    "LICENSE",
+]
+
+[dependencies]
+reqwest = { version = "0.13", default-features = false, features = ["gzip", "json", "query", "rustls"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+smallvec = { version = "1", features = ["const_generics", "serde", "union"] }
+smol_str = { version = "0.3", features = ["serde"] }
+strum = { version = "0.28", features = ["derive"] }
+thiserror = "2"
+time = { version = "0.3", features = ["formatting", "parsing", "macros"] }
+tokio = { version = "1", default-features = false, features = ["rt", "sync"] }
+
+[build-dependencies]
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+serde_yaml = "0.9"
+
+[dev-dependencies]
+tokio = { version = "1", features = ["macros", "rt-multi-thread"] }
+wiremock = "0.6"

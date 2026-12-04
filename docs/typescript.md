@@ -1,0 +1,86 @@
+# TypeScript and Node
+
+## Install
+
+```bash
+npm install espn-sdk
+```
+
+One package ships native binaries for Linux x64 and arm64, macOS x64 and arm64, and Windows x64. Node 18 or later. The Linux binaries need glibc 2.17 or later. musl and Alpine are not supported. Types come from the bundled `index.d.ts`.
+
+## Client
+
+```typescript
+import { Client } from "espn-sdk";
+
+const pub = Client.publicClient();
+const league = Client.new(leagueId);
+league.withCookies(espnS2, swid);
+```
+
+A public client reads NFL data and the season game state. A league client reads one league. A private league needs `espn_s2` and `SWID`. [league-access.md](league-access.md) shows where to find them. The library never reads the environment for league ids or cookies. The generated napi-rs loader in `index.js` reads only its own `NAPI_RS_NATIVE_LIBRARY_PATH`, `NAPI_RS_ENFORCE_VERSION_CHECK`, `NAPI_RS_FORCE_WASI`, and `NAPI_RS_WASI_FLAVOR` variables, which choose which binary to load. Cookies stay in memory and go only to ESPN's two fantasy hosts.
+
+## Passthrough only
+
+The Node package exposes the passthrough reads. Every method returns a `Promise<string>` that holds the ESPN body as JSON:
+
+- Keys the SDK knows were type-checked before the string was built. Keys ESPN adds later are kept.
+- A pre-2018 season returns the array ESPN sent. A modern season returns one object.
+- One player page per call. `offset` selects the page.
+
+The Rust crate also has mapped models, such as `league()` and `teams()`. The Node package does not expose them.
+
+## Reads
+
+```typescript
+import { Client } from "espn-sdk";
+
+const c = Client.new(leagueId);
+c.withCookies(espnS2, swid);
+
+const league = JSON.parse(await c.leagueBody(2025));
+const standings = JSON.parse(await c.standingsBody(2025));
+
+const week = JSON.parse(await c.scoreboardBody(2025, 13));
+const matchup = JSON.parse(await c.matchupBody(2025, 13));
+const live = JSON.parse(await c.currentScoreboardBody(2025));
+
+const page = JSON.parse(await c.freeAgentsBody(2025, 13, 0));
+const card = JSON.parse(await c.playerCardBody(2025, 3139477, 13));
+
+const moves = JSON.parse(await c.transactionsBody(2025, 1, 4, 2));
+const pending = JSON.parse(await c.pendingTransactionsBody(2025));
+
+const activity = JSON.parse(await c.activityBody(2025));
+const index = JSON.parse(await c.communicationIndexBody(2025));
+
+const seasons = JSON.parse(await c.historyStandingsBody());
+
+const pub = Client.publicClient();
+const games = JSON.parse(await pub.nflScoreboardBody(20251130, 20251201));
+const state = JSON.parse(await pub.gameStateBody(2025));
+const active = JSON.parse(await pub.playersWlBody(2025));
+```
+
+[coverage.md](coverage.md) maps each method to the ESPN view behind it.
+
+## Errors
+
+A failed read rejects with an `Error`. The message never contains a cookie or the ESPN body.
+
+```typescript
+try {
+  await c.leagueBody(2025);
+} catch (e) {
+  console.error((e as Error).message);
+}
+```
+
+Common messages:
+
+- `ESPN league is not visible with the cookies sent on this request`
+- `ESPN returned 401 (cookies were not sent on this request)`: the league is private
+- `ESPN returned 404`
+- `ESPN returned 429`
+- `ESPN response could not be decoded`: ESPN changed a known field's type
+- `this method needs a league id; use Client::new(league_id)`

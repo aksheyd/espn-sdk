@@ -1,0 +1,83 @@
+{
+  "players": [
+    {
+      "appliedStatTotal": 0.0,
+      "draftAuctionValue": 0,
+      "droppedByEliminatedTeam": false,
+      "id": 3139477,
+      "keeperValue": 7,
+      "keeperValueFuture": 11,
+      "lineupLocked": true,
+      "onTeamId": 5,
+      "player": {
+        "defaultPositionId": 1,
+        "eligibleSlots": [
+          0,
+          7,
+          20,
+          21
+        ],
+        "firstName": "Patrick",
+        "fullName": "Patrick Mahomes",
+        "id": 3139477,
+        "injured": false,
+        "injuryStatus": "QUESTIONABLE",
+        "lastName": "Mahomes",
+        "ownership": {
+          "percentOwned": 64.16,
+          "percentStarted": 25.39
+        },
+        "proTeamId": 12,
+        "stats": [
+          {
+            "seasonId": 2025,
+            "scoringPeriodId": 18,
+            "statSourceId": 0,
+            "statSplitTypeId": 1,
+            "appliedTotal": 0.0,
+            "stats": {},
+            "appliedStats": {}
+          },
+          {
+            "seasonId": 2025,
+            "scoringPeriodId": 17,
+            "statSourceId": 0,
+            "statSplitTypeId": 1,
+            "appliedTotal": 0.0,
+            "stats": {},
+            "appliedStats": {}
+          },
+          {
+            "seasonId": 2025,
+            "scoringPeriodId": 0,
+            "statSourceId": 0,
+            "statSplitTypeId": 0,
+            "appliedTotal": 284.68,
+            "stats": {
+              "0": 502.0,
+              "1": 315.0,
+              "2": 187.0,
+              "3": 3587.0,
+              "4": 22.0,
+              "5": 712.0,
+              "6": 352.0,
+              "7": 172.0
+            },
+            "appliedStats": {
+              "19": 4.0,
+              "3": 143.48,
+              "4": 88.0,
+              "20": -22.0,
+              "24": 42.2,
+              "25": 30.0,
+              "42": -1.0
+            }
+          }
+        ]
+      },
+      "rosterLocked": true,
+      "status": "ONTEAM",
+      "tradeLocked": false
+    }
+  ]
+}

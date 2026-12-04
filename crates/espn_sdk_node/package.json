@@ -1,0 +1,40 @@
+{
+  "name": "espn-sdk",
+  "version": "0.1.0",
+  "description": "Unofficial ESPN Fantasy Football SDK: typed reads of ESPN's fantasy football web APIs. Not affiliated with ESPN.",
+  "license": "MIT",
+  "author": "Akshey Deokule",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/aksheyd/espn-sdk.git",
+    "directory": "crates/espn_sdk_node"
+  },
+  "keywords": ["espn", "fantasy", "football", "nfl"],
+  "main": "index.js",
+  "types": "index.d.ts",
+  "files": [
+    "index.js",
+    "index.d.ts",
+    "*.node",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">= 18"
+  },
+  "napi": {
+    "binaryName": "espn-sdk",
+    "targets": [
+      "x86_64-unknown-linux-gnu",
+      "aarch64-unknown-linux-gnu",
+      "x86_64-apple-darwin",
+      "aarch64-apple-darwin",
+      "x86_64-pc-windows-msvc"
+    ]
+  },
+  "scripts": {
+    "build": "napi build --platform --release"
+  },
+  "devDependencies": {
+    "@napi-rs/cli": "^3.11.1"
+  }
+}

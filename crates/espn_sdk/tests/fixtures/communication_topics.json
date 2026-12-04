@@ -1,0 +1,46 @@
+{
+  "topics": [
+    {
+      "author": "{00000000-0000-0000-0000-000000000001}",
+      "creationInfo": {
+        "clientAddress": null,
+        "date": 1796349235533,
+        "platform": "espn-fantasy-app-ios",
+        "source": "{00000000-0000-0000-0000-000000000001}"
+      },
+      "date": 1796349235533,
+      "dateEdited": 1796349235533,
+      "id": "00000000-0000-0000-0000-000000000002",
+      "isDeleted": false,
+      "isEdited": true,
+      "lastUpdateInfo": {
+        "clientAddress": null,
+        "date": 1796349235533,
+        "platform": "espn-fantasy-app-ios",
+        "source": "{00000000-0000-0000-0000-000000000001}"
+      },
+      "messages": [
+        {
+          "author": "{00000000-0000-0000-0000-000000000001}",
+          "creationInfo": {
+            "clientAddress": null,
+            "date": 1796349235533,
+            "platform": "espn-fantasy-app-ios",
+            "source": "{00000000-0000-0000-0000-000000000001}"
+          },
+          "date": 1796349235533,
+          "id": "00000000-0000-0000-0000-000000000003",
+          "isAlternateFormat": false,
+          "isDeleted": false,
+          "isEdited": false,
+          "messageTypeId": 178,
+          "targetId": 4373626,
+          "to": 8,
+          "topicId": "00000000-0000-0000-0000-000000000002"
+        }
+      ],
+      "totalMessageCount": 2,
+      "type": "ACTIVITY_TRANSACTIONS"
+    }
+  ]
+}

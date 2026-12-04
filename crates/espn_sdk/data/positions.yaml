@@ -1,0 +1,15 @@
+# ESPN defaultPositionId. Not a lineup slot.
+- { name: Qb, id: 1, display: QB }
+- { name: Rb, id: 2, display: RB }
+- { name: Wr, id: 3, display: WR }
+- { name: Te, id: 4, display: TE }
+- { name: K, id: 5, display: K }
+- { name: P, id: 7, display: P }
+- { name: Dt, id: 9, display: DT }
+- { name: De, id: 10, display: DE }
+- { name: Lb, id: 11, display: LB }
+- { name: Cb, id: 12, display: CB }
+- { name: S, id: 13, display: S }
+- { name: Hc, id: 14, display: HC }
+- { name: Tqb, id: 15, display: TQB }
+- { name: Dst, id: 16, display: "D/ST" }

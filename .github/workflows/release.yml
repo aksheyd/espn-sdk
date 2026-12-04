@@ -1,0 +1,228 @@
+name: release
+
+on:
+  push:
+    tags:
+      - "v*"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: false
+
+env:
+  TAG: ${{ github.ref_name }}
+  PUBLISH: ${{ github.event_name == 'push' && startsWith(github.ref, 'refs/tags/v') }}
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      - uses: dtolnay/rust-toolchain@39008827e6b4319a349e9a42dfc90579dd25f1ca
+        with:
+          toolchain: stable
+      - uses: extractions/setup-just@f8a3cce218d9f83db3a2ecd90e41ac3de6cdfd9b
+      - if: env.PUBLISH == 'true'
+        run: just check-version "$TAG" all
+      - run: just check
+
+  wheels:
+    needs: check
+    strategy:
+      fail-fast: true
+      matrix:
+        include:
+          - os: ubuntu-latest
+            target: x86_64-unknown-linux-gnu
+          - os: ubuntu-latest
+            target: aarch64-unknown-linux-gnu
+          - os: macos-latest
+            target: x86_64-apple-darwin
+          - os: macos-latest
+            target: aarch64-apple-darwin
+          - os: windows-latest
+            target: x86_64-pc-windows-msvc
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: "3.12"
+      - uses: PyO3/maturin-action@e83996d129638aa358a18fbd1dfb82f0b0fb5d3b
+        with:
+          working-directory: crates/espn_sdk_py
+          target: ${{ matrix.target }}
+          manylinux: "2_28"
+          args: --release --out dist
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: wheels-${{ matrix.target }}
+          path: crates/espn_sdk_py/dist/*.whl
+          if-no-files-found: error
+
+  sdist:
+    needs: check
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      - uses: PyO3/maturin-action@e83996d129638aa358a18fbd1dfb82f0b0fb5d3b
+        with:
+          working-directory: crates/espn_sdk_py
+          command: sdist
+          args: --out dist
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: wheels-sdist
+          path: crates/espn_sdk_py/dist/*.tar.gz
+          if-no-files-found: error
+
+  node-binaries:
+    needs: check
+    strategy:
+      fail-fast: true
+      matrix:
+        include:
+          - os: ubuntu-latest
+            target: x86_64-unknown-linux-gnu
+            flags: --use-napi-cross
+          - os: ubuntu-latest
+            target: aarch64-unknown-linux-gnu
+            flags: --use-napi-cross
+          - os: macos-latest
+            target: x86_64-apple-darwin
+            flags: ""
+          - os: macos-latest
+            target: aarch64-apple-darwin
+            flags: ""
+          - os: windows-latest
+            target: x86_64-pc-windows-msvc
+            flags: ""
+    runs-on: ${{ matrix.os }}
+    defaults:
+      run:
+        shell: bash
+        working-directory: crates/espn_sdk_node
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      - uses: dtolnay/rust-toolchain@39008827e6b4319a349e9a42dfc90579dd25f1ca
+        with:
+          toolchain: stable
+          targets: ${{ matrix.target }}
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: "24"
+      - run: npm ci
+      - run: |
+          if [ -n "$FLAGS" ]; then
+            npx napi build --platform --release --target "$TARGET" "$FLAGS"
+          else
+            npx napi build --platform --release --target "$TARGET"
+          fi
+        env:
+          TARGET: ${{ matrix.target }}
+          FLAGS: ${{ matrix.flags }}
+      - if: matrix.target == 'x86_64-unknown-linux-gnu'
+        run: git diff --exit-code index.js index.d.ts
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: node-${{ matrix.target }}
+          path: crates/espn_sdk_node/espn-sdk.*.node
+          if-no-files-found: error
+
+  crates-io:
+    needs: [check, wheels, sdist, node-binaries]
+    if: github.event_name == 'push' && startsWith(github.ref, 'refs/tags/v')
+    runs-on: ubuntu-latest
+    environment: release
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      - uses: dtolnay/rust-toolchain@39008827e6b4319a349e9a42dfc90579dd25f1ca
+        with:
+          toolchain: stable
+      - run: python3 scripts/check_version.py "$TAG" rust
+      - id: existing
+        run: |
+          v="${TAG#v}"
+          code="$(curl -s -o /dev/null -w '%{http_code}' -A 'espn-sdk-release (https://github.com/aksheyd/espn-sdk)' "https://crates.io/api/v1/crates/espn_sdk/$v")"
+          case "$code" in
+            200) echo "skip=true" >> "$GITHUB_OUTPUT" ;;
+            404) echo "skip=false" >> "$GITHUB_OUTPUT" ;;
+            *) echo "crates.io returned HTTP $code" >&2; exit 1 ;;
+          esac
+      - if: steps.existing.outputs.skip == 'false'
+        uses: rust-lang/crates-io-auth-action@3268eb413133e2960fa4ae0e963ca76380c54cd9
+        id: auth
+      - if: steps.existing.outputs.skip == 'false'
+        run: cargo publish -p espn_sdk
+        env:
+          CARGO_REGISTRY_TOKEN: ${{ steps.auth.outputs.token }}
+
+  pypi:
+    needs: [check, wheels, sdist, node-binaries]
+    if: github.event_name == 'push' && startsWith(github.ref, 'refs/tags/v')
+    runs-on: ubuntu-latest
+    environment: release
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      - run: python3 scripts/check_version.py "$TAG" python
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          pattern: wheels-*
+          path: dist
+          merge-multiple: true
+      - run: test "$(find dist -name '*.whl' | wc -l)" -eq 5 && test "$(find dist -name '*.tar.gz' | wc -l)" -eq 1
+      - uses: pypa/gh-action-pypi-publish@7245906fb61fa33a13554f9d5fb856fe61758086
+        with:
+          packages-dir: dist
+          skip-existing: true
+
+  npm:
+    needs: [check, wheels, sdist, node-binaries]
+    if: github.event_name == 'push' && startsWith(github.ref, 'refs/tags/v')
+    runs-on: ubuntu-latest
+    environment: release
+    permissions:
+      contents: read
+      id-token: write
+    defaults:
+      run:
+        working-directory: crates/espn_sdk_node
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: "24"
+          registry-url: "https://registry.npmjs.org"
+      - run: npm install -g "npm@>=11.5.1"
+      - run: python3 ../../scripts/check_version.py "$TAG" node
+      - id: existing
+        run: |
+          v="${TAG#v}"
+          found="$(npm view "espn-sdk@$v" version 2>/dev/null || true)"
+          if [ "$found" = "$v" ]; then
+            echo "skip=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "skip=false" >> "$GITHUB_OUTPUT"
+          fi
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          pattern: node-*
+          path: crates/espn_sdk_node
+          merge-multiple: true
+      - run: |
+          for f in linux-x64-gnu linux-arm64-gnu darwin-x64 darwin-arm64 win32-x64-msvc; do
+            test -f "espn-sdk.$f.node"
+          done
+      - run: npm pack --dry-run
+      - if: steps.existing.outputs.skip == 'false'
+        run: npm publish --provenance --access public

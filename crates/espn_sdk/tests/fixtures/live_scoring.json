@@ -1,0 +1,153 @@
+{
+  "id": 123456,
+  "schedule": [
+    {
+      "away": {
+        "adjustment": 0.0,
+        "cumulativeScore": {
+          "losses": 0,
+          "statBySlot": null,
+          "ties": 0,
+          "wins": 0
+        },
+        "eliminationMatchupPeriod": 0,
+        "gamesPlayed": 0,
+        "pointsByScoringPeriod": {
+          "1": 117.66
+        },
+        "teamId": 4,
+        "tiebreak": 0.0,
+        "totalPoints": 117.66
+      },
+      "home": {
+        "adjustment": 0.0,
+        "cumulativeScore": {
+          "losses": 0,
+          "statBySlot": null,
+          "ties": 0,
+          "wins": 0
+        },
+        "eliminationMatchupPeriod": 0,
+        "gamesPlayed": 0,
+        "pointsByScoringPeriod": {
+          "1": 124.9
+        },
+        "teamId": 6,
+        "tiebreak": 0.0,
+        "totalPoints": 124.9
+      },
+      "id": 1,
+      "matchupPeriodId": 1,
+      "playoffTierType": "NONE",
+      "winner": "HOME"
+    },
+    {
+      "away": {
+        "adjustment": 0.0,
+        "cumulativeScore": {
+          "losses": 0,
+          "statBySlot": null,
+          "ties": 0,
+          "wins": 0
+        },
+        "eliminationMatchupPeriod": 0,
+        "gamesPlayed": 0,
+        "pointsByScoringPeriod": {
+          "1": 158.3
+        },
+        "teamId": 1,
+        "tiebreak": 0.0,
+        "totalPoints": 158.3
+      },
+      "home": {
+        "adjustment": 0.0,
+        "cumulativeScore": {
+          "losses": 0,
+          "statBySlot": null,
+          "ties": 0,
+          "wins": 0
+        },
+        "eliminationMatchupPeriod": 0,
+        "gamesPlayed": 0,
+        "pointsByScoringPeriod": {
+          "1": 126.16
+        },
+        "teamId": 8,
+        "tiebreak": 0.0,
+        "totalPoints": 126.16
+      },
+      "id": 2,
+      "matchupPeriodId": 1,
+      "playoffTierType": "NONE",
+      "winner": "AWAY"
+    }
+  ],
+  "scoringPeriodId": 13,
+  "seasonId": 2026,
+  "status": {
+    "activatedDate": 1784948510295,
+    "createdAsLeagueType": 0,
+    "currentLeagueType": 0,
+    "currentMatchupPeriod": 13,
+    "finalScoringPeriod": 17,
+    "firstScoringPeriod": 1,
+    "isActive": true,
+    "isExpired": false,
+    "isFull": true,
+    "isPlayoffMatchupEdited": false,
+    "isToBeDeleted": false,
+    "isViewable": false,
+    "isWaiverOrderEdited": false,
+    "lastUpdateInfo": {
+      "clientAddress": null,
+      "platform": "lm-processor",
+      "source": "NightlyLeagueUpdateTaskProcessor"
+    },
+    "latestScoringPeriod": 13,
+    "previousSeasons": [
+      2017,
+      2018,
+      2019,
+      2020,
+      2021,
+      2022,
+      2023,
+      2024,
+      2025
+    ],
+    "requestedMatchupPeriodId": 13,
+    "standingsUpdateDate": 1796286322169,
+    "teamsJoined": 8,
+    "transactionScoringPeriod": 13,
+    "waiverLastExecutionDate": 1796286322115,
+    "waiverProcessStatus": {
+      "2026-08-24T07:04:36.919+00:00": 3,
+      "2026-08-25T07:09:32.215+00:00": 1,
+      "2026-08-26T07:02:57.367+00:00": 1,
+      "2026-09-16T07:19:57.091+00:00": 8,
+      "2026-09-17T07:04:49.582+00:00": 1,
+      "2026-09-18T07:08:58.239+00:00": 1,
+      "2026-09-23T07:29:32.851+00:00": 5,
+      "2026-09-25T07:52:41.131+00:00": 1,
+      "2026-09-30T07:01:09.995+00:00": 6,
+      "2026-10-07T07:07:12.297+00:00": 8,
+      "2026-10-14T07:29:40.431+00:00": 6,
+      "2026-10-15T07:16:43.619+00:00": 0,
+      "2026-10-16T07:12:25.761+00:00": 0,
+      "2026-10-18T07:51:14.722+00:00": 1,
+      "2026-10-21T07:30:56.987+00:00": 7,
+      "2026-10-22T07:49:52.100+00:00": 1,
+      "2026-10-23T07:35:23.520+00:00": 1,
+      "2026-10-24T07:56:58.955+00:00": 1,
+      "2026-10-28T07:05:38.882+00:00": 10,
+      "2026-10-29T07:53:45.432+00:00": 1,
+      "2026-11-04T08:06:39.586+00:00": 5,
+      "2026-11-05T08:47:48.380+00:00": 2,
+      "2026-11-11T08:45:31.825+00:00": 7,
+      "2026-11-15T08:24:22.280+00:00": 1,
+      "2026-11-18T08:56:37.538+00:00": 6,
+      "2026-11-25T08:40:56.358+00:00": 5,
+      "2026-12-02T08:52:12.003+00:00": 2
+    }
+  }
+}

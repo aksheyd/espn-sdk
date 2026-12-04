@@ -1,0 +1,25 @@
+# ESPN lineupSlotId / lineupSlotCounts keys.
+- { name: Quarterback, id: 0, display: QB }
+- { name: TeamQuarterback, id: 1, display: TQB }
+- { name: RunningBack, id: 2, display: RB }
+- { name: RbWr, id: 3, display: "RB/WR" }
+- { name: WideReceiver, id: 4, display: WR }
+- { name: WrTe, id: 5, display: "WR/TE" }
+- { name: TightEnd, id: 6, display: TE }
+- { name: Superflex, id: 7, display: OP }
+- { name: DefensiveTackle, id: 8, display: DT }
+- { name: DefensiveEnd, id: 9, display: DE }
+- { name: Linebacker, id: 10, display: LB }
+- { name: DefensiveLine, id: 11, display: DL }
+- { name: Cornerback, id: 12, display: CB }
+- { name: Safety, id: 13, display: S }
+- { name: DefensiveBack, id: 14, display: DB }
+- { name: IdpFlex, id: 15, display: DP }
+- { name: DefenseSpecialTeams, id: 16, display: "D/ST" }
+- { name: Kicker, id: 17, display: K }
+- { name: Punter, id: 18, display: P }
+- { name: HeadCoach, id: 19, display: HC }
+- { name: Bench, id: 20, display: BE }
+- { name: InjuredReserve, id: 21, display: IR }
+- { name: Flex, id: 23, display: FLEX }
+- { name: Emergency, id: 24, display: ER }

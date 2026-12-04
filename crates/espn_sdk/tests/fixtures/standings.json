@@ -1,0 +1,311 @@
+{
+  "id": 123456,
+  "scoringPeriodId": 13,
+  "seasonId": 2026,
+  "status": {
+    "activatedDate": 1784948510295,
+    "createdAsLeagueType": 0,
+    "currentLeagueType": 0,
+    "currentMatchupPeriod": 13,
+    "finalScoringPeriod": 17,
+    "firstScoringPeriod": 1,
+    "isActive": true,
+    "isExpired": false,
+    "isFull": true,
+    "isPlayoffMatchupEdited": false,
+    "isToBeDeleted": false,
+    "isViewable": false,
+    "isWaiverOrderEdited": false,
+    "lastUpdateInfo": {
+      "clientAddress": null,
+      "platform": "lm-processor",
+      "source": "NightlyLeagueUpdateTaskProcessor"
+    },
+    "latestScoringPeriod": 13,
+    "previousSeasons": [
+      2017,
+      2018,
+      2019,
+      2020,
+      2021,
+      2022,
+      2023,
+      2024,
+      2025
+    ],
+    "requestedMatchupPeriodId": 13,
+    "standingsUpdateDate": 1796286322169,
+    "teamsJoined": 8,
+    "transactionScoringPeriod": 13,
+    "waiverLastExecutionDate": 1796286322115,
+    "waiverProcessStatus": {
+      "2026-08-24T07:04:36.919+00:00": 3,
+      "2026-08-25T07:09:32.215+00:00": 1,
+      "2026-08-26T07:02:57.367+00:00": 1,
+      "2026-09-16T07:19:57.091+00:00": 8,
+      "2026-09-17T07:04:49.582+00:00": 1,
+      "2026-09-18T07:08:58.239+00:00": 1,
+      "2026-09-23T07:29:32.851+00:00": 5,
+      "2026-09-25T07:52:41.131+00:00": 1,
+      "2026-09-30T07:01:09.995+00:00": 6,
+      "2026-10-07T07:07:12.297+00:00": 8,
+      "2026-10-14T07:29:40.431+00:00": 6,
+      "2026-10-15T07:16:43.619+00:00": 0,
+      "2026-10-16T07:12:25.761+00:00": 0,
+      "2026-10-18T07:51:14.722+00:00": 1,
+      "2026-10-21T07:30:56.987+00:00": 7,
+      "2026-10-22T07:49:52.100+00:00": 1,
+      "2026-10-23T07:35:23.520+00:00": 1,
+      "2026-10-24T07:56:58.955+00:00": 1,
+      "2026-10-28T07:05:38.882+00:00": 10,
+      "2026-10-29T07:53:45.432+00:00": 1,
+      "2026-11-04T08:06:39.586+00:00": 5,
+      "2026-11-05T08:47:48.380+00:00": 2,
+      "2026-11-11T08:45:31.825+00:00": 7,
+      "2026-11-15T08:24:22.280+00:00": 1,
+      "2026-11-18T08:56:37.538+00:00": 6,
+      "2026-11-25T08:40:56.358+00:00": 5,
+      "2026-12-02T08:52:12.003+00:00": 2
+    }
+  },
+  "teams": [
+    {
+      "abbrev": "T1",
+      "currentProjectedRank": 4,
+      "currentSimulationResults": {
+        "divisionWinPct": 0.343,
+        "modeRecord": {
+          "gamesBack": 0.0,
+          "losses": 7,
+          "percentage": 0.0,
+          "pointsAgainst": 0.0,
+          "pointsFor": 0.0,
+          "streakLength": 0,
+          "streakType": "NONE",
+          "ties": 0,
+          "wins": 7
+        },
+        "playoffClinchType": "UNKNOWN",
+        "playoffPct": 0.826,
+        "rank": 4
+      },
+      "divisionId": 0,
+      "draftDayProjectedRank": 5,
+      "draftStrategy": {
+        "excludedPlayerIds": [],
+        "keeperPlayerIds": []
+      },
+      "eliminated": false,
+      "eliminationMatchupPeriod": 0,
+      "id": 1,
+      "isActive": false,
+      "isTransactionLocked": false,
+      "logo": "https://example.invalid/logo.png",
+      "logoType": "VECTOR",
+      "name": "Team 1",
+      "owners": [
+        "{00000000-0000-0000-0000-000000000001}"
+      ],
+      "playoffClinchType": "UNKNOWN",
+      "playoffSeed": 4,
+      "points": 1604.7,
+      "pointsAdjusted": 0.0,
+      "pointsDelta": 0.0,
+      "primaryOwner": "{00000000-0000-0000-0000-000000000001}",
+      "rankCalculatedFinal": 0,
+      "rankFinal": 0,
+      "record": {
+        "away": {
+          "gamesBack": 0.0,
+          "losses": 1,
+          "percentage": 0.8333333333333334,
+          "pointsAgainst": 0.0,
+          "pointsFor": 0.0,
+          "streakLength": 2,
+          "streakType": "WIN",
+          "ties": 0,
+          "wins": 5
+        },
+        "division": {
+          "gamesBack": 1.0,
+          "losses": 2,
+          "percentage": 0.6666666666666666,
+          "pointsAgainst": 0.0,
+          "pointsFor": 0.0,
+          "streakLength": 1,
+          "streakType": "WIN",
+          "ties": 0,
+          "wins": 4
+        },
+        "home": {
+          "gamesBack": 0.0,
+          "losses": 5,
+          "percentage": 0.16666666666666666,
+          "pointsAgainst": 0.0,
+          "pointsFor": 0.0,
+          "streakLength": 5,
+          "streakType": "LOSS",
+          "ties": 0,
+          "wins": 1
+        },
+        "overall": {
+          "gamesBack": 4.0,
+          "losses": 6,
+          "percentage": 0.5,
+          "pointsAgainst": 1545.32,
+          "pointsFor": 1604.7,
+          "streakLength": 1,
+          "streakType": "WIN",
+          "ties": 0,
+          "wins": 6
+        }
+      },
+      "tradeBlock": {},
+      "transactionCounter": {
+        "acquisitionBudgetSpent": 0,
+        "acquisitions": 57,
+        "drops": 62,
+        "matchupAcquisitionTotals": {
+          "1": 1,
+          "2": 6,
+          "3": 10,
+          "4": 4,
+          "5": 3,
+          "6": 3,
+          "7": 9,
+          "8": 7,
+          "9": 2,
+          "10": 5,
+          "11": 4,
+          "12": 2,
+          "13": 1
+        },
+        "misc": 0,
+        "moveToActive": 76,
+        "moveToIR": 15,
+        "paid": 0.0,
+        "teamCharges": 0.0,
+        "trades": 0
+      },
+      "waiverRank": 4
+    },
+    {
+      "abbrev": "T2",
+      "currentProjectedRank": 2,
+      "currentSimulationResults": {
+        "divisionWinPct": 0.3605,
+        "modeRecord": {
+          "gamesBack": 0.0,
+          "losses": 3,
+          "percentage": 0.0,
+          "pointsAgainst": 0.0,
+          "pointsFor": 0.0,
+          "streakLength": 0,
+          "streakType": "NONE",
+          "ties": 0,
+          "wins": 11
+        },
+        "playoffClinchType": "PLAYOFFS",
+        "playoffPct": 1.0,
+        "rank": 2
+      },
+      "divisionId": 1,
+      "draftDayProjectedRank": 1,
+      "draftStrategy": {
+        "keeperPlayerIds": []
+      },
+      "eliminated": false,
+      "eliminationMatchupPeriod": 0,
+      "id": 2,
+      "isActive": false,
+      "isTransactionLocked": false,
+      "logo": "https://example.invalid/logo.png",
+      "logoType": "VECTOR",
+      "name": "Team 2",
+      "owners": [
+        "{00000000-0000-0000-0000-000000000002}"
+      ],
+      "playoffClinchType": "PLAYOFFS",
+      "playoffSeed": 3,
+      "points": 1624.88,
+      "pointsAdjusted": 0.0,
+      "pointsDelta": 0.0,
+      "primaryOwner": "{00000000-0000-0000-0000-000000000002}",
+      "rankCalculatedFinal": 0,
+      "rankFinal": 0,
+      "record": {
+        "away": {
+          "gamesBack": 0.0,
+          "losses": 1,
+          "percentage": 0.8333333333333334,
+          "pointsAgainst": 0.0,
+          "pointsFor": 0.0,
+          "streakLength": 1,
+          "streakType": "LOSS",
+          "ties": 0,
+          "wins": 5
+        },
+        "division": {
+          "gamesBack": 0.0,
+          "losses": 1,
+          "percentage": 0.8333333333333334,
+          "pointsAgainst": 0.0,
+          "pointsFor": 0.0,
+          "streakLength": 5,
+          "streakType": "WIN",
+          "ties": 0,
+          "wins": 5
+        },
+        "home": {
+          "gamesBack": 0.0,
+          "losses": 1,
+          "percentage": 0.8333333333333334,
+          "pointsAgainst": 0.0,
+          "pointsFor": 0.0,
+          "streakLength": 5,
+          "streakType": "WIN",
+          "ties": 0,
+          "wins": 5
+        },
+        "overall": {
+          "gamesBack": 0.0,
+          "losses": 2,
+          "percentage": 0.8333333333333334,
+          "pointsAgainst": 1372.26,
+          "pointsFor": 1624.88,
+          "streakLength": 1,
+          "streakType": "WIN",
+          "ties": 0,
+          "wins": 10
+        }
+      },
+      "tradeBlock": {},
+      "transactionCounter": {
+        "acquisitionBudgetSpent": 0,
+        "acquisitions": 24,
+        "drops": 24,
+        "matchupAcquisitionTotals": {
+          "1": 1,
+          "2": 1,
+          "3": 1,
+          "4": 2,
+          "5": 5,
+          "6": 1,
+          "7": 3,
+          "8": 2,
+          "9": 3,
+          "11": 2,
+          "12": 2,
+          "13": 1
+        },
+        "misc": 0,
+        "moveToActive": 60,
+        "moveToIR": 10,
+        "paid": 0.0,
+        "teamCharges": 0.0,
+        "trades": 0
+      },
+      "waiverRank": 5
+    }
+  ]
+}

@@ -1,0 +1,680 @@
+[
+  {
+    "draftDetail": {
+      "drafted": true
+    },
+    "id": 123456,
+    "scoringPeriodId": 17,
+    "seasonId": 2017,
+    "settings": {
+      "name": "Example League",
+      "scheduleSettings": {
+        "divisions": [
+          {
+            "id": 0,
+            "name": "Division 0",
+            "size": 4
+          },
+          {
+            "id": 1,
+            "name": "Division 1",
+            "size": 4
+          }
+        ]
+      },
+      "scoringSettings": {
+        "scoringItems": [
+          {
+            "points": 6.0,
+            "pointsOverrides": {
+              "16": 6.0
+            },
+            "statId": 93
+          },
+          {
+            "points": 1.0,
+            "statId": 8
+          },
+          {
+            "points": 0.0,
+            "pointsOverrides": {
+              "16": -1.0
+            },
+            "statId": 123
+          },
+          {
+            "points": 0.0,
+            "pointsOverrides": {
+              "16": -3.0
+            },
+            "statId": 124
+          },
+          {
+            "points": 0.0,
+            "pointsOverrides": {
+              "16": -5.0
+            },
+            "statId": 125
+          },
+          {
+            "points": 0.0,
+            "pointsOverrides": {
+              "16": 5.0
+            },
+            "statId": 128
+          },
+          {
+            "points": 6.0,
+            "statId": 25
+          },
+          {
+            "points": 1.0,
+            "pointsOverrides": {
+              "16": 1.0
+            },
+            "statId": 209
+          },
+          {
+            "points": 0.0,
+            "pointsOverrides": {
+              "16": 3.0
+            },
+            "statId": 129
+          },
+          {
+            "points": 0.0,
+            "pointsOverrides": {
+              "16": 2.0
+            },
+            "statId": 130
+          },
+          {
+            "points": 0.0,
+            "pointsOverrides": {
+              "16": -1.0
+            },
+            "statId": 132
+          },
+          {
+            "points": 0.0,
+            "pointsOverrides": {
+              "16": -3.0
+            },
+            "statId": 133
+          },
+          {
+            "points": 0.0,
+            "pointsOverrides": {
+              "16": -5.0
+            },
+            "statId": 134
+          },
+          {
+            "points": 0.0,
+            "pointsOverrides": {
+              "16": -6.0
+            },
+            "statId": 135
+          },
+          {
+            "points": -2.0,
+            "statId": 72
+          },
+          {
+            "points": 0.0,
+            "pointsOverrides": {
+              "16": -7.0
+            },
+            "statId": 136
+          },
+          {
+            "points": 6.0,
+            "pointsOverrides": {
+              "16": 6.0
+            },
+            "statId": 101
+          },
+          {
+            "points": 6.0,
+            "pointsOverrides": {
+              "16": 6.0
+            },
+            "statId": 102
+          },
+          {
+            "points": 2.0,
+            "pointsOverrides": {
+              "16": 2.0
+            },
+            "statId": 206
+          },
+          {
+            "points": 6.0,
+            "pointsOverrides": {
+              "16": 6.0
+            },
+            "statId": 103
+          },
+          {
+            "points": 6.0,
+            "pointsOverrides": {
+              "16": 6.0
+            },
+            "statId": 104
+          },
+          {
+            "points": 2.0,
+            "statId": 19
+          },
+          {
+            "points": 6.0,
+            "statId": 43
+          },
+          {
+            "points": 4.0,
+            "statId": 4
+          },
+          {
+            "points": -2.0,
+            "statId": 20
+          },
+          {
+            "points": 6.0,
+            "statId": 63
+          },
+          {
+            "points": 3.0,
+            "statId": 80
+          },
+          {
+            "points": 0.0,
+            "pointsOverrides": {
+              "16": 5.0
+            },
+            "statId": 89
+          },
+          {
+            "points": 2.0,
+            "statId": 26
+          },
+          {
+            "points": 0.0,
+            "pointsOverrides": {
+              "16": 4.0
+            },
+            "statId": 90
+          },
+          {
+            "points": 0.0,
+            "pointsOverrides": {
+              "16": 3.0
+            },
+            "statId": 91
+          },
+          {
+            "points": 0.0,
+            "pointsOverrides": {
+              "16": 1.0
+            },
+            "statId": 92
+          },
+          {
+            "points": 4.0,
+            "statId": 77
+          },
+          {
+            "points": 0.0,
+            "pointsOverrides": {
+              "16": 2.0
+            },
+            "statId": 95
+          },
+          {
+            "points": 1.0,
+            "statId": 48
+          },
+          {
+            "points": 0.0,
+            "pointsOverrides": {
+              "16": 2.0
+            },
+            "statId": 96
+          },
+          {
+            "points": 0.0,
+            "pointsOverrides": {
+              "16": 2.0
+            },
+            "statId": 97
+          },
+          {
+            "points": 0.0,
+            "pointsOverrides": {
+              "16": 2.0
+            },
+            "statId": 98
+          },
+          {
+            "points": 0.0,
+            "pointsOverrides": {
+              "16": 1.0
+            },
+            "statId": 99
+          },
+          {
+            "points": -1.0,
+            "statId": 85
+          },
+          {
+            "points": 1.0,
+            "statId": 86
+          },
+          {
+            "points": 1.0,
+            "statId": 28
+          },
+          {
+            "points": 2.0,
+            "statId": 44
+          },
+          {
+            "points": 5.0,
+            "statId": 74
+          }
+        ],
+        "scoringType": "H2H_POINTS"
+      }
+    },
+    "status": {
+      "finalScoringPeriod": 17,
+      "latestScoringPeriod": 19
+    },
+    "teams": [
+      {
+        "divisionId": 0,
+        "id": 1,
+        "logo": "https://example.invalid/logo.png",
+        "logoType": "VECTOR",
+        "name": "Team 1",
+        "owners": [
+          "{00000000-0000-0000-0000-000000000001}"
+        ],
+        "playoffSeed": 4,
+        "pointsAdjusted": 0.0,
+        "pointsDelta": 0.0,
+        "rankCalculatedFinal": 3,
+        "rankFinal": 0,
+        "record": {
+          "overall": {
+            "losses": 6,
+            "percentage": 0.5,
+            "ties": 1,
+            "wins": 6
+          }
+        }
+      },
+      {
+        "divisionId": 1,
+        "id": 2,
+        "logo": "https://example.invalid/logo.png",
+        "logoType": "VECTOR",
+        "name": "Team 2",
+        "owners": [
+          "{00000000-0000-0000-0000-000000000002}"
+        ],
+        "playoffSeed": 1,
+        "pointsAdjusted": 0.0,
+        "pointsDelta": 0.0,
+        "rankCalculatedFinal": 2,
+        "rankFinal": 0,
+        "record": {
+          "overall": {
+            "losses": 3,
+            "percentage": 0.7307692307692307,
+            "ties": 1,
+            "wins": 9
+          }
+        }
+      }
+    ]
+  },
+  {
+    "draftDetail": {
+      "drafted": true
+    },
+    "id": 123456,
+    "scoringPeriodId": 17,
+    "seasonId": 2018,
+    "settings": {
+      "name": "Example League",
+      "scheduleSettings": {
+        "divisions": [
+          {
+            "id": 0,
+            "name": "Division 0",
+            "size": 4
+          },
+          {
+            "id": 1,
+            "name": "Division 1",
+            "size": 4
+          }
+        ]
+      },
+      "scoringSettings": {
+        "scoringItems": [
+          {
+            "points": 6.0,
+            "pointsOverrides": {
+              "16": 6.0
+            },
+            "statId": 93
+          },
+          {
+            "points": 1.0,
+            "statId": 8
+          },
+          {
+            "points": 0.0,
+            "pointsOverrides": {
+              "16": -1.0
+            },
+            "statId": 123
+          },
+          {
+            "points": 0.0,
+            "pointsOverrides": {
+              "16": -3.0
+            },
+            "statId": 124
+          },
+          {
+            "points": 0.0,
+            "pointsOverrides": {
+              "16": -5.0
+            },
+            "statId": 125
+          },
+          {
+            "points": 0.0,
+            "pointsOverrides": {
+              "16": 5.0
+            },
+            "statId": 128
+          },
+          {
+            "points": 6.0,
+            "statId": 25
+          },
+          {
+            "points": 1.0,
+            "pointsOverrides": {
+              "16": 1.0
+            },
+            "statId": 209
+          },
+          {
+            "points": 0.0,
+            "pointsOverrides": {
+              "16": 3.0
+            },
+            "statId": 129
+          },
+          {
+            "points": 0.0,
+            "pointsOverrides": {
+              "16": 2.0
+            },
+            "statId": 130
+          },
+          {
+            "points": 0.0,
+            "pointsOverrides": {
+              "16": -1.0
+            },
+            "statId": 132
+          },
+          {
+            "points": 0.0,
+            "pointsOverrides": {
+              "16": -3.0
+            },
+            "statId": 133
+          },
+          {
+            "points": 0.0,
+            "pointsOverrides": {
+              "16": -5.0
+            },
+            "statId": 134
+          },
+          {
+            "points": 0.0,
+            "pointsOverrides": {
+              "16": -6.0
+            },
+            "statId": 135
+          },
+          {
+            "points": -2.0,
+            "statId": 72
+          },
+          {
+            "points": 0.0,
+            "pointsOverrides": {
+              "16": -7.0
+            },
+            "statId": 136
+          },
+          {
+            "points": 6.0,
+            "pointsOverrides": {
+              "16": 6.0
+            },
+            "statId": 101
+          },
+          {
+            "points": 6.0,
+            "pointsOverrides": {
+              "16": 6.0
+            },
+            "statId": 102
+          },
+          {
+            "points": 2.0,
+            "pointsOverrides": {
+              "16": 2.0
+            },
+            "statId": 206
+          },
+          {
+            "points": 6.0,
+            "pointsOverrides": {
+              "16": 6.0
+            },
+            "statId": 103
+          },
+          {
+            "points": 6.0,
+            "pointsOverrides": {
+              "16": 6.0
+            },
+            "statId": 104
+          },
+          {
+            "points": 2.0,
+            "statId": 19
+          },
+          {
+            "points": 6.0,
+            "statId": 43
+          },
+          {
+            "points": 4.0,
+            "statId": 4
+          },
+          {
+            "points": -2.0,
+            "statId": 20
+          },
+          {
+            "points": 6.0,
+            "statId": 63
+          },
+          {
+            "points": 3.0,
+            "statId": 80
+          },
+          {
+            "points": 0.0,
+            "pointsOverrides": {
+              "16": 5.0
+            },
+            "statId": 89
+          },
+          {
+            "points": 2.0,
+            "statId": 26
+          },
+          {
+            "points": 0.0,
+            "pointsOverrides": {
+              "16": 4.0
+            },
+            "statId": 90
+          },
+          {
+            "points": 0.0,
+            "pointsOverrides": {
+              "16": 3.0
+            },
+            "statId": 91
+          },
+          {
+            "points": 0.0,
+            "pointsOverrides": {
+              "16": 1.0
+            },
+            "statId": 92
+          },
+          {
+            "points": 4.0,
+            "statId": 77
+          },
+          {
+            "points": 0.0,
+            "pointsOverrides": {
+              "16": 2.0
+            },
+            "statId": 95
+          },
+          {
+            "points": 1.0,
+            "statId": 48
+          },
+          {
+            "points": 0.0,
+            "pointsOverrides": {
+              "16": 2.0
+            },
+            "statId": 96
+          },
+          {
+            "points": 0.0,
+            "pointsOverrides": {
+              "16": 2.0
+            },
+            "statId": 97
+          },
+          {
+            "points": 0.0,
+            "pointsOverrides": {
+              "16": 2.0
+            },
+            "statId": 98
+          },
+          {
+            "points": 0.0,
+            "pointsOverrides": {
+              "16": 1.0
+            },
+            "statId": 99
+          },
+          {
+            "points": -1.0,
+            "statId": 85
+          },
+          {
+            "points": 1.0,
+            "statId": 86
+          },
+          {
+            "points": 1.0,
+            "statId": 28
+          },
+          {
+            "points": 2.0,
+            "statId": 44
+          },
+          {
+            "points": 5.0,
+            "statId": 74
+          }
+        ],
+        "scoringType": "H2H_POINTS"
+      }
+    },
+    "status": {
+      "finalScoringPeriod": 17,
+      "latestScoringPeriod": 19
+    },
+    "teams": [
+      {
+        "divisionId": 0,
+        "id": 1,
+        "logo": "https://example.invalid/logo.png",
+        "logoType": "VECTOR",
+        "name": "Team 1",
+        "owners": [
+          "{00000000-0000-0000-0000-000000000001}"
+        ],
+        "playoffSeed": 1,
+        "pointsAdjusted": 0.0,
+        "pointsDelta": 0.0,
+        "rankCalculatedFinal": 2,
+        "rankFinal": 0,
+        "record": {
+          "overall": {
+            "losses": 3,
+            "percentage": 0.7692307692307693,
+            "ties": 0,
+            "wins": 10
+          }
+        }
+      },
+      {
+        "divisionId": 1,
+        "id": 2,
+        "logo": "https://example.invalid/logo.png",
+        "logoType": "VECTOR",
+        "name": "Team 2",
+        "owners": [
+          "{00000000-0000-0000-0000-000000000002}"
+        ],
+        "playoffSeed": 5,
+        "pointsAdjusted": 0.0,
+        "pointsDelta": 0.0,
+        "rankCalculatedFinal": 7,
+        "rankFinal": 0,
+        "record": {
+          "overall": {
+            "losses": 6,
+            "percentage": 0.5384615384615384,
+            "ties": 0,
+            "wins": 7
+          }
+        }
+      }
+    ]
+  }
+]

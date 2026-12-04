@@ -1,0 +1,7 @@
+/target
+.env
+.env.*
+/cookies*
+/secrets*
+node_modules
+*.node

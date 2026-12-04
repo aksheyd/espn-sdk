@@ -1,0 +1,11 @@
+# HTTP client. Generated into `espn_sdk::generated::http`.
+fantasy_origin: "https://lm-api-reads.fantasy.espn.com"
+communication_origin: "https://lm-api-communication.fantasy.espn.com"
+site_origin: "https://site.api.espn.com"
+user_agent: "espn-sdk/0.1"
+request_timeout_secs: 15
+connect_timeout_secs: 10
+player_count_header: "x-fantasy-filter-player-count"
+fantasy_filter_header: "x-fantasy-filter"
+cookie_espn_s2: "espn_s2"
+cookie_swid: "SWID"

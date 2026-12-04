@@ -1,0 +1,49 @@
+{
+  "id": 123456,
+  "pendingTransactions": [
+    {
+      "bidAmount": 0,
+      "executionType": "EXECUTE",
+      "id": "00000000-0000-0000-0000-000000000001",
+      "isActingAsTeamOwner": false,
+      "isLeagueManager": false,
+      "isPending": true,
+      "items": [
+        {
+          "acquisitionBudget": 0,
+          "fromLineupSlotId": -1,
+          "fromTeamId": 0,
+          "isKeeper": false,
+          "overallPickNumber": 0,
+          "playerId": 3953687,
+          "toLineupSlotId": -1,
+          "toTeamId": 8,
+          "type": "ADD"
+        },
+        {
+          "acquisitionBudget": 0,
+          "fromLineupSlotId": 20,
+          "fromTeamId": 8,
+          "isKeeper": false,
+          "overallPickNumber": 0,
+          "playerId": 4427095,
+          "toLineupSlotId": -1,
+          "toTeamId": 0,
+          "type": "DROP"
+        }
+      ],
+      "memberId": "{00000000-0000-0000-0000-000000000002}",
+      "processDate": 1796371200000,
+      "proposedDate": 1796349315054,
+      "rating": 0,
+      "scoringPeriodId": 13,
+      "skipTransactionCounters": false,
+      "status": "PENDING",
+      "subOrder": 1,
+      "teamId": 8,
+      "type": "WAIVER"
+    }
+  ],
+  "scoringPeriodId": 13,
+  "seasonId": 2026
+}

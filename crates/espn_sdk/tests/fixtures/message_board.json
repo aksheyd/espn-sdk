@@ -1,0 +1,18 @@
+{
+  "topics": [
+    {
+      "id": "mb-1",
+      "type": "MSG_BOARD",
+      "date": 1755415145142,
+      "author": "member",
+      "content": "message text",
+      "messages": [
+        {
+          "id": "mb-m1",
+          "date": 1755415145142,
+          "content": "message text"
+        }
+      ]
+    }
+  ]
+}

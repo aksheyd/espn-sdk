@@ -1,0 +1,193 @@
+use serde_json::{json, Value};
+
+use crate::error::Error;
+use crate::payload;
+use crate::tests::views::{kept, mount_view, with_unknown};
+use crate::tests::{fixture, json_ok, Servers};
+use crate::{GameStateParams, HistoryBody, SeasonParams};
+
+#[tokio::test]
+async fn history_standings_body_stays_an_array_of_seasons() {
+    let s = Servers::start().await;
+    mount_view(
+        &s.fantasy,
+        "/apis/v3/games/ffl/leagueHistory/123456",
+        "kona_history_standings",
+        None,
+        with_unknown("history_standings.json"),
+    )
+    .await;
+    let seasons = s.client(123456).history_standings_body().await.unwrap();
+    assert_eq!(seasons.len(), 2);
+    assert!(seasons[0].season_id.is_some());
+    assert!(seasons[0].teams[0].record.is_some());
+    assert!(kept(&seasons[0].extras));
+}
+
+#[tokio::test]
+async fn game_state_body_is_public_and_reads_the_current_period() {
+    let s = Servers::start().await;
+    mount_view(
+        &s.fantasy,
+        "/apis/v3/games/ffl/seasons/2026",
+        "kona_game_state",
+        None,
+        with_unknown("game_state.json"),
+    )
+    .await;
+    let state = s
+        .public()
+        .game_state_body(GameStateParams::new(2026))
+        .await
+        .unwrap();
+    assert!(state.current_scoring_period.as_ref().unwrap().id.is_some());
+    assert!(!state.settings.as_ref().unwrap().client_flags.is_empty());
+    assert!(kept(&state.extras));
+}
+
+#[tokio::test]
+async fn players_wl_body_sends_the_active_filter() {
+    let s = Servers::start().await;
+    mount_view(
+        &s.fantasy,
+        "/apis/v3/games/ffl/seasons/2026/players",
+        "players_wl",
+        Some(json!({"filterActive": {"value": true}})),
+        with_unknown("players_wl.json"),
+    )
+    .await;
+    let players = s
+        .public()
+        .players_wl_body(SeasonParams::new(2026))
+        .await
+        .unwrap();
+    assert!(!players.is_empty());
+    assert!(players[0].id.is_some());
+    assert!(kept(&players[0].extras));
+}
+
+#[tokio::test]
+async fn communication_index_body_uses_the_communication_host() {
+    let s = Servers::start().await;
+    let page = json!({
+        "limit": 25,
+        "limitPerMessageSet": {"value": 25},
+        "offset": 0,
+        "sortMessageDate": {"sortPriority": 1, "sortAsc": false}
+    });
+    let filter = json!({
+        "topics": page,
+        "topicsByType": {"MSG_BOARD": page, "NOTE": page, "POLL": page}
+    });
+    mount_view(
+        &s.communication,
+        "/apis/v3/games/ffl/seasons/2026/segments/0/leagues/123456/communication/",
+        "kona_communication_league_index",
+        Some(filter),
+        with_unknown("communication_index.json"),
+    )
+    .await;
+    let body = s
+        .client(123456)
+        .communication_index_body(SeasonParams::new(2026))
+        .await
+        .unwrap();
+    let HistoryBody::One(body) = body else {
+        panic!("modern communication body must stay one object");
+    };
+    let topics = body.topics.as_ref().unwrap();
+    assert!(topics[0].total_message_count.is_some());
+    assert!(body
+        .topics_by_type
+        .as_ref()
+        .unwrap()
+        .contains_key("MSG_BOARD"));
+    assert!(kept(&body.extras));
+}
+
+#[tokio::test]
+async fn history_standings_body_rejects_an_empty_array() {
+    use wiremock::matchers::{method, path};
+    use wiremock::Mock;
+
+    let s = Servers::start().await;
+    Mock::given(method("GET"))
+        .and(path("/apis/v3/games/ffl/leagueHistory/123456"))
+        .respond_with(json_ok("[]"))
+        .mount(&s.fantasy)
+        .await;
+    let err = s.client(123456).history_standings_body().await.unwrap_err();
+    assert!(matches!(err, Error::Decode(_)));
+}
+
+fn decodes<T: serde::de::DeserializeOwned>(v: &Value) -> Result<(), Error> {
+    crate::de::from_value::<T>(v, "case").map(|_| ())
+}
+
+#[test]
+fn flipping_a_typed_field_in_each_new_fixture_is_decode() {
+    type Check = fn(&Value) -> Result<(), Error>;
+    let cases: [(&str, &str, Check); 11] = [
+        (
+            "matchup.json",
+            "/schedule/0/away/gamesPlayed",
+            decodes::<payload::League>,
+        ),
+        (
+            "current_scoreboard.json",
+            "/schedule/0/home/winProbability",
+            decodes::<payload::League>,
+        ),
+        (
+            "standings.json",
+            "/teams/0/currentSimulationResults",
+            decodes::<payload::League>,
+        ),
+        (
+            "live_scoring.json",
+            "/status/requestedMatchupPeriodId",
+            decodes::<payload::League>,
+        ),
+        (
+            "pending_transactions.json",
+            "/pendingTransactions/0/subOrder",
+            decodes::<payload::League>,
+        ),
+        (
+            "positional_ratings.json",
+            "/positionAgainstOpponent/positionalRatings",
+            decodes::<payload::League>,
+        ),
+        (
+            "current_scoreboard.json",
+            "/schedule/0/home/totalProjectedPoints",
+            decodes::<payload::League>,
+        ),
+        (
+            "history_standings.json",
+            "/0/teams",
+            decodes::<Vec<payload::League>>,
+        ),
+        (
+            "game_state.json",
+            "/currentScoringPeriod",
+            decodes::<payload::GameState>,
+        ),
+        ("players_wl.json", "/0/id", decodes::<payload::PlayersWl>),
+        (
+            "communication_index.json",
+            "/topics/0/totalMessageCount",
+            decodes::<payload::CommunicationBody>,
+        ),
+    ];
+    for (name, pointer, check) in cases {
+        let mut body: Value = serde_json::from_str(&fixture(name)).unwrap();
+        check(&body).unwrap_or_else(|e| panic!("{name} must decode before the flip: {e}"));
+        let slot = body
+            .pointer_mut(pointer)
+            .unwrap_or_else(|| panic!("{name} has no {pointer}"));
+        *slot = json!("flipped");
+        let err = check(&body).expect_err(name);
+        assert!(matches!(err, Error::Decode(_)), "{name} {pointer}");
+    }
+}

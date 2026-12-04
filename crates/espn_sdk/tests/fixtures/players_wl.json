@@ -1,0 +1,150 @@
+[
+  {
+    "defaultPositionId": 4,
+    "eligibleSlots": [
+      5,
+      6,
+      23,
+      7,
+      20,
+      21
+    ],
+    "firstName": "Curtis",
+    "fullName": "Curtis Hodges",
+    "id": 4242896,
+    "lastName": "Hodges",
+    "ownership": {
+      "percentOwned": 0.0
+    },
+    "proTeamId": 0
+  },
+  {
+    "defaultPositionId": 3,
+    "eligibleSlots": [
+      3,
+      4,
+      5,
+      23,
+      7,
+      20,
+      21
+    ],
+    "firstName": "Quez",
+    "fullName": "Quez Watkins",
+    "id": 4050373,
+    "lastName": "Watkins",
+    "ownership": {
+      "percentOwned": 0.01
+    },
+    "proTeamId": 21
+  },
+  {
+    "defaultPositionId": 9,
+    "eligibleSlots": [
+      8,
+      11,
+      15,
+      20,
+      21
+    ],
+    "firstName": "D.J.",
+    "fullName": "D.J. Davidson",
+    "id": 4242899,
+    "lastName": "Davidson",
+    "ownership": {
+      "percentOwned": 0.03
+    },
+    "proTeamId": 19
+  },
+  {
+    "defaultPositionId": 10,
+    "eligibleSlots": [
+      9,
+      11,
+      15,
+      20,
+      21
+    ],
+    "firstName": "Solomon",
+    "fullName": "Solomon Byrd",
+    "id": 4361689,
+    "lastName": "Byrd",
+    "ownership": {
+      "percentOwned": 0.0
+    },
+    "proTeamId": 34
+  },
+  {
+    "defaultPositionId": 12,
+    "eligibleSlots": [
+      12,
+      14,
+      15,
+      20,
+      21
+    ],
+    "firstName": "Dru",
+    "fullName": "Dru Phillips",
+    "id": 4431321,
+    "lastName": "Phillips",
+    "ownership": {
+      "percentOwned": 6.8
+    },
+    "proTeamId": 19
+  },
+  {
+    "defaultPositionId": 10,
+    "eligibleSlots": [
+      9,
+      11,
+      15,
+      20,
+      21
+    ],
+    "firstName": "Kyle",
+    "fullName": "Kyle Phillips",
+    "id": 3886528,
+    "lastName": "Phillips",
+    "ownership": {
+      "percentOwned": 0.0
+    },
+    "proTeamId": 0
+  },
+  {
+    "defaultPositionId": 4,
+    "eligibleSlots": [
+      5,
+      6,
+      23,
+      7,
+      20,
+      21
+    ],
+    "firstName": "Mitchell",
+    "fullName": "Mitchell Wilcox",
+    "id": 3923392,
+    "lastName": "Wilcox",
+    "ownership": {
+      "percentOwned": 0.0
+    },
+    "proTeamId": 0
+  },
+  {
+    "defaultPositionId": 10,
+    "eligibleSlots": [
+      9,
+      11,
+      15,
+      20,
+      21
+    ],
+    "firstName": "DeMarquis",
+    "fullName": "DeMarquis Gates",
+    "id": 3128747,
+    "lastName": "Gates",
+    "ownership": {
+      "percentOwned": 0.01
+    },
+    "proTeamId": 0
+  }
+]

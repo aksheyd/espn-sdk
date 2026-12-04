@@ -1,0 +1,87 @@
+# Python
+
+## Install
+
+```bash
+pip install espn-sdk
+```
+
+Wheels cover CPython 3.9 and later on Linux x64 and arm64, macOS x64 and arm64, and Windows x64. Linux wheels are manylinux 2_28 and need glibc 2.28 or later. musl and Alpine are not supported. Other platforms build from the source distribution and need a Rust toolchain.
+
+## Client
+
+```python
+import espn_sdk
+
+public = espn_sdk.Client.public()
+league = espn_sdk.Client.new(league_id)
+league.with_cookies(espn_s2, swid)
+```
+
+A public client reads NFL data and the season game state. A league client reads one league. A private league needs `espn_s2` and `SWID`. [league-access.md](league-access.md) shows where to find them. The module never reads the environment. Cookies stay in memory and go only to ESPN's two fantasy hosts.
+
+## Passthrough only
+
+Python exposes the passthrough reads. Every method is a coroutine that returns the ESPN body as a JSON string:
+
+- Keys the SDK knows were type-checked before the string was built. Keys ESPN adds later are kept.
+- A pre-2018 season returns the array ESPN sent. A modern season returns one object.
+- One player page per call. `offset` selects the page.
+
+The Rust crate also has mapped models, such as `league()` and `teams()`. Python does not expose them.
+
+## Reads
+
+```python
+import asyncio, json
+import espn_sdk
+
+async def main(league_id, espn_s2, swid):
+    c = espn_sdk.Client.new(league_id)
+    c.with_cookies(espn_s2, swid)
+
+    league = json.loads(await c.league_body(2025))
+    standings = json.loads(await c.standings_body(2025))
+
+    week = json.loads(await c.scoreboard_body(2025, 13))
+    matchup = json.loads(await c.matchup_body(2025, 13))
+    live = json.loads(await c.current_scoreboard_body(2025))
+
+    page = json.loads(await c.free_agents_body(2025, 13, 0))
+    card = json.loads(await c.player_card_body(2025, 3139477, 13))
+
+    moves = json.loads(await c.transactions_body(2025, 1, 4, 2))
+    pending = json.loads(await c.pending_transactions_body(2025))
+
+    activity = json.loads(await c.activity_body(2025))
+    index = json.loads(await c.communication_index_body(2025))
+
+    seasons = json.loads(await c.history_standings_body())
+
+    public = espn_sdk.Client.public()
+    games = json.loads(await public.nfl_scoreboard_body(20251130, 20251201))
+    state = json.loads(await public.game_state_body(2025))
+    active = json.loads(await public.players_wl_body(2025))
+```
+
+`espn_sdk.pyi` lists every method with its arguments. [coverage.md](coverage.md) maps each method to the ESPN view behind it.
+
+## Errors
+
+A failed read raises `RuntimeError`. The message never contains a cookie or the ESPN body.
+
+```python
+try:
+    body = await c.league_body(2025)
+except RuntimeError as e:
+    print(e)
+```
+
+Common messages:
+
+- `ESPN league is not visible with the cookies sent on this request`
+- `ESPN returned 401 (cookies were not sent on this request)`: the league is private
+- `ESPN returned 404`
+- `ESPN returned 429`
+- `ESPN response could not be decoded`: ESPN changed a known field's type
+- `this method needs a league id; use Client::new(league_id)`

@@ -1,0 +1,118 @@
+{
+  "display": true,
+  "settings": {
+    "proTeams": [
+      {
+        "abbrev": "KC",
+        "byeWeek": 10,
+        "id": 12,
+        "location": "Kansas City",
+        "name": "Chiefs",
+        "proGamesByScoringPeriod": {
+          "1": [
+            {
+              "awayProTeamId": 12,
+              "date": 1757116800000,
+              "homeProTeamId": 24,
+              "id": 401772714,
+              "scoringPeriodId": 1,
+              "startTimeTBD": false,
+              "statsOfficial": true,
+              "validForLocking": true
+            }
+          ],
+          "2": [
+            {
+              "awayProTeamId": 21,
+              "date": 1757881500000,
+              "homeProTeamId": 12,
+              "id": 401772837,
+              "scoringPeriodId": 2,
+              "startTimeTBD": false,
+              "statsOfficial": true,
+              "validForLocking": true
+            }
+          ]
+        },
+        "universeId": 1
+      },
+      {
+        "abbrev": "Wsh",
+        "byeWeek": 12,
+        "id": 28,
+        "location": "Washington",
+        "name": "Commanders",
+        "proGamesByScoringPeriod": {
+          "1": [
+            {
+              "awayProTeamId": 19,
+              "date": 1757264400000,
+              "homeProTeamId": 28,
+              "id": 401772827,
+              "scoringPeriodId": 1,
+              "startTimeTBD": false,
+              "statsOfficial": true,
+              "validForLocking": true
+            }
+          ],
+          "2": [
+            {
+              "awayProTeamId": 28,
+              "date": 1757636100000,
+              "homeProTeamId": 9,
+              "id": 401772936,
+              "scoringPeriodId": 2,
+              "startTimeTBD": false,
+              "statsOfficial": true,
+              "validForLocking": true
+            }
+          ]
+        },
+        "universeId": 2
+      },
+      {
+        "abbrev": "FA",
+        "byeWeek": 0,
+        "id": 0,
+        "location": "",
+        "name": "FA",
+        "proGamesByScoringPeriod": {},
+        "universeId": 0
+      },
+      {
+        "abbrev": "Atl",
+        "byeWeek": 5,
+        "id": 1,
+        "location": "Atlanta",
+        "name": "Falcons",
+        "proGamesByScoringPeriod": {
+          "1": [
+            {
+              "awayProTeamId": 27,
+              "date": 1757264400000,
+              "homeProTeamId": 1,
+              "id": 401772830,
+              "scoringPeriodId": 1,
+              "startTimeTBD": false,
+              "statsOfficial": true,
+              "validForLocking": true
+            }
+          ],
+          "2": [
+            {
+              "awayProTeamId": 1,
+              "date": 1757895600000,
+              "homeProTeamId": 16,
+              "id": 401772919,
+              "scoringPeriodId": 2,
+              "startTimeTBD": false,
+              "statsOfficial": true,
+              "validForLocking": true
+            }
+          ]
+        },
+        "universeId": 2
+      }
+    ]
+  }
+}

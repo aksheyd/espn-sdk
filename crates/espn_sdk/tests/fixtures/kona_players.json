@@ -1,0 +1,497 @@
+{
+  "players": [
+    {
+      "draftAuctionValue": 0,
+      "droppedByEliminatedTeam": false,
+      "id": 4685472,
+      "keeperValue": 0,
+      "keeperValueFuture": 7,
+      "lineupLocked": true,
+      "onTeamId": 3,
+      "player": {
+        "defaultPositionId": 3,
+        "eligibleSlots": [
+          25,
+          3,
+          4,
+          5,
+          23,
+          7,
+          20,
+          21
+        ],
+        "firstName": "Tetairoa",
+        "fullName": "Tetairoa McMillan",
+        "id": 4685472,
+        "injured": false,
+        "injuryStatus": "ACTIVE",
+        "lastName": "McMillan",
+        "ownership": {
+          "percentOwned": 94.64,
+          "percentStarted": 54.71
+        },
+        "proTeamId": 29,
+        "stats": [
+          {
+            "seasonId": 2025,
+            "scoringPeriodId": 1,
+            "statSourceId": 1,
+            "statSplitTypeId": 1,
+            "appliedTotal": 9.02511476,
+            "stats": {
+              "42": 66.29336915,
+              "43": 0.401121874,
+              "44": 0.022690188,
+              "45": 0.014558577,
+              "46": 0.00951403,
+              "47": 13.0,
+              "48": 6.0,
+              "49": 3.0
+            }
+          },
+          {
+            "seasonId": 2025,
+            "scoringPeriodId": 0,
+            "statSourceId": 0,
+            "statSplitTypeId": 0,
+            "appliedTotal": 141.4,
+            "stats": {
+              "41": 70.0,
+              "42": 1014.0,
+              "43": 7.0,
+              "45": 1.0,
+              "47": 197.0,
+              "48": 94.0,
+              "49": 44.0,
+              "50": 32.0
+            }
+          },
+          {
+            "seasonId": 2025,
+            "scoringPeriodId": 0,
+            "statSourceId": 1,
+            "statSplitTypeId": 2,
+            "appliedTotal": 7.9592858,
+            "stats": {
+              "42": 54.33407801,
+              "43": 0.42296836,
+              "44": 0.028177786,
+              "45": 0.010087847,
+              "46": 0.006592408,
+              "47": 10.0,
+              "48": 5.0,
+              "49": 2.0
+            }
+          }
+        ]
+      },
+      "rosterLocked": true,
+      "status": "ONTEAM",
+      "tradeLocked": false
+    },
+    {
+      "draftAuctionValue": 0,
+      "droppedByEliminatedTeam": false,
+      "id": 4241478,
+      "keeperValue": 7,
+      "keeperValueFuture": 6,
+      "lineupLocked": true,
+      "onTeamId": 7,
+      "player": {
+        "defaultPositionId": 3,
+        "eligibleSlots": [
+          3,
+          4,
+          5,
+          23,
+          7,
+          20,
+          21
+        ],
+        "firstName": "DeVonta",
+        "fullName": "DeVonta Smith",
+        "id": 4241478,
+        "injured": false,
+        "injuryStatus": "ACTIVE",
+        "lastName": "Smith",
+        "ownership": {
+          "percentOwned": 94.56,
+          "percentStarted": 58.61
+        },
+        "proTeamId": 21,
+        "stats": [
+          {
+            "seasonId": 2025,
+            "scoringPeriodId": 1,
+            "statSourceId": 1,
+            "statSplitTypeId": 1,
+            "appliedTotal": 8.31916037,
+            "stats": {
+              "42": 58.89456528,
+              "43": 0.40692686,
+              "44": 0.027497322,
+              "45": 0.015334513,
+              "46": 0.010021104,
+              "47": 11.0,
+              "48": 5.0,
+              "49": 2.0
+            }
+          },
+          {
+            "seasonId": 2025,
+            "scoringPeriodId": 0,
+            "statSourceId": 0,
+            "statSplitTypeId": 0,
+            "appliedTotal": 124.8,
+            "stats": {
+              "41": 77.0,
+              "42": 1008.0,
+              "43": 4.0,
+              "45": 1.0,
+              "46": 1.0,
+              "47": 193.0,
+              "48": 92.0,
+              "49": 43.0
+            }
+          },
+          {
+            "seasonId": 2025,
+            "scoringPeriodId": 1,
+            "statSourceId": 0,
+            "statSplitTypeId": 1,
+            "appliedTotal": 1.6,
+            "stats": {
+              "41": 3.0,
+              "42": 16.0,
+              "47": 3.0,
+              "48": 1.0,
+              "53": 3.0,
+              "58": 3.0,
+              "59": 12.0,
+              "60": 5.333
+            }
+          }
+        ]
+      },
+      "rosterLocked": true,
+      "status": "ONTEAM",
+      "tradeLocked": false
+    },
+    {
+      "draftAuctionValue": 0,
+      "droppedByEliminatedTeam": false,
+      "id": 2976212,
+      "keeperValue": 0,
+      "keeperValueFuture": 0,
+      "lineupLocked": true,
+      "onTeamId": 2,
+      "player": {
+        "defaultPositionId": 3,
+        "eligibleSlots": [
+          3,
+          4,
+          5,
+          23,
+          7,
+          20,
+          21
+        ],
+        "firstName": "Stefon",
+        "fullName": "Stefon Diggs",
+        "id": 2976212,
+        "injured": false,
+        "injuryStatus": "ACTIVE",
+        "lastName": "Diggs",
+        "ownership": {
+          "percentOwned": 94.13,
+          "percentStarted": 52.76
+        },
+        "proTeamId": 17,
+        "stats": [
+          {
+            "seasonId": 2025,
+            "scoringPeriodId": 1,
+            "statSourceId": 1,
+            "statSplitTypeId": 1,
+            "appliedTotal": 7.44008116,
+            "stats": {
+              "23": 0.143829371,
+              "24": 0.873685795,
+              "25": 0.009100305,
+              "26": 0.000448082,
+              "35": 0.00026412,
+              "36": 0.000184884,
+              "37": 2.7e-05,
+              "38": 9.22e-07
+            }
+          },
+          {
+            "seasonId": 2025,
+            "scoringPeriodId": 0,
+            "statSourceId": 0,
+            "statSplitTypeId": 0,
+            "appliedTotal": 125.3,
+            "stats": {
+              "41": 85.0,
+              "42": 1013.0,
+              "43": 4.0,
+              "47": 196.0,
+              "48": 93.0,
+              "49": 44.0,
+              "50": 33.0,
+              "51": 12.0
+            }
+          },
+          {
+            "seasonId": 2025,
+            "scoringPeriodId": 0,
+            "statSourceId": 1,
+            "statSplitTypeId": 2,
+            "appliedTotal": 9.11141966,
+            "stats": {
+              "42": 66.25570612,
+              "43": 0.421628209,
+              "44": 0.015714008,
+              "45": 0.026008038,
+              "46": 0.016996253,
+              "47": 13.0,
+              "48": 6.0,
+              "49": 3.0
+            }
+          }
+        ]
+      },
+      "rosterLocked": true,
+      "status": "ONTEAM",
+      "tradeLocked": false
+    },
+    {
+      "draftAuctionValue": 0,
+      "droppedByEliminatedTeam": false,
+      "id": 4567048,
+      "keeperValue": 4,
+      "keeperValueFuture": 0,
+      "lineupLocked": true,
+      "onTeamId": 0,
+      "player": {
+        "defaultPositionId": 2,
+        "eligibleSlots": [
+          2,
+          3,
+          23,
+          7,
+          20,
+          21
+        ],
+        "firstName": "Kenneth",
+        "fullName": "Kenneth Walker III",
+        "id": 4567048,
+        "injured": false,
+        "injuryStatus": "ACTIVE",
+        "lastName": "Walker III",
+        "ownership": {
+          "percentOwned": 94.05,
+          "percentStarted": 62.37
+        },
+        "proTeamId": 26,
+        "stats": [
+          {
+            "seasonId": 2025,
+            "scoringPeriodId": 1,
+            "statSourceId": 1,
+            "statSplitTypeId": 1,
+            "appliedTotal": 12.32581191,
+            "stats": {
+              "23": 15.21277901,
+              "24": 66.09988568,
+              "25": 0.528058929,
+              "26": 0.0275,
+              "27": 13.0,
+              "28": 6.0,
+              "29": 3.0,
+              "30": 2.0
+            }
+          },
+          {
+            "seasonId": 2025,
+            "scoringPeriodId": 0,
+            "statSourceId": 0,
+            "statSplitTypeId": 0,
+            "appliedTotal": 160.9,
+            "stats": {
+              "23": 221.0,
+              "24": 1027.0,
+              "25": 5.0,
+              "27": 200.0,
+              "28": 95.0,
+              "29": 44.0,
+              "30": 33.0,
+              "31": 13.0
+            }
+          },
+          {
+            "seasonId": 2025,
+            "scoringPeriodId": 0,
+            "statSourceId": 1,
+            "statSplitTypeId": 2,
+            "appliedTotal": 9.54344419,
+            "stats": {
+              "23": 11.91040477,
+              "24": 53.23572831,
+              "25": 0.368808408,
+              "26": 0.012257961,
+              "27": 10.0,
+              "28": 5.0,
+              "29": 2.0,
+              "30": 2.0
+            }
+          }
+        ]
+      },
+      "rosterLocked": true,
+      "status": "FREEAGENT",
+      "tradeLocked": false
+    },
+    {
+      "draftAuctionValue": 0,
+      "droppedByEliminatedTeam": false,
+      "id": 3915511,
+      "keeperValue": 9,
+      "keeperValueFuture": 6,
+      "lineupLocked": true,
+      "onTeamId": 4,
+      "player": {
+        "defaultPositionId": 1,
+        "eligibleSlots": [
+          0,
+          7,
+          20,
+          21
+        ],
+        "firstName": "Joe",
+        "fullName": "Joe Burrow",
+        "id": 3915511,
+        "injured": false,
+        "injuryStatus": "ACTIVE",
+        "lastName": "Burrow",
+        "ownership": {
+          "percentOwned": 93.96,
+          "percentStarted": 56.96
+        },
+        "proTeamId": 4,
+        "stats": [
+          {
+            "seasonId": 2025,
+            "scoringPeriodId": 1,
+            "statSourceId": 1,
+            "statSplitTypeId": 1,
+            "appliedTotal": 19.98439198,
+            "stats": {
+              "0": 35.12019022,
+              "1": 24.4437381,
+              "2": 10.67645212,
+              "3": 267.3909968,
+              "4": 2.173006543,
+              "5": 53.0,
+              "6": 26.0,
+              "7": 13.0
+            }
+          },
+          {
+            "seasonId": 2025,
+            "scoringPeriodId": 0,
+            "statSourceId": 0,
+            "statSplitTypeId": 0,
+            "appliedTotal": 134.46,
+            "stats": {
+              "0": 259.0,
+              "1": 173.0,
+              "2": 86.0,
+              "3": 1809.0,
+              "4": 17.0,
+              "5": 359.0,
+              "6": 177.0,
+              "7": 87.0
+            }
+          },
+          {
+            "seasonId": 2025,
+            "scoringPeriodId": 0,
+            "statSourceId": 1,
+            "statSplitTypeId": 2,
+            "appliedTotal": 16.14046245,
+            "stats": {
+              "0": 33.96426726,
+              "1": 21.57135215,
+              "2": 12.39291511,
+              "3": 225.2993442,
+              "4": 1.81838562,
+              "5": 45.0,
+              "6": 22.0,
+              "7": 11.0
+            }
+          }
+        ]
+      },
+      "rosterLocked": true,
+      "status": "ONTEAM",
+      "tradeLocked": false
+    },
+    {
+      "draftAuctionValue": 0,
+      "droppedByEliminatedTeam": false,
+      "id": 999001,
+      "keeperValue": 0,
+      "keeperValueFuture": 7,
+      "lineupLocked": true,
+      "onTeamId": 0,
+      "player": {
+        "defaultPositionId": 3,
+        "eligibleSlots": [
+          25,
+          3,
+          4,
+          5,
+          23,
+          7,
+          20,
+          21
+        ],
+        "firstName": "Fixture",
+        "fullName": "Fixture Receiver",
+        "id": 999001,
+        "injured": false,
+        "injuryStatus": "ACTIVE",
+        "lastName": "Receiver",
+        "ownership": {
+          "percentOwned": 94.64,
+          "percentStarted": 54.71
+        },
+        "proTeamId": 0,
+        "stats": [
+          {
+            "seasonId": 2025,
+            "scoringPeriodId": 1,
+            "statSourceId": 0,
+            "statSplitTypeId": 1,
+            "appliedTotal": 10.0,
+            "stats": {
+              "41": 2.0,
+              "53": 5.0,
+              "42": 80.0,
+              "45": 1.0,
+              "46": 0.0,
+              "56": 1.0,
+              "57": 0.0,
+              "103": 1.0,
+              "104": 2.0
+            }
+          }
+        ]
+      },
+      "rosterLocked": true,
+      "status": "FREEAGENT",
+      "tradeLocked": false
+    }
+  ]
+}

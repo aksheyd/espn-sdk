@@ -1,0 +1,71 @@
+# Unofficial ESPN Fantasy Football SDK
+
+Typed reads of ESPN's fantasy football web APIs for Rust, Python, and TypeScript.
+
+Coverage: every data view ESPN's web client uses for a league, 22 of 22, plus `kona_playercard` and `mTransactions2`. The [coverage table](docs/coverage.md) maps each view to its method.
+
+Not affiliated with ESPN. ESPN is a trademark of ESPN, Inc. The API can change without notice.
+
+## Quick start
+
+Rust, `cargo add espn_sdk` and `cargo add tokio --features macros,rt-multi-thread`:
+
+```rust
+#[tokio::main]
+async fn main() -> Result<(), espn_sdk::Error> {
+    let client = espn_sdk::Client::public()?;
+    let board = client
+        .nfl_scoreboard_body(espn_sdk::NflScoreboardParams::new(20251130, 20251201)?)
+        .await?;
+    println!("{} games", board.events.len());
+    Ok(())
+}
+```
+
+Python, `pip install espn-sdk`:
+
+```python
+import asyncio, json
+import espn_sdk
+
+async def main():
+    client = espn_sdk.Client.public()
+    body = json.loads(await client.nfl_scoreboard_body(20251130, 20251201))
+    print(len(body["events"]))
+
+asyncio.run(main())
+```
+
+TypeScript, `npm install espn-sdk`, in an ES module:
+
+```typescript
+import { Client } from "espn-sdk";
+
+const client = Client.publicClient();
+const body = JSON.parse(await client.nflScoreboardBody(20251130, 20251201));
+console.log(body.events.length);
+```
+
+## Docs
+
+- [Rust](docs/rust.md)
+- [Python](docs/python.md)
+- [TypeScript](docs/typescript.md)
+- [League access](docs/league-access.md): league id and cookies for a private league
+
+## Develop
+
+You need Rust stable and [just](https://github.com/casey/just).
+
+```bash
+just check
+```
+
+- `just python` builds the Python module into the active virtualenv. It needs [maturin](https://www.maturin.rs), for example `uv tool install maturin` or `pip install maturin`.
+- `just node` builds the Node binary. It needs Node 18 or later and npm.
+- `cargo run -p espn_sdk_playground` starts a local playground on http://127.0.0.1:8787 (`PLAYGROUND_PORT` changes the port). It reads `ESPN_LEAGUE_ID`, `ESPN_SEASON`, `ESPN_S2`, and `ESPN_SWID` from `.env`, which is gitignored.
+- [RELEASING.md](RELEASING.md) covers releases.
+
+## License
+
+[MIT](LICENSE)

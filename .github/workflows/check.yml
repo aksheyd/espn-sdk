@@ -1,0 +1,55 @@
+name: check
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+  workflow_dispatch:
+  schedule:
+    - cron: "17 14 * * *"
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      - uses: dtolnay/rust-toolchain@39008827e6b4319a349e9a42dfc90579dd25f1ca
+        with:
+          toolchain: stable
+      - uses: extractions/setup-just@f8a3cce218d9f83db3a2ecd90e41ac3de6cdfd9b
+      - run: just check
+
+  live:
+    if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      issues: write
+    env:
+      ESPN_LEAGUE_ID: ${{ secrets.ESPN_LEAGUE_ID }}
+      ESPN_SEASON: ${{ secrets.ESPN_SEASON }}
+      ESPN_S2: ${{ secrets.ESPN_S2 }}
+      ESPN_SWID: ${{ secrets.ESPN_SWID }}
+      CONFIGURED: ${{ secrets.ESPN_LEAGUE_ID != '' && secrets.ESPN_S2 != '' && secrets.ESPN_SWID != '' }}
+    steps:
+      - if: env.CONFIGURED != 'true'
+        run: echo "::notice::Live check skipped. Set ESPN_LEAGUE_ID, ESPN_S2, and ESPN_SWID repository secrets to run it."
+      - if: env.CONFIGURED == 'true'
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      - if: env.CONFIGURED == 'true'
+        uses: dtolnay/rust-toolchain@39008827e6b4319a349e9a42dfc90579dd25f1ca
+        with:
+          toolchain: stable
+      - if: env.CONFIGURED == 'true'
+        uses: extractions/setup-just@f8a3cce218d9f83db3a2ecd90e41ac3de6cdfd9b
+      - name: Check each read
+        if: env.CONFIGURED == 'true'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: just live-check-issue

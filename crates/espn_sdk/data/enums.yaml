@@ -1,0 +1,70 @@
+# Closed string enums. Unknown keeps the wire string or a dedicated arm.
+player_status:
+  unknown: Unknown
+  variants:
+    - { name: FreeAgent, wire: FREEAGENT }
+    - { name: Waivers, wire: WAIVERS }
+    - { name: OnTeam, wire: ONTEAM }
+
+injury_status:
+  unknown: Unknown
+  variants:
+    - { name: Active, wire: ACTIVE }
+    - { name: Questionable, wire: QUESTIONABLE }
+    - { name: Doubtful, wire: DOUBTFUL }
+    - { name: Out, wire: OUT }
+    - { name: InjuryReserve, wire: INJURY_RESERVE }
+    - { name: Suspension, wire: SUSPENSION }
+    - { name: Normal, wire: NORMAL }
+
+winner:
+  none: ["NONE", ""]
+  unknown: null
+  variants:
+    - { name: Home, wire: HOME }
+    - { name: Away, wire: AWAY }
+    - { name: Tie, wire: TIE }
+    - { name: Undecided, wire: UNDECIDED }
+
+draft_type:
+  unknown: Unknown
+  variants:
+    - { name: Snake, wire: SNAKE }
+    - { name: Auction, wire: AUCTION }
+    - { name: Linear, wire: LINEAR }
+
+nfl_game_status:
+  unknown: Unknown
+  variants:
+    - { name: Pre, wire: pre }
+    - { name: In, wire: in }
+    - { name: Post, wire: post }
+
+transaction_type:
+  unknown: Unknown
+  variants:
+    - { name: FreeAgent, wire: FREEAGENT }
+    - { name: Waiver, wire: WAIVER }
+    - { name: WaiverError, wire: WAIVER_ERROR }
+    - { name: TradeAccept, wire: TRADE_ACCEPT }
+    - { name: TradeVeto, wire: TRADE_VETO }
+    - { name: TradeDecline, wire: TRADE_DECLINE }
+    - { name: TradePropose, wire: TRADE_PROPOSE }
+    - { name: TradeUphold, wire: TRADE_UPHOLD }
+
+transaction_status:
+  unknown: Unknown
+  prefixes:
+    - { name: Failed, prefix: FAILED }
+  variants:
+    - { name: Executed, wire: EXECUTED }
+    - { name: Canceled, wire: CANCELED }
+    - { name: Pending, wire: PENDING }
+    - { name: Failed, wire: FAILED }
+
+transaction_item_type:
+  unknown: Unknown
+  variants:
+    - { name: Add, wire: ADD }
+    - { name: Drop, wire: DROP }
+    - { name: Trade, wire: TRADE }

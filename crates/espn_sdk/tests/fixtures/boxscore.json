@@ -1,0 +1,3510 @@
+{
+  "draftDetail": {
+    "drafted": true,
+    "inProgress": false
+  },
+  "gameId": 1,
+  "id": 123456,
+  "schedule": [
+    {
+      "away": {
+        "cumulativeScore": {
+          "losses": 0,
+          "scoreByStat": {
+            "128": {
+              "ineligible": false,
+              "rank": 0.0,
+              "result": null,
+              "score": 0.0
+            },
+            "129": {
+              "ineligible": false,
+              "rank": 0.0,
+              "result": null,
+              "score": 0.0
+            },
+            "130": {
+              "ineligible": false,
+              "rank": 0.0,
+              "result": null,
+              "score": 0.0
+            },
+            "3": {
+              "ineligible": false,
+              "rank": 0.0,
+              "result": null,
+              "score": 113.0
+            },
+            "4": {
+              "ineligible": false,
+              "rank": 0.0,
+              "result": null,
+              "score": 1.0
+            },
+            "132": {
+              "ineligible": false,
+              "rank": 0.0,
+              "result": null,
+              "score": 0.0
+            },
+            "133": {
+              "ineligible": false,
+              "rank": 0.0,
+              "result": null,
+              "score": 0.0
+            },
+            "134": {
+              "ineligible": false,
+              "rank": 0.0,
+              "result": null,
+              "score": 0.0
+            },
+            "198": {
+              "ineligible": false,
+              "rank": 0.0,
+              "result": null,
+              "score": 0.0
+            },
+            "135": {
+              "ineligible": false,
+              "rank": 0.0,
+              "result": null,
+              "score": 0.0
+            },
+            "72": {
+              "ineligible": false,
+              "rank": 0.0,
+              "result": null,
+              "score": 0.0
+            },
+            "136": {
+              "ineligible": false,
+              "rank": 0.0,
+              "result": null,
+              "score": 0.0
+            },
+            "201": {
+              "ineligible": false,
+              "rank": 0.0,
+              "result": null,
+              "score": 0.0
+            },
+            "77": {
+              "ineligible": false,
+              "rank": 0.0,
+              "result": null,
+              "score": 0.0
+            },
+            "206": {
+              "ineligible": false,
+              "rank": 0.0,
+              "result": null,
+              "score": 0.0
+            },
+            "80": {
+              "ineligible": false,
+              "rank": 0.0,
+              "result": null,
+              "score": 2.0
+            },
+            "209": {
+              "ineligible": false,
+              "rank": 0.0,
+              "result": null,
+              "score": 0.0
+            },
+            "19": {
+              "ineligible": false,
+              "rank": 0.0,
+              "result": null,
+              "score": 0.0
+            },
+            "20": {
+              "ineligible": false,
+              "rank": 0.0,
+              "result": null,
+              "score": 0.0
+            },
+            "85": {
+              "ineligible": false,
+              "rank": 0.0,
+              "result": null,
+              "score": 0.0
+            },
+            "86": {
+              "ineligible": false,
+              "rank": 0.0,
+              "result": null,
+              "score": 3.0
+            },
+            "24": {
+              "ineligible": false,
+              "rank": 0.0,
+              "result": null,
+              "score": 117.0
+            },
+            "25": {
+              "ineligible": false,
+              "rank": 0.0,
+              "result": null,
+              "score": 2.0
+            },
+            "89": {
+              "ineligible": false,
+              "rank": 0.0,
+              "result": null,
+              "score": 0.0
+            },
+            "26": {
+              "ineligible": false,
+              "rank": 0.0,
+              "result": null,
+              "score": 0.0
+            },
+            "90": {
+              "ineligible": false,
+              "rank": 0.0,
+              "result": null,
+              "score": 0.0
+            },
+            "91": {
+              "ineligible": false,
+              "rank": 0.0,
+              "result": null,
+              "score": 0.0
+            },
+            "92": {
+              "ineligible": false,
+              "rank": 0.0,
+              "result": null,
+              "score": 0.0
+            },
+            "93": {
+              "ineligible": false,
+              "rank": 0.0,
+              "result": null,
+              "score": 0.0
+            },
+            "95": {
+              "ineligible": false,
+              "rank": 0.0,
+              "result": null,
+              "score": 0.0
+            },
+            "96": {
+              "ineligible": false,
+              "rank": 0.0,
+              "result": null,
+              "score": 1.0
+            },
+            "97": {
+              "ineligible": false,
+              "rank": 0.0,
+              "result": null,
+              "score": 0.0
+            },
+            "98": {
+              "ineligible": false,
+              "rank": 0.0,
+              "result": null,
+              "score": 0.0
+            },
+            "99": {
+              "ineligible": false,
+              "rank": 0.0,
+              "result": null,
+              "score": 2.0
+            },
+            "101": {
+              "ineligible": false,
+              "rank": 0.0,
+              "result": null,
+              "score": 0.0
+            },
+            "102": {
+              "ineligible": false,
+              "rank": 0.0,
+              "result": null,
+              "score": 0.0
+            },
+            "103": {
+              "ineligible": false,
+              "rank": 0.0,
+              "result": null,
+              "score": 0.0
+            },
+            "104": {
+              "ineligible": false,
+              "rank": 0.0,
+              "result": null,
+              "score": 0.0
+            },
+            "42": {
+              "ineligible": false,
+              "rank": 0.0,
+              "result": null,
+              "score": 200.0
+            },
+            "43": {
+              "ineligible": false,
+              "rank": 0.0,
+              "result": null,
+              "score": 1.0
+            },
+            "44": {
+              "ineligible": false,
+              "rank": 0.0,
+              "result": null,
+              "score": 0.0
+            },
+            "123": {
+              "ineligible": false,
+              "rank": 0.0,
+              "result": null,
+              "score": 0.0
+            },
+            "124": {
+              "ineligible": false,
+              "rank": 0.0,
+              "result": null,
+              "score": 0.0
+            },
+            "125": {
+              "ineligible": false,
+              "rank": 0.0,
+              "result": null,
+              "score": 0.0
+            },
+            "63": {
+              "ineligible": false,
+              "rank": 0.0,
+              "result": null,
+              "score": 0.0
+            }
+          },
+          "statBySlot": null,
+          "ties": 0,
+          "wins": 0
+        },
+        "pointsByScoringPeriod": {
+          "1": 71.22
+        },
+        "rosterForCurrentScoringPeriod": {
+          "appliedStatTotal": 71.22,
+          "entries": [
+            {
+              "lineupSlotId": 4,
+              "playerId": 4262921,
+              "playerPoolEntry": {
+                "appliedStatTotal": 10.8,
+                "id": 4262921,
+                "player": {
+                  "defaultPositionId": 3,
+                  "eligibleSlots": [
+                    3,
+                    4,
+                    5,
+                    23,
+                    7,
+                    20,
+                    21
+                  ],
+                  "firstName": "Justin",
+                  "fullName": "Justin Jefferson",
+                  "id": 4262921,
+                  "lastName": "Jefferson",
+                  "proTeamId": 16,
+                  "stats": [
+                    {
+                      "seasonId": 2025,
+                      "scoringPeriodId": 1,
+                      "statSourceId": 1,
+                      "statSplitTypeId": 1,
+                      "appliedTotal": 13.03568927,
+                      "stats": {
+                        "42": 93.26546688,
+                        "43": 0.627906638,
+                        "44": 0.024018408,
+                        "45": 0.01352401,
+                        "46": 0.00883794,
+                        "47": 18.0,
+                        "48": 9.0,
+                        "49": 4.0
+                      },
+                      "appliedStats": {
+                        "72": -0.108902062,
+                        "42": 9.326546688,
+                        "43": 3.767439828,
+                        "44": 0.048036816,
+                        "63": 0.002568
+                      }
+                    },
+                    {
+                      "seasonId": 2025,
+                      "scoringPeriodId": 1,
+                      "statSourceId": 0,
+                      "statSplitTypeId": 1,
+                      "appliedTotal": 10.8,
+                      "stats": {
+                        "23": 1.0,
+                        "24": 4.0,
+                        "39": 4.0,
+                        "40": 4.0,
+                        "41": 4.0,
+                        "42": 44.0,
+                        "43": 1.0,
+                        "47": 8.0
+                      },
+                      "appliedStats": {
+                        "24": 0.4,
+                        "42": 4.4,
+                        "43": 6.0
+                      }
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "lineupSlotId": 2,
+              "playerId": 4047365,
+              "playerPoolEntry": {
+                "appliedStatTotal": 13.000000000000002,
+                "id": 4047365,
+                "player": {
+                  "defaultPositionId": 2,
+                  "eligibleSlots": [
+                    2,
+                    3,
+                    23,
+                    7,
+                    20,
+                    21
+                  ],
+                  "firstName": "Josh",
+                  "fullName": "Josh Jacobs",
+                  "id": 4047365,
+                  "lastName": "Jacobs",
+                  "proTeamId": 9,
+                  "stats": [
+                    {
+                      "seasonId": 2025,
+                      "scoringPeriodId": 1,
+                      "statSourceId": 1,
+                      "statSplitTypeId": 1,
+                      "appliedTotal": 13.23152376,
+                      "stats": {
+                        "23": 16.9333334,
+                        "24": 68.83958884,
+                        "25": 0.656621006,
+                        "26": 0.0334,
+                        "27": 13.0,
+                        "28": 6.0,
+                        "29": 3.0,
+                        "30": 2.0
+                      },
+                      "appliedStats": {
+                        "72": -0.18431986,
+                        "24": 6.883958884000001,
+                        "25": 3.9397260359999997,
+                        "26": 0.0668,
+                        "42": 1.898755745,
+                        "43": 0.6098223300000001,
+                        "44": 0.011632628,
+                        "63": 0.005148
+                      }
+                    },
+                    {
+                      "seasonId": 2025,
+                      "scoringPeriodId": 1,
+                      "statSourceId": 0,
+                      "statSplitTypeId": 1,
+                      "appliedTotal": 13.0,
+                      "stats": {
+                        "23": 19.0,
+                        "24": 66.0,
+                        "25": 1.0,
+                        "27": 13.0,
+                        "28": 6.0,
+                        "29": 3.0,
+                        "30": 2.0,
+                        "31": 1.0
+                      },
+                      "appliedStats": {
+                        "24": 6.6000000000000005,
+                        "25": 6.0,
+                        "42": 0.4
+                      }
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "lineupSlotId": 6,
+              "playerId": 4361307,
+              "playerPoolEntry": {
+                "appliedStatTotal": 6.1000000000000005,
+                "id": 4361307,
+                "player": {
+                  "defaultPositionId": 4,
+                  "eligibleSlots": [
+                    5,
+                    6,
+                    23,
+                    7,
+                    20,
+                    21
+                  ],
+                  "firstName": "Trey",
+                  "fullName": "Trey McBride",
+                  "id": 4361307,
+                  "lastName": "McBride",
+                  "proTeamId": 22,
+                  "stats": [
+                    {
+                      "seasonId": 2025,
+                      "scoringPeriodId": 1,
+                      "statSourceId": 1,
+                      "statSplitTypeId": 1,
+                      "appliedTotal": 8.55983187,
+                      "stats": {
+                        "42": 62.66125007,
+                        "43": 0.382963599,
+                        "44": 0.02904873,
+                        "45": 0.007900558,
+                        "46": 0.005163015,
+                        "47": 12.0,
+                        "48": 6.0,
+                        "49": 3.0
+                      },
+                      "appliedStats": {
+                        "72": -0.063672196,
+                        "42": 6.266125007,
+                        "43": 2.297781594,
+                        "44": 0.05809746,
+                        "63": 0.0015
+                      }
+                    },
+                    {
+                      "seasonId": 2025,
+                      "scoringPeriodId": 1,
+                      "statSourceId": 0,
+                      "statSplitTypeId": 1,
+                      "appliedTotal": 6.1,
+                      "stats": {
+                        "41": 6.0,
+                        "42": 61.0,
+                        "47": 12.0,
+                        "48": 6.0,
+                        "49": 3.0,
+                        "50": 2.0,
+                        "51": 1.0,
+                        "53": 6.0
+                      },
+                      "appliedStats": {
+                        "42": 6.1000000000000005
+                      }
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "lineupSlotId": 4,
+              "playerId": 4239993,
+              "playerPoolEntry": {
+                "appliedStatTotal": 3.3000000000000003,
+                "id": 4239993,
+                "player": {
+                  "defaultPositionId": 3,
+                  "eligibleSlots": [
+                    3,
+                    4,
+                    5,
+                    23,
+                    7,
+                    20,
+                    21
+                  ],
+                  "firstName": "Tee",
+                  "fullName": "Tee Higgins",
+                  "id": 4239993,
+                  "lastName": "Higgins",
+                  "proTeamId": 4,
+                  "stats": [
+                    {
+                      "seasonId": 2025,
+                      "scoringPeriodId": 1,
+                      "statSourceId": 1,
+                      "statSplitTypeId": 1,
+                      "appliedTotal": 10.1206643,
+                      "stats": {
+                        "42": 66.28383454,
+                        "43": 0.588909019,
+                        "44": 0.022223811,
+                        "45": 0.013384217,
+                        "46": 0.008746586,
+                        "47": 13.0,
+                        "48": 6.0,
+                        "49": 3.0
+                      },
+                      "appliedStats": {
+                        "72": -0.087684886,
+                        "42": 6.628383454000001,
+                        "43": 3.5334541140000004,
+                        "44": 0.044447622,
+                        "63": 0.002064
+                      }
+                    },
+                    {
+                      "seasonId": 2025,
+                      "scoringPeriodId": 1,
+                      "statSourceId": 0,
+                      "statSplitTypeId": 1,
+                      "appliedTotal": 3.3,
+                      "stats": {
+                        "41": 3.0,
+                        "42": 33.0,
+                        "47": 6.0,
+                        "48": 3.0,
+                        "49": 1.0,
+                        "50": 1.0,
+                        "53": 3.0,
+                        "58": 4.0
+                      },
+                      "appliedStats": {
+                        "42": 3.3000000000000003
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        "rosterForMatchupPeriod": {
+          "appliedStatTotal": 71.22,
+          "entries": [
+            {
+              "lineupSlotId": 0,
+              "playerId": 4683062,
+              "playerPoolEntry": {
+                "appliedStatTotal": 0.0,
+                "id": 4683062,
+                "player": {
+                  "defaultPositionId": 3,
+                  "eligibleSlots": [
+                    3,
+                    4,
+                    5,
+                    23,
+                    7,
+                    20,
+                    21
+                  ],
+                  "firstName": "Xavier",
+                  "fullName": "Xavier Worthy",
+                  "id": 4683062,
+                  "lastName": "Worthy",
+                  "proTeamId": 12,
+                  "stats": [
+                    {
+                      "seasonId": 2025,
+                      "scoringPeriodId": 0,
+                      "statSourceId": 0,
+                      "statSplitTypeId": 1,
+                      "appliedTotal": 0.0,
+                      "stats": {
+                        "23": 1.0,
+                        "58": 1.0,
+                        "156": 1.0,
+                        "210": 1.0
+                      },
+                      "appliedStats": {}
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "lineupSlotId": 0,
+              "playerId": 4362081,
+              "playerPoolEntry": {
+                "appliedStatTotal": 9.0,
+                "id": 4362081,
+                "player": {
+                  "defaultPositionId": 5,
+                  "eligibleSlots": [
+                    17,
+                    20,
+                    21
+                  ],
+                  "firstName": "Cameron",
+                  "fullName": "Cameron Dicker",
+                  "id": 4362081,
+                  "lastName": "Dicker",
+                  "proTeamId": 24,
+                  "stats": [
+                    {
+                      "seasonId": 2025,
+                      "scoringPeriodId": 0,
+                      "statSourceId": 0,
+                      "statSplitTypeId": 1,
+                      "appliedTotal": 9.0,
+                      "stats": {
+                        "80": 2.0,
+                        "81": 2.0,
+                        "83": 2.0,
+                        "84": 2.0,
+                        "86": 3.0,
+                        "87": 3.0,
+                        "155": 1.0,
+                        "158": 9.0
+                      },
+                      "appliedStats": {
+                        "80": 6.0,
+                        "86": 3.0
+                      }
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "lineupSlotId": 0,
+              "playerId": 4379399,
+              "playerPoolEntry": {
+                "appliedStatTotal": 16.200000000000003,
+                "id": 4379399,
+                "player": {
+                  "defaultPositionId": 2,
+                  "eligibleSlots": [
+                    2,
+                    3,
+                    23,
+                    7,
+                    20,
+                    21
+                  ],
+                  "firstName": "James",
+                  "fullName": "James Cook III",
+                  "id": 4379399,
+                  "lastName": "Cook III",
+                  "proTeamId": 2,
+                  "stats": [
+                    {
+                      "seasonId": 2025,
+                      "scoringPeriodId": 0,
+                      "statSourceId": 0,
+                      "statSplitTypeId": 1,
+                      "appliedTotal": 16.2,
+                      "stats": {
+                        "23": 13.0,
+                        "24": 44.0,
+                        "25": 1.0,
+                        "27": 8.0,
+                        "28": 4.0,
+                        "29": 2.0,
+                        "30": 1.0,
+                        "33": 2.0
+                      },
+                      "appliedStats": {
+                        "24": 4.4,
+                        "25": 6.0,
+                        "42": 5.800000000000001
+                      }
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "lineupSlotId": 0,
+              "playerId": 4047365,
+              "playerPoolEntry": {
+                "appliedStatTotal": 13.000000000000002,
+                "id": 4047365,
+                "player": {
+                  "defaultPositionId": 2,
+                  "eligibleSlots": [
+                    2,
+                    3,
+                    23,
+                    7,
+                    20,
+                    21
+                  ],
+                  "firstName": "Josh",
+                  "fullName": "Josh Jacobs",
+                  "id": 4047365,
+                  "lastName": "Jacobs",
+                  "proTeamId": 9,
+                  "stats": [
+                    {
+                      "seasonId": 2025,
+                      "scoringPeriodId": 0,
+                      "statSourceId": 0,
+                      "statSplitTypeId": 1,
+                      "appliedTotal": 13.0,
+                      "stats": {
+                        "23": 19.0,
+                        "24": 66.0,
+                        "25": 1.0,
+                        "27": 13.0,
+                        "28": 6.0,
+                        "29": 3.0,
+                        "30": 2.0,
+                        "31": 1.0
+                      },
+                      "appliedStats": {
+                        "24": 6.6000000000000005,
+                        "25": 6.0,
+                        "42": 0.4
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        "teamId": 4,
+        "tiebreak": 0.0,
+        "totalPoints": 71.22
+      },
+      "home": {
+        "cumulativeScore": {
+          "losses": 0,
+          "scoreByStat": {
+            "128": {
+              "ineligible": false,
+              "rank": 0.0,
+              "result": null,
+              "score": 0.0
+            },
+            "129": {
+              "ineligible": false,
+              "rank": 0.0,
+              "result": null,
+              "score": 0.0
+            },
+            "130": {
+              "ineligible": false,
+              "rank": 0.0,
+              "result": null,
+              "score": 0.0
+            },
+            "3": {
+              "ineligible": false,
+              "rank": 0.0,
+              "result": null,
+              "score": 176.0
+            },
+            "4": {
+              "ineligible": false,
+              "rank": 0.0,
+              "result": null,
+              "score": 1.0
+            },
+            "132": {
+              "ineligible": false,
+              "rank": 0.0,
+              "result": null,
+              "score": 0.0
+            },
+            "133": {
+              "ineligible": false,
+              "rank": 0.0,
+              "result": null,
+              "score": 0.0
+            },
+            "134": {
+              "ineligible": false,
+              "rank": 0.0,
+              "result": null,
+              "score": 0.0
+            },
+            "198": {
+              "ineligible": false,
+              "rank": 0.0,
+              "result": null,
+              "score": 0.0
+            },
+            "135": {
+              "ineligible": false,
+              "rank": 0.0,
+              "result": null,
+              "score": 0.0
+            },
+            "72": {
+              "ineligible": false,
+              "rank": 0.0,
+              "result": null,
+              "score": 1.0
+            },
+            "136": {
+              "ineligible": false,
+              "rank": 0.0,
+              "result": null,
+              "score": 0.0
+            },
+            "201": {
+              "ineligible": false,
+              "rank": 0.0,
+              "result": null,
+              "score": 0.0
+            },
+            "77": {
+              "ineligible": false,
+              "rank": 0.0,
+              "result": null,
+              "score": 1.0
+            },
+            "206": {
+              "ineligible": false,
+              "rank": 0.0,
+              "result": null,
+              "score": 0.0
+            },
+            "80": {
+              "ineligible": false,
+              "rank": 0.0,
+              "result": null,
+              "score": 3.0
+            },
+            "209": {
+              "ineligible": false,
+              "rank": 0.0,
+              "result": null,
+              "score": 0.0
+            },
+            "19": {
+              "ineligible": false,
+              "rank": 0.0,
+              "result": null,
+              "score": 0.0
+            },
+            "20": {
+              "ineligible": false,
+              "rank": 0.0,
+              "result": null,
+              "score": 2.0
+            },
+            "85": {
+              "ineligible": false,
+              "rank": 0.0,
+              "result": null,
+              "score": 0.0
+            },
+            "86": {
+              "ineligible": false,
+              "rank": 0.0,
+              "result": null,
+              "score": 2.0
+            },
+            "24": {
+              "ineligible": false,
+              "rank": 0.0,
+              "result": null,
+              "score": 110.0
+            },
+            "25": {
+              "ineligible": false,
+              "rank": 0.0,
+              "result": null,
+              "score": 0.0
+            },
+            "89": {
+              "ineligible": false,
+              "rank": 0.0,
+              "result": null,
+              "score": 0.0
+            },
+            "26": {
+              "ineligible": false,
+              "rank": 0.0,
+              "result": null,
+              "score": 0.0
+            },
+            "90": {
+              "ineligible": false,
+              "rank": 0.0,
+              "result": null,
+              "score": 0.0
+            },
+            "91": {
+              "ineligible": false,
+              "rank": 0.0,
+              "result": null,
+              "score": 1.0
+            },
+            "92": {
+              "ineligible": false,
+              "rank": 0.0,
+              "result": null,
+              "score": 0.0
+            },
+            "93": {
+              "ineligible": false,
+              "rank": 0.0,
+              "result": null,
+              "score": 0.0
+            },
+            "95": {
+              "ineligible": false,
+              "rank": 0.0,
+              "result": null,
+              "score": 0.0
+            },
+            "96": {
+              "ineligible": false,
+              "rank": 0.0,
+              "result": null,
+              "score": 0.0
+            },
+            "97": {
+              "ineligible": false,
+              "rank": 0.0,
+              "result": null,
+              "score": 0.0
+            },
+            "98": {
+              "ineligible": false,
+              "rank": 0.0,
+              "result": null,
+              "score": 0.0
+            },
+            "99": {
+              "ineligible": false,
+              "rank": 0.0,
+              "result": null,
+              "score": 1.0
+            },
+            "101": {
+              "ineligible": false,
+              "rank": 0.0,
+              "result": null,
+              "score": 0.0
+            },
+            "102": {
+              "ineligible": false,
+              "rank": 0.0,
+              "result": null,
+              "score": 0.0
+            },
+            "103": {
+              "ineligible": false,
+              "rank": 0.0,
+              "result": null,
+              "score": 0.0
+            },
+            "104": {
+              "ineligible": false,
+              "rank": 0.0,
+              "result": null,
+              "score": 0.0
+            },
+            "42": {
+              "ineligible": false,
+              "rank": 0.0,
+              "result": null,
+              "score": 166.0
+            },
+            "43": {
+              "ineligible": false,
+              "rank": 0.0,
+              "result": null,
+              "score": 1.0
+            },
+            "44": {
+              "ineligible": false,
+              "rank": 0.0,
+              "result": null,
+              "score": 0.0
+            },
+            "123": {
+              "ineligible": false,
+              "rank": 0.0,
+              "result": null,
+              "score": 0.0
+            },
+            "124": {
+              "ineligible": false,
+              "rank": 0.0,
+              "result": null,
+              "score": 0.0
+            },
+            "125": {
+              "ineligible": false,
+              "rank": 0.0,
+              "result": null,
+              "score": 0.0
+            },
+            "63": {
+              "ineligible": false,
+              "rank": 0.0,
+              "result": null,
+              "score": 0.0
+            }
+          },
+          "statBySlot": null,
+          "ties": 0,
+          "wins": 0
+        },
+        "pointsByScoringPeriod": {
+          "1": 57.64
+        },
+        "rosterForCurrentScoringPeriod": {
+          "appliedStatTotal": 57.64,
+          "entries": [
+            {
+              "lineupSlotId": 4,
+              "playerId": 4362628,
+              "playerPoolEntry": {
+                "appliedStatTotal": 2.6,
+                "id": 4362628,
+                "player": {
+                  "defaultPositionId": 3,
+                  "eligibleSlots": [
+                    3,
+                    4,
+                    5,
+                    23,
+                    7,
+                    20,
+                    21
+                  ],
+                  "firstName": "Ja'Marr",
+                  "fullName": "Ja'Marr Chase",
+                  "id": 4362628,
+                  "lastName": "Chase",
+                  "proTeamId": 4,
+                  "stats": [
+                    {
+                      "seasonId": 2025,
+                      "scoringPeriodId": 1,
+                      "statSourceId": 1,
+                      "statSplitTypeId": 1,
+                      "appliedTotal": 13.16821232,
+                      "stats": {
+                        "23": 0.231247046,
+                        "24": 1.311311495,
+                        "25": 0.007633465,
+                        "26": 0.000439008,
+                        "35": 0.000424992,
+                        "36": 0.000297495,
+                        "37": 6.57e-05,
+                        "38": 2.24e-06
+                      },
+                      "appliedStats": {
+                        "72": -0.09633963,
+                        "24": 0.13113114950000002,
+                        "25": 0.04580079,
+                        "26": 0.000878016,
+                        "42": 8.77871816,
+                        "43": 4.2522484380000005,
+                        "44": 0.053489396,
+                        "63": 0.002286
+                      }
+                    },
+                    {
+                      "seasonId": 2025,
+                      "scoringPeriodId": 1,
+                      "statSourceId": 0,
+                      "statSplitTypeId": 1,
+                      "appliedTotal": 2.6,
+                      "stats": {
+                        "41": 2.0,
+                        "42": 26.0,
+                        "47": 5.0,
+                        "48": 2.0,
+                        "49": 1.0,
+                        "50": 1.0,
+                        "53": 2.0,
+                        "58": 5.0
+                      },
+                      "appliedStats": {
+                        "42": 2.6
+                      }
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "lineupSlotId": 2,
+              "playerId": 4685382,
+              "playerPoolEntry": {
+                "appliedStatTotal": 6.1000000000000005,
+                "id": 4685382,
+                "player": {
+                  "defaultPositionId": 2,
+                  "eligibleSlots": [
+                    25,
+                    2,
+                    3,
+                    23,
+                    7,
+                    20,
+                    21
+                  ],
+                  "firstName": "Omarion",
+                  "fullName": "Omarion Hampton",
+                  "id": 4685382,
+                  "lastName": "Hampton",
+                  "proTeamId": 24,
+                  "stats": [
+                    {
+                      "seasonId": 2025,
+                      "scoringPeriodId": 1,
+                      "statSourceId": 1,
+                      "statSplitTypeId": 1,
+                      "appliedTotal": 12.27325636,
+                      "stats": {
+                        "23": 14.31825037,
+                        "24": 62.90792583,
+                        "25": 0.611759672,
+                        "26": 0.029544593,
+                        "27": 12.0,
+                        "28": 6.0,
+                        "29": 3.0,
+                        "30": 2.0
+                      },
+                      "appliedStats": {
+                        "72": -0.13059418,
+                        "24": 6.290792583000001,
+                        "25": 3.670558032,
+                        "26": 0.059089186,
+                        "42": 1.7883697080000003,
+                        "43": 0.580002732,
+                        "44": 0.011408296,
+                        "63": 0.0036299999999999995
+                      }
+                    },
+                    {
+                      "seasonId": 2025,
+                      "scoringPeriodId": 1,
+                      "statSourceId": 0,
+                      "statSplitTypeId": 1,
+                      "appliedTotal": 6.1,
+                      "stats": {
+                        "23": 15.0,
+                        "24": 48.0,
+                        "27": 9.0,
+                        "28": 4.0,
+                        "29": 2.0,
+                        "30": 1.0,
+                        "33": 3.0,
+                        "34": 1.0
+                      },
+                      "appliedStats": {
+                        "24": 4.800000000000001,
+                        "42": 1.3
+                      }
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "lineupSlotId": 23,
+              "playerId": 4567048,
+              "playerPoolEntry": {
+                "appliedStatTotal": 2.4,
+                "id": 4567048,
+                "player": {
+                  "defaultPositionId": 2,
+                  "eligibleSlots": [
+                    2,
+                    3,
+                    23,
+                    7,
+                    20,
+                    21
+                  ],
+                  "firstName": "Kenneth",
+                  "fullName": "Kenneth Walker III",
+                  "id": 4567048,
+                  "lastName": "Walker III",
+                  "proTeamId": 26,
+                  "stats": [
+                    {
+                      "seasonId": 2025,
+                      "scoringPeriodId": 1,
+                      "statSourceId": 1,
+                      "statSplitTypeId": 1,
+                      "appliedTotal": 12.32581191,
+                      "stats": {
+                        "23": 15.21277901,
+                        "24": 66.09988568,
+                        "25": 0.528058929,
+                        "26": 0.0275,
+                        "27": 13.0,
+                        "28": 6.0,
+                        "29": 3.0,
+                        "30": 2.0
+                      },
+                      "appliedStats": {
+                        "72": -0.107357204,
+                        "24": 6.609988568,
+                        "25": 3.1683535739999997,
+                        "26": 0.055,
+                        "42": 2.027538728,
+                        "43": 0.5588279700000001,
+                        "44": 0.010478276,
+                        "63": 0.0029820000000000003
+                      }
+                    },
+                    {
+                      "seasonId": 2025,
+                      "scoringPeriodId": 1,
+                      "statSourceId": 0,
+                      "statSplitTypeId": 1,
+                      "appliedTotal": 2.4,
+                      "stats": {
+                        "23": 10.0,
+                        "24": 20.0,
+                        "27": 4.0,
+                        "28": 2.0,
+                        "29": 1.0,
+                        "33": 2.0,
+                        "34": 1.0,
+                        "39": 2.0
+                      },
+                      "appliedStats": {
+                        "24": 2.0,
+                        "42": 0.4
+                      }
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "lineupSlotId": 20,
+              "playerId": 3925357,
+              "playerPoolEntry": {
+                "appliedStatTotal": 2.7,
+                "id": 3925357,
+                "player": {
+                  "defaultPositionId": 3,
+                  "eligibleSlots": [
+                    3,
+                    4,
+                    5,
+                    23,
+                    7,
+                    20,
+                    21
+                  ],
+                  "firstName": "Calvin",
+                  "fullName": "Calvin Ridley",
+                  "id": 3925357,
+                  "lastName": "Ridley",
+                  "proTeamId": 10,
+                  "stats": [
+                    {
+                      "seasonId": 2025,
+                      "scoringPeriodId": 1,
+                      "statSourceId": 1,
+                      "statSplitTypeId": 1,
+                      "appliedTotal": 7.75363014,
+                      "stats": {
+                        "23": 0.456673783,
+                        "24": 2.623095516,
+                        "25": 0.019562807,
+                        "26": 0.001159941,
+                        "35": 0.000841034,
+                        "36": 0.000588724,
+                        "37": 0.000282,
+                        "38": 9.64e-06
+                      },
+                      "appliedStats": {
+                        "72": -0.068899094,
+                        "24": 0.26230955159999997,
+                        "25": 0.11737684200000001,
+                        "26": 0.002319882,
+                        "42": 5.5624378000000005,
+                        "43": 1.843328664,
+                        "44": 0.033100492,
+                        "63": 0.001656
+                      }
+                    },
+                    {
+                      "seasonId": 2025,
+                      "scoringPeriodId": 1,
+                      "statSourceId": 0,
+                      "statSplitTypeId": 1,
+                      "appliedTotal": 2.7,
+                      "stats": {
+                        "41": 4.0,
+                        "42": 27.0,
+                        "47": 5.0,
+                        "48": 2.0,
+                        "49": 1.0,
+                        "50": 1.0,
+                        "53": 4.0,
+                        "58": 8.0
+                      },
+                      "appliedStats": {
+                        "42": 2.7
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        "rosterForMatchupPeriod": {
+          "appliedStatTotal": 57.64,
+          "entries": [
+            {
+              "lineupSlotId": 0,
+              "playerId": 4426338,
+              "playerPoolEntry": {
+                "appliedStatTotal": 6.84,
+                "id": 4426338,
+                "player": {
+                  "defaultPositionId": 1,
+                  "eligibleSlots": [
+                    0,
+                    7,
+                    20,
+                    21
+                  ],
+                  "firstName": "Bo",
+                  "fullName": "Bo Nix",
+                  "id": 4426338,
+                  "lastName": "Nix",
+                  "proTeamId": 7,
+                  "stats": [
+                    {
+                      "seasonId": 2025,
+                      "scoringPeriodId": 0,
+                      "statSourceId": 0,
+                      "statSplitTypeId": 1,
+                      "appliedTotal": 6.84,
+                      "stats": {
+                        "0": 40.0,
+                        "1": 25.0,
+                        "2": 15.0,
+                        "3": 176.0,
+                        "4": 1.0,
+                        "5": 35.0,
+                        "6": 17.0,
+                        "7": 8.0
+                      },
+                      "appliedStats": {
+                        "3": 7.04,
+                        "4": 4.0,
+                        "20": -4.0,
+                        "72": -2.0,
+                        "24": 1.8
+                      }
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "lineupSlotId": 0,
+              "playerId": 4685382,
+              "playerPoolEntry": {
+                "appliedStatTotal": 6.1000000000000005,
+                "id": 4685382,
+                "player": {
+                  "defaultPositionId": 2,
+                  "eligibleSlots": [
+                    25,
+                    2,
+                    3,
+                    23,
+                    7,
+                    20,
+                    21
+                  ],
+                  "firstName": "Omarion",
+                  "fullName": "Omarion Hampton",
+                  "id": 4685382,
+                  "lastName": "Hampton",
+                  "proTeamId": 24,
+                  "stats": [
+                    {
+                      "seasonId": 2025,
+                      "scoringPeriodId": 0,
+                      "statSourceId": 0,
+                      "statSplitTypeId": 1,
+                      "appliedTotal": 6.1,
+                      "stats": {
+                        "23": 15.0,
+                        "24": 48.0,
+                        "27": 9.0,
+                        "28": 4.0,
+                        "29": 2.0,
+                        "30": 1.0,
+                        "33": 3.0,
+                        "34": 1.0
+                      },
+                      "appliedStats": {
+                        "24": 4.800000000000001,
+                        "42": 1.3
+                      }
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "lineupSlotId": 0,
+              "playerId": 4047646,
+              "playerPoolEntry": {
+                "appliedStatTotal": 0.8,
+                "id": 4047646,
+                "player": {
+                  "defaultPositionId": 3,
+                  "eligibleSlots": [
+                    3,
+                    4,
+                    5,
+                    23,
+                    7,
+                    20,
+                    21
+                  ],
+                  "firstName": "A.J.",
+                  "fullName": "A.J. Brown",
+                  "id": 4047646,
+                  "lastName": "Brown",
+                  "proTeamId": 21,
+                  "stats": [
+                    {
+                      "seasonId": 2025,
+                      "scoringPeriodId": 0,
+                      "statSourceId": 0,
+                      "statSplitTypeId": 1,
+                      "appliedTotal": 0.8,
+                      "stats": {
+                        "41": 1.0,
+                        "42": 8.0,
+                        "47": 1.0,
+                        "53": 1.0,
+                        "58": 1.0,
+                        "60": 8.0,
+                        "61": 8.0,
+                        "155": 1.0
+                      },
+                      "appliedStats": {
+                        "42": 0.8
+                      }
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "lineupSlotId": 0,
+              "playerId": 4430807,
+              "playerPoolEntry": {
+                "appliedStatTotal": 18.4,
+                "id": 4430807,
+                "player": {
+                  "defaultPositionId": 2,
+                  "eligibleSlots": [
+                    2,
+                    3,
+                    23,
+                    7,
+                    20,
+                    21
+                  ],
+                  "firstName": "Bijan",
+                  "fullName": "Bijan Robinson",
+                  "id": 4430807,
+                  "lastName": "Robinson",
+                  "proTeamId": 1,
+                  "stats": [
+                    {
+                      "seasonId": 2025,
+                      "scoringPeriodId": 0,
+                      "statSourceId": 0,
+                      "statSplitTypeId": 1,
+                      "appliedTotal": 18.4,
+                      "stats": {
+                        "23": 12.0,
+                        "24": 24.0,
+                        "27": 4.0,
+                        "28": 2.0,
+                        "29": 1.0,
+                        "33": 2.0,
+                        "34": 1.0,
+                        "39": 2.0
+                      },
+                      "appliedStats": {
+                        "24": 2.4000000000000004,
+                        "42": 10.0,
+                        "43": 6.0
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        "teamId": 6,
+        "tiebreak": 0.0,
+        "totalPoints": 57.64
+      },
+      "id": 1,
+      "matchupPeriodId": 1
+    },
+    {
+      "away": {
+        "cumulativeScore": {
+          "losses": 0,
+          "scoreByStat": {
+            "128": {
+              "ineligible": false,
+              "rank": 0.0,
+              "result": null,
+              "score": 0.0
+            },
+            "129": {
+              "ineligible": false,
+              "rank": 0.0,
+              "result": null,
+              "score": 0.0
+            },
+            "130": {
+              "ineligible": false,
+              "rank": 0.0,
+              "result": null,
+              "score": 1.0
+            },
+            "3": {
+              "ineligible": false,
+              "rank": 0.0,
+              "result": null,
+              "score": 233.0
+            },
+            "4": {
+              "ineligible": false,
+              "rank": 0.0,
+              "result": null,
+              "score": 1.0
+            },
+            "132": {
+              "ineligible": false,
+              "rank": 0.0,
+              "result": null,
+              "score": 0.0
+            },
+            "133": {
+              "ineligible": false,
+              "rank": 0.0,
+              "result": null,
+              "score": 0.0
+            },
+            "134": {
+              "ineligible": false,
+              "rank": 0.0,
+              "result": null,
+              "score": 0.0
+            },
+            "198": {
+              "ineligible": false,
+              "rank": 0.0,
+              "result": null,
+              "score": 1.0
+            },
+            "135": {
+              "ineligible": false,
+              "rank": 0.0,
+              "result": null,
+              "score": 0.0
+            },
+            "72": {
+              "ineligible": false,
+              "rank": 0.0,
+              "result": null,
+              "score": 0.0
+            },
+            "136": {
+              "ineligible": false,
+              "rank": 0.0,
+              "result": null,
+              "score": 0.0
+            },
+            "201": {
+              "ineligible": false,
+              "rank": 0.0,
+              "result": null,
+              "score": 1.0
+            },
+            "77": {
+              "ineligible": false,
+              "rank": 0.0,
+              "result": null,
+              "score": 0.0
+            },
+            "206": {
+              "ineligible": false,
+              "rank": 0.0,
+              "result": null,
+              "score": 0.0
+            },
+            "80": {
+              "ineligible": false,
+              "rank": 0.0,
+              "result": null,
+              "score": 0.0
+            },
+            "209": {
+              "ineligible": false,
+              "rank": 0.0,
+              "result": null,
+              "score": 0.0
+            },
+            "19": {
+              "ineligible": false,
+              "rank": 0.0,
+              "result": null,
+              "score": 0.0
+            },
+            "20": {
+              "ineligible": false,
+              "rank": 0.0,
+              "result": null,
+              "score": 0.0
+            },
+            "85": {
+              "ineligible": false,
+              "rank": 0.0,
+              "result": null,
+              "score": 0.0
+            },
+            "86": {
+              "ineligible": false,
+              "rank": 0.0,
+              "result": null,
+              "score": 4.0
+            },
+            "24": {
+              "ineligible": false,
+              "rank": 0.0,
+              "result": null,
+              "score": 186.0
+            },
+            "25": {
+              "ineligible": false,
+              "rank": 0.0,
+              "result": null,
+              "score": 2.0
+            },
+            "89": {
+              "ineligible": false,
+              "rank": 0.0,
+              "result": null,
+              "score": 0.0
+            },
+            "26": {
+              "ineligible": false,
+              "rank": 0.0,
+              "result": null,
+              "score": 0.0
+            },
+            "90": {
+              "ineligible": false,
+              "rank": 0.0,
+              "result": null,
+              "score": 1.0
+            },
+            "91": {
+              "ineligible": false,
+              "rank": 0.0,
+              "result": null,
+              "score": 0.0
+            },
+            "92": {
+              "ineligible": false,
+              "rank": 0.0,
+              "result": null,
+              "score": 0.0
+            },
+            "93": {
+              "ineligible": false,
+              "rank": 0.0,
+              "result": null,
+              "score": 0.0
+            },
+            "95": {
+              "ineligible": false,
+              "rank": 0.0,
+              "result": null,
+              "score": 0.0
+            },
+            "96": {
+              "ineligible": false,
+              "rank": 0.0,
+              "result": null,
+              "score": 0.0
+            },
+            "97": {
+              "ineligible": false,
+              "rank": 0.0,
+              "result": null,
+              "score": 0.0
+            },
+            "98": {
+              "ineligible": false,
+              "rank": 0.0,
+              "result": null,
+              "score": 0.0
+            },
+            "99": {
+              "ineligible": false,
+              "rank": 0.0,
+              "result": null,
+              "score": 2.0
+            },
+            "101": {
+              "ineligible": false,
+              "rank": 0.0,
+              "result": null,
+              "score": 0.0
+            },
+            "102": {
+              "ineligible": false,
+              "rank": 0.0,
+              "result": null,
+              "score": 0.0
+            },
+            "103": {
+              "ineligible": false,
+              "rank": 0.0,
+              "result": null,
+              "score": 0.0
+            },
+            "104": {
+              "ineligible": false,
+              "rank": 0.0,
+              "result": null,
+              "score": 0.0
+            },
+            "42": {
+              "ineligible": false,
+              "rank": 0.0,
+              "result": null,
+              "score": 180.0
+            },
+            "43": {
+              "ineligible": false,
+              "rank": 0.0,
+              "result": null,
+              "score": 4.0
+            },
+            "44": {
+              "ineligible": false,
+              "rank": 0.0,
+              "result": null,
+              "score": 0.0
+            },
+            "123": {
+              "ineligible": false,
+              "rank": 0.0,
+              "result": null,
+              "score": 0.0
+            },
+            "124": {
+              "ineligible": false,
+              "rank": 0.0,
+              "result": null,
+              "score": 0.0
+            },
+            "125": {
+              "ineligible": false,
+              "rank": 0.0,
+              "result": null,
+              "score": 0.0
+            },
+            "63": {
+              "ineligible": false,
+              "rank": 0.0,
+              "result": null,
+              "score": 0.0
+            }
+          },
+          "statBySlot": null,
+          "ties": 0,
+          "wins": 0
+        },
+        "pointsByScoringPeriod": {
+          "1": 107.92
+        },
+        "rosterForCurrentScoringPeriod": {
+          "appliedStatTotal": 107.92,
+          "entries": [
+            {
+              "lineupSlotId": 20,
+              "playerId": 4427366,
+              "playerPoolEntry": {
+                "appliedStatTotal": 14.500000000000002,
+                "id": 4427366,
+                "player": {
+                  "defaultPositionId": 2,
+                  "eligibleSlots": [
+                    2,
+                    3,
+                    23,
+                    7,
+                    20,
+                    21
+                  ],
+                  "firstName": "Breece",
+                  "fullName": "Breece Hall",
+                  "id": 4427366,
+                  "lastName": "Hall",
+                  "proTeamId": 20,
+                  "stats": [
+                    {
+                      "seasonId": 2025,
+                      "scoringPeriodId": 1,
+                      "statSourceId": 1,
+                      "statSplitTypeId": 1,
+                      "appliedTotal": 9.84317553,
+                      "stats": {
+                        "23": 13.56618701,
+                        "24": 55.60052083,
+                        "25": 0.264590024,
+                        "26": 0.01175014,
+                        "27": 11.0,
+                        "28": 5.0,
+                        "29": 2.0,
+                        "30": 2.0
+                      },
+                      "appliedStats": {
+                        "72": -0.20317915,
+                        "24": 5.560052083,
+                        "25": 1.5875401439999999,
+                        "26": 0.02350028,
+                        "42": 2.283792175,
+                        "43": 0.573152946,
+                        "44": 0.01269505,
+                        "63": 0.005622
+                      }
+                    },
+                    {
+                      "seasonId": 2025,
+                      "scoringPeriodId": 1,
+                      "statSourceId": 0,
+                      "statSplitTypeId": 1,
+                      "appliedTotal": 14.5,
+                      "stats": {
+                        "23": 19.0,
+                        "24": 107.0,
+                        "27": 21.0,
+                        "28": 10.0,
+                        "29": 5.0,
+                        "30": 4.0,
+                        "31": 2.0,
+                        "32": 1.0
+                      },
+                      "appliedStats": {
+                        "24": 10.700000000000001,
+                        "42": 3.8000000000000003
+                      }
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "lineupSlotId": 20,
+              "playerId": 4372016,
+              "playerPoolEntry": {
+                "appliedStatTotal": 3.0,
+                "id": 4372016,
+                "player": {
+                  "defaultPositionId": 3,
+                  "eligibleSlots": [
+                    3,
+                    4,
+                    5,
+                    23,
+                    7,
+                    20,
+                    21
+                  ],
+                  "firstName": "Jaylen",
+                  "fullName": "Jaylen Waddle",
+                  "id": 4372016,
+                  "lastName": "Waddle",
+                  "proTeamId": 15,
+                  "stats": [
+                    {
+                      "seasonId": 2025,
+                      "scoringPeriodId": 1,
+                      "statSourceId": 1,
+                      "statSplitTypeId": 1,
+                      "appliedTotal": 7.82664401,
+                      "stats": {
+                        "23": 0.233024543,
+                        "24": 1.330237505,
+                        "25": 0.012738854,
+                        "26": 0.000722,
+                        "35": 0.000428,
+                        "36": 0.0003,
+                        "37": 6.78e-05,
+                        "38": 2.31e-06
+                      },
+                      "appliedStats": {
+                        "72": -0.072412022,
+                        "24": 0.1330237505,
+                        "25": 0.076433124,
+                        "26": 0.001444,
+                        "42": 6.308250029,
+                        "43": 1.353918126,
+                        "44": 0.024265002,
+                        "63": 0.001722
+                      }
+                    },
+                    {
+                      "seasonId": 2025,
+                      "scoringPeriodId": 1,
+                      "statSourceId": 0,
+                      "statSplitTypeId": 1,
+                      "appliedTotal": 3.0,
+                      "stats": {
+                        "41": 4.0,
+                        "42": 30.0,
+                        "47": 6.0,
+                        "48": 3.0,
+                        "49": 1.0,
+                        "50": 1.0,
+                        "53": 4.0,
+                        "58": 5.0
+                      },
+                      "appliedStats": {
+                        "42": 3.0
+                      }
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "lineupSlotId": 20,
+              "playerId": 4361370,
+              "playerPoolEntry": {
+                "appliedStatTotal": 5.4,
+                "id": 4361370,
+                "player": {
+                  "defaultPositionId": 3,
+                  "eligibleSlots": [
+                    3,
+                    4,
+                    5,
+                    23,
+                    7,
+                    20,
+                    21
+                  ],
+                  "firstName": "Chris",
+                  "fullName": "Chris Olave",
+                  "id": 4361370,
+                  "lastName": "Olave",
+                  "proTeamId": 18,
+                  "stats": [
+                    {
+                      "seasonId": 2025,
+                      "scoringPeriodId": 1,
+                      "statSourceId": 1,
+                      "statSplitTypeId": 1,
+                      "appliedTotal": 7.52290746,
+                      "stats": {
+                        "42": 60.23909952,
+                        "43": 0.260729865,
+                        "44": 0.015184669,
+                        "45": 0.011103314,
+                        "46": 0.007256016,
+                        "47": 12.0,
+                        "48": 6.0,
+                        "49": 3.0
+                      },
+                      "appliedStats": {
+                        "72": -0.098061022,
+                        "42": 6.023909952,
+                        "43": 1.56437919,
+                        "44": 0.030369338,
+                        "63": 0.00231
+                      }
+                    },
+                    {
+                      "seasonId": 2025,
+                      "scoringPeriodId": 1,
+                      "statSourceId": 0,
+                      "statSplitTypeId": 1,
+                      "appliedTotal": 5.4,
+                      "stats": {
+                        "41": 7.0,
+                        "42": 54.0,
+                        "47": 10.0,
+                        "48": 5.0,
+                        "49": 2.0,
+                        "50": 2.0,
+                        "51": 1.0,
+                        "53": 7.0
+                      },
+                      "appliedStats": {
+                        "42": 5.4
+                      }
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "lineupSlotId": 23,
+              "playerId": 4567750,
+              "playerPoolEntry": {
+                "appliedStatTotal": 19.6,
+                "id": 4567750,
+                "player": {
+                  "defaultPositionId": 3,
+                  "eligibleSlots": [
+                    25,
+                    3,
+                    4,
+                    5,
+                    23,
+                    7,
+                    20,
+                    21
+                  ],
+                  "firstName": "Emeka",
+                  "fullName": "Emeka Egbuka",
+                  "id": 4567750,
+                  "lastName": "Egbuka",
+                  "proTeamId": 27,
+                  "stats": [
+                    {
+                      "seasonId": 2025,
+                      "scoringPeriodId": 1,
+                      "statSourceId": 1,
+                      "statSplitTypeId": 1,
+                      "appliedTotal": 9.08298863,
+                      "stats": {
+                        "23": 0.264962904,
+                        "24": 1.680479363,
+                        "25": 0.011130085,
+                        "26": 0.000746913,
+                        "35": 0.000487108,
+                        "36": 0.000340975,
+                        "37": 0.000111,
+                        "38": 3.8e-06
+                      },
+                      "appliedStats": {
+                        "101": 0.042245718,
+                        "102": 0.005991989999999999,
+                        "72": -0.054626926,
+                        "24": 0.1680479363,
+                        "25": 0.06678051,
+                        "26": 0.001493826,
+                        "42": 5.99026715,
+                        "43": 2.815936248
+                      }
+                    },
+                    {
+                      "seasonId": 2025,
+                      "scoringPeriodId": 1,
+                      "statSourceId": 0,
+                      "statSplitTypeId": 1,
+                      "appliedTotal": 19.6,
+                      "stats": {
+                        "23": 1.0,
+                        "24": 9.0,
+                        "27": 1.0,
+                        "39": 9.0,
+                        "40": 9.0,
+                        "41": 4.0,
+                        "42": 67.0,
+                        "43": 2.0
+                      },
+                      "appliedStats": {
+                        "24": 0.9,
+                        "42": 6.7,
+                        "43": 12.0
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        "rosterForMatchupPeriod": {
+          "appliedStatTotal": 107.92,
+          "entries": [
+            {
+              "lineupSlotId": 0,
+              "playerId": 4567750,
+              "playerPoolEntry": {
+                "appliedStatTotal": 19.6,
+                "id": 4567750,
+                "player": {
+                  "defaultPositionId": 3,
+                  "eligibleSlots": [
+                    25,
+                    3,
+                    4,
+                    5,
+                    23,
+                    7,
+                    20,
+                    21
+                  ],
+                  "firstName": "Emeka",
+                  "fullName": "Emeka Egbuka",
+                  "id": 4567750,
+                  "lastName": "Egbuka",
+                  "proTeamId": 27,
+                  "stats": [
+                    {
+                      "seasonId": 2025,
+                      "scoringPeriodId": 0,
+                      "statSourceId": 0,
+                      "statSplitTypeId": 1,
+                      "appliedTotal": 19.6,
+                      "stats": {
+                        "23": 1.0,
+                        "24": 9.0,
+                        "27": 1.0,
+                        "39": 9.0,
+                        "40": 9.0,
+                        "41": 4.0,
+                        "42": 67.0,
+                        "43": 2.0
+                      },
+                      "appliedStats": {
+                        "24": 0.9,
+                        "42": 6.7,
+                        "43": 12.0
+                      }
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "lineupSlotId": 0,
+              "playerId": 4432773,
+              "playerPoolEntry": {
+                "appliedStatTotal": 8.0,
+                "id": 4432773,
+                "player": {
+                  "defaultPositionId": 3,
+                  "eligibleSlots": [
+                    3,
+                    4,
+                    5,
+                    23,
+                    7,
+                    20,
+                    21
+                  ],
+                  "firstName": "Brian",
+                  "fullName": "Brian Thomas Jr.",
+                  "id": 4432773,
+                  "lastName": "Thomas Jr.",
+                  "proTeamId": 30,
+                  "stats": [
+                    {
+                      "seasonId": 2025,
+                      "scoringPeriodId": 0,
+                      "statSourceId": 0,
+                      "statSplitTypeId": 1,
+                      "appliedTotal": 8.0,
+                      "stats": {
+                        "23": 1.0,
+                        "24": 9.0,
+                        "25": 1.0,
+                        "27": 1.0,
+                        "39": 9.0,
+                        "40": 9.0,
+                        "41": 1.0,
+                        "42": 11.0
+                      },
+                      "appliedStats": {
+                        "24": 0.9,
+                        "25": 6.0,
+                        "42": 1.1
+                      }
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "lineupSlotId": 0,
+              "playerId": 3040151,
+              "playerPoolEntry": {
+                "appliedStatTotal": 8.5,
+                "id": 3040151,
+                "player": {
+                  "defaultPositionId": 4,
+                  "eligibleSlots": [
+                    5,
+                    6,
+                    23,
+                    7,
+                    20,
+                    21
+                  ],
+                  "firstName": "George",
+                  "fullName": "George Kittle",
+                  "id": 3040151,
+                  "lastName": "Kittle",
+                  "proTeamId": 25,
+                  "stats": [
+                    {
+                      "seasonId": 2025,
+                      "scoringPeriodId": 0,
+                      "statSourceId": 0,
+                      "statSplitTypeId": 1,
+                      "appliedTotal": 8.5,
+                      "stats": {
+                        "41": 4.0,
+                        "42": 25.0,
+                        "43": 1.0,
+                        "47": 5.0,
+                        "48": 2.0,
+                        "49": 1.0,
+                        "50": 1.0,
+                        "53": 4.0
+                      },
+                      "appliedStats": {
+                        "42": 2.5,
+                        "43": 6.0
+                      }
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "lineupSlotId": 0,
+              "playerId": -16028,
+              "playerPoolEntry": {
+                "appliedStatTotal": 8.0,
+                "id": -16028,
+                "player": {
+                  "defaultPositionId": 16,
+                  "eligibleSlots": [
+                    16,
+                    20,
+                    21
+                  ],
+                  "firstName": "Commanders",
+                  "fullName": "Commanders D/ST",
+                  "id": -16028,
+                  "lastName": "D/ST",
+                  "proTeamId": 28,
+                  "stats": [
+                    {
+                      "seasonId": 2025,
+                      "scoringPeriodId": 0,
+                      "statSourceId": 0,
+                      "statSplitTypeId": 1,
+                      "appliedTotal": 8.0,
+                      "stats": {
+                        "89": 0.0,
+                        "90": 1.0,
+                        "91": 0.0,
+                        "92": 0.0,
+                        "99": 2.0,
+                        "100": 4.0,
+                        "106": 1.0,
+                        "107": 28.0
+                      },
+                      "appliedStats": {
+                        "128": 0.0,
+                        "129": 0.0,
+                        "130": 2.0,
+                        "99": 2.0,
+                        "132": 0.0,
+                        "133": 0.0,
+                        "134": 0.0,
+                        "135": 0.0
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        "teamId": 1,
+        "tiebreak": 0.0,
+        "totalPoints": 107.92
+      },
+      "home": {
+        "cumulativeScore": {
+          "losses": 0,
+          "scoreByStat": {
+            "128": {
+              "ineligible": false,
+              "rank": 0.0,
+              "result": null,
+              "score": 0.0
+            },
+            "129": {
+              "ineligible": false,
+              "rank": 0.0,
+              "result": null,
+              "score": 0.0
+            },
+            "130": {
+              "ineligible": false,
+              "rank": 0.0,
+              "result": null,
+              "score": 0.0
+            },
+            "3": {
+              "ineligible": false,
+              "rank": 0.0,
+              "result": null,
+              "score": 209.0
+            },
+            "4": {
+              "ineligible": false,
+              "rank": 0.0,
+              "result": null,
+              "score": 2.0
+            },
+            "132": {
+              "ineligible": false,
+              "rank": 0.0,
+              "result": null,
+              "score": 1.0
+            },
+            "133": {
+              "ineligible": false,
+              "rank": 0.0,
+              "result": null,
+              "score": 0.0
+            },
+            "134": {
+              "ineligible": false,
+              "rank": 0.0,
+              "result": null,
+              "score": 0.0
+            },
+            "198": {
+              "ineligible": false,
+              "rank": 0.0,
+              "result": null,
+              "score": 0.0
+            },
+            "135": {
+              "ineligible": false,
+              "rank": 0.0,
+              "result": null,
+              "score": 0.0
+            },
+            "72": {
+              "ineligible": false,
+              "rank": 0.0,
+              "result": null,
+              "score": 0.0
+            },
+            "136": {
+              "ineligible": false,
+              "rank": 0.0,
+              "result": null,
+              "score": 0.0
+            },
+            "201": {
+              "ineligible": false,
+              "rank": 0.0,
+              "result": null,
+              "score": 0.0
+            },
+            "77": {
+              "ineligible": false,
+              "rank": 0.0,
+              "result": null,
+              "score": 0.0
+            },
+            "206": {
+              "ineligible": false,
+              "rank": 0.0,
+              "result": null,
+              "score": 0.0
+            },
+            "80": {
+              "ineligible": false,
+              "rank": 0.0,
+              "result": null,
+              "score": 2.0
+            },
+            "209": {
+              "ineligible": false,
+              "rank": 0.0,
+              "result": null,
+              "score": 0.0
+            },
+            "19": {
+              "ineligible": false,
+              "rank": 0.0,
+              "result": null,
+              "score": 0.0
+            },
+            "20": {
+              "ineligible": false,
+              "rank": 0.0,
+              "result": null,
+              "score": 0.0
+            },
+            "85": {
+              "ineligible": false,
+              "rank": 0.0,
+              "result": null,
+              "score": 0.0
+            },
+            "86": {
+              "ineligible": false,
+              "rank": 0.0,
+              "result": null,
+              "score": 1.0
+            },
+            "24": {
+              "ineligible": false,
+              "rank": 0.0,
+              "result": null,
+              "score": 176.0
+            },
+            "25": {
+              "ineligible": false,
+              "rank": 0.0,
+              "result": null,
+              "score": 2.0
+            },
+            "89": {
+              "ineligible": false,
+              "rank": 0.0,
+              "result": null,
+              "score": 0.0
+            },
+            "26": {
+              "ineligible": false,
+              "rank": 0.0,
+              "result": null,
+              "score": 0.0
+            },
+            "90": {
+              "ineligible": false,
+              "rank": 0.0,
+              "result": null,
+              "score": 0.0
+            },
+            "91": {
+              "ineligible": false,
+              "rank": 0.0,
+              "result": null,
+              "score": 0.0
+            },
+            "92": {
+              "ineligible": false,
+              "rank": 0.0,
+              "result": null,
+              "score": 0.0
+            },
+            "93": {
+              "ineligible": false,
+              "rank": 0.0,
+              "result": null,
+              "score": 0.0
+            },
+            "95": {
+              "ineligible": false,
+              "rank": 0.0,
+              "result": null,
+              "score": 1.0
+            },
+            "96": {
+              "ineligible": false,
+              "rank": 0.0,
+              "result": null,
+              "score": 0.0
+            },
+            "97": {
+              "ineligible": false,
+              "rank": 0.0,
+              "result": null,
+              "score": 0.0
+            },
+            "98": {
+              "ineligible": false,
+              "rank": 0.0,
+              "result": null,
+              "score": 0.0
+            },
+            "99": {
+              "ineligible": false,
+              "rank": 0.0,
+              "result": null,
+              "score": 4.0
+            },
+            "101": {
+              "ineligible": false,
+              "rank": 0.0,
+              "result": null,
+              "score": 0.0
+            },
+            "102": {
+              "ineligible": false,
+              "rank": 0.0,
+              "result": null,
+              "score": 0.0
+            },
+            "103": {
+              "ineligible": false,
+              "rank": 0.0,
+              "result": null,
+              "score": 0.0
+            },
+            "104": {
+              "ineligible": false,
+              "rank": 0.0,
+              "result": null,
+              "score": 0.0
+            },
+            "42": {
+              "ineligible": false,
+              "rank": 0.0,
+              "result": null,
+              "score": 339.0
+            },
+            "43": {
+              "ineligible": false,
+              "rank": 0.0,
+              "result": null,
+              "score": 1.0
+            },
+            "44": {
+              "ineligible": false,
+              "rank": 0.0,
+              "result": null,
+              "score": 0.0
+            },
+            "123": {
+              "ineligible": false,
+              "rank": 0.0,
+              "result": null,
+              "score": 0.0
+            },
+            "124": {
+              "ineligible": false,
+              "rank": 0.0,
+              "result": null,
+              "score": 0.0
+            },
+            "125": {
+              "ineligible": false,
+              "rank": 0.0,
+              "result": null,
+              "score": 0.0
+            },
+            "63": {
+              "ineligible": false,
+              "rank": 0.0,
+              "result": null,
+              "score": 0.0
+            }
+          },
+          "statBySlot": null,
+          "ties": 0,
+          "wins": 0
+        },
+        "pointsByScoringPeriod": {
+          "1": 97.86
+        },
+        "rosterForCurrentScoringPeriod": {
+          "appliedStatTotal": 97.86,
+          "entries": [
+            {
+              "lineupSlotId": 4,
+              "playerId": 4426515,
+              "playerPoolEntry": {
+                "appliedStatTotal": 13.1,
+                "id": 4426515,
+                "player": {
+                  "defaultPositionId": 3,
+                  "eligibleSlots": [
+                    3,
+                    4,
+                    5,
+                    23,
+                    7,
+                    20,
+                    21
+                  ],
+                  "firstName": "Puka",
+                  "fullName": "Puka Nacua",
+                  "id": 4426515,
+                  "lastName": "Nacua",
+                  "proTeamId": 14,
+                  "stats": [
+                    {
+                      "seasonId": 2025,
+                      "scoringPeriodId": 1,
+                      "statSourceId": 1,
+                      "statSplitTypeId": 1,
+                      "appliedTotal": 10.73308949,
+                      "stats": {
+                        "23": 0.786993944,
+                        "24": 4.350997024,
+                        "25": 0.042398461,
+                        "26": 0.002323409,
+                        "35": 0.001453778,
+                        "36": 0.001017645,
+                        "37": 0.000798,
+                        "38": 2.72e-05
+                      },
+                      "appliedStats": {
+                        "72": -0.090121068,
+                        "24": 0.4350997024,
+                        "25": 0.254390766,
+                        "26": 0.004646818,
+                        "42": 7.898813226000001,
+                        "43": 2.188479792,
+                        "44": 0.039614258,
+                        "63": 0.002166
+                      }
+                    },
+                    {
+                      "seasonId": 2025,
+                      "scoringPeriodId": 1,
+                      "statSourceId": 0,
+                      "statSplitTypeId": 1,
+                      "appliedTotal": 13.1,
+                      "stats": {
+                        "23": 1.0,
+                        "24": 1.0,
+                        "39": 1.0,
+                        "40": 1.0,
+                        "41": 10.0,
+                        "42": 130.0,
+                        "47": 26.0,
+                        "48": 13.0
+                      },
+                      "appliedStats": {
+                        "24": 0.1,
+                        "42": 13.0
+                      }
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "lineupSlotId": 4,
+              "playerId": 4595348,
+              "playerPoolEntry": {
+                "appliedStatTotal": 7.1000000000000005,
+                "id": 4595348,
+                "player": {
+                  "defaultPositionId": 3,
+                  "eligibleSlots": [
+                    3,
+                    4,
+                    5,
+                    23,
+                    7,
+                    20,
+                    21
+                  ],
+                  "firstName": "Malik",
+                  "fullName": "Malik Nabers",
+                  "id": 4595348,
+                  "lastName": "Nabers",
+                  "proTeamId": 19,
+                  "stats": [
+                    {
+                      "seasonId": 2025,
+                      "scoringPeriodId": 1,
+                      "statSourceId": 1,
+                      "statSplitTypeId": 1,
+                      "appliedTotal": 12.39791749,
+                      "stats": {
+                        "23": 0.239647307,
+                        "24": 1.412994055,
+                        "25": 0.01166982,
+                        "26": 0.00075922,
+                        "35": 0.000440465,
+                        "36": 0.000308325,
+                        "37": 7.71e-05,
+                        "38": 2.63e-06
+                      },
+                      "appliedStats": {
+                        "72": -0.10480091,
+                        "24": 0.1412994055,
+                        "25": 0.07001892,
+                        "26": 0.00151844,
+                        "42": 9.150196216000001,
+                        "43": 3.0594076679999995,
+                        "44": 0.077793754,
+                        "63": 0.002484
+                      }
+                    },
+                    {
+                      "seasonId": 2025,
+                      "scoringPeriodId": 1,
+                      "statSourceId": 0,
+                      "statSplitTypeId": 1,
+                      "appliedTotal": 7.1,
+                      "stats": {
+                        "41": 5.0,
+                        "42": 71.0,
+                        "47": 14.0,
+                        "48": 7.0,
+                        "49": 3.0,
+                        "50": 2.0,
+                        "51": 1.0,
+                        "53": 5.0
+                      },
+                      "appliedStats": {
+                        "42": 7.1000000000000005
+                      }
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "lineupSlotId": 2,
+              "playerId": 4430737,
+              "playerPoolEntry": {
+                "appliedStatTotal": 12.900000000000002,
+                "id": 4430737,
+                "player": {
+                  "defaultPositionId": 2,
+                  "eligibleSlots": [
+                    2,
+                    3,
+                    23,
+                    7,
+                    20,
+                    21
+                  ],
+                  "firstName": "Kyren",
+                  "fullName": "Kyren Williams",
+                  "id": 4430737,
+                  "lastName": "Williams",
+                  "proTeamId": 14,
+                  "stats": [
+                    {
+                      "seasonId": 2025,
+                      "scoringPeriodId": 1,
+                      "statSourceId": 1,
+                      "statSplitTypeId": 1,
+                      "appliedTotal": 13.70311578,
+                      "stats": {
+                        "23": 18.88785466,
+                        "24": 78.94967756,
+                        "25": 0.667402815,
+                        "26": 0.036573248,
+                        "27": 15.0,
+                        "28": 7.0,
+                        "29": 3.0,
+                        "30": 3.0
+                      },
+                      "appliedStats": {
+                        "72": -0.223656764,
+                        "24": 7.894967756,
+                        "25": 4.00441689,
+                        "26": 0.073146496,
+                        "42": 1.29500699,
+                        "43": 0.641325606,
+                        "44": 0.011608806,
+                        "63": 0.0063
+                      }
+                    },
+                    {
+                      "seasonId": 2025,
+                      "scoringPeriodId": 1,
+                      "statSourceId": 0,
+                      "statSplitTypeId": 1,
+                      "appliedTotal": 12.9,
+                      "stats": {
+                        "23": 18.0,
+                        "24": 66.0,
+                        "25": 1.0,
+                        "27": 13.0,
+                        "28": 6.0,
+                        "29": 3.0,
+                        "30": 2.0,
+                        "31": 1.0
+                      },
+                      "appliedStats": {
+                        "24": 6.6000000000000005,
+                        "25": 6.0,
+                        "42": 0.30000000000000004
+                      }
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "lineupSlotId": 0,
+              "playerId": 3916387,
+              "playerPoolEntry": {
+                "appliedStatTotal": 29.36,
+                "id": 3916387,
+                "player": {
+                  "defaultPositionId": 1,
+                  "eligibleSlots": [
+                    0,
+                    7,
+                    20,
+                    21
+                  ],
+                  "firstName": "Lamar",
+                  "fullName": "Lamar Jackson",
+                  "id": 3916387,
+                  "lastName": "Jackson",
+                  "proTeamId": 33,
+                  "stats": [
+                    {
+                      "seasonId": 2025,
+                      "scoringPeriodId": 1,
+                      "statSourceId": 1,
+                      "statSplitTypeId": 1,
+                      "appliedTotal": 22.00042418,
+                      "stats": {
+                        "0": 29.55871402,
+                        "1": 19.64996396,
+                        "2": 9.908750061,
+                        "3": 236.6871458,
+                        "4": 1.840522446,
+                        "5": 47.0,
+                        "6": 23.0,
+                        "7": 11.0
+                      },
+                      "appliedStats": {
+                        "19": 0.169036636,
+                        "3": 9.467485832,
+                        "4": 7.362089784,
+                        "20": -1.185603454,
+                        "72": -0.543821868,
+                        "24": 5.166042771000001,
+                        "25": 1.530144774,
+                        "26": 0.0199897
+                      }
+                    },
+                    {
+                      "seasonId": 2025,
+                      "scoringPeriodId": 1,
+                      "statSourceId": 0,
+                      "statSplitTypeId": 1,
+                      "appliedTotal": 29.36,
+                      "stats": {
+                        "0": 19.0,
+                        "1": 14.0,
+                        "2": 5.0,
+                        "3": 209.0,
+                        "4": 2.0,
+                        "5": 41.0,
+                        "6": 20.0,
+                        "7": 10.0
+                      },
+                      "appliedStats": {
+                        "3": 8.36,
+                        "4": 8.0,
+                        "24": 7.0,
+                        "25": 6.0
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        "rosterForMatchupPeriod": {
+          "appliedStatTotal": 97.86,
+          "entries": [
+            {
+              "lineupSlotId": 0,
+              "playerId": -16017,
+              "playerPoolEntry": {
+                "appliedStatTotal": 5.0,
+                "id": -16017,
+                "player": {
+                  "defaultPositionId": 16,
+                  "eligibleSlots": [
+                    16,
+                    20,
+                    21
+                  ],
+                  "firstName": "Patriots",
+                  "fullName": "Patriots D/ST",
+                  "id": -16017,
+                  "lastName": "D/ST",
+                  "proTeamId": 17,
+                  "stats": [
+                    {
+                      "seasonId": 2025,
+                      "scoringPeriodId": 0,
+                      "statSourceId": 0,
+                      "statSplitTypeId": 1,
+                      "appliedTotal": 5.0,
+                      "stats": {
+                        "89": 0.0,
+                        "90": 0.0,
+                        "91": 0.0,
+                        "92": 0.0,
+                        "95": 1.0,
+                        "99": 4.0,
+                        "100": 8.0,
+                        "107": 30.0
+                      },
+                      "appliedStats": {
+                        "128": 0.0,
+                        "129": 0.0,
+                        "130": 0.0,
+                        "99": 4.0,
+                        "132": -1.0,
+                        "133": 0.0,
+                        "134": 0.0,
+                        "135": 0.0
+                      }
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "lineupSlotId": 0,
+              "playerId": 16800,
+              "playerPoolEntry": {
+                "appliedStatTotal": 5.1000000000000005,
+                "id": 16800,
+                "player": {
+                  "defaultPositionId": 3,
+                  "eligibleSlots": [
+                    3,
+                    4,
+                    5,
+                    23,
+                    7,
+                    20,
+                    21
+                  ],
+                  "firstName": "Davante",
+                  "fullName": "Davante Adams",
+                  "id": 16800,
+                  "lastName": "Adams",
+                  "proTeamId": 14,
+                  "stats": [
+                    {
+                      "seasonId": 2025,
+                      "scoringPeriodId": 0,
+                      "statSourceId": 0,
+                      "statSplitTypeId": 1,
+                      "appliedTotal": 5.1,
+                      "stats": {
+                        "41": 4.0,
+                        "42": 51.0,
+                        "47": 10.0,
+                        "48": 5.0,
+                        "49": 2.0,
+                        "50": 2.0,
+                        "51": 1.0,
+                        "53": 4.0
+                      },
+                      "appliedStats": {
+                        "42": 5.1000000000000005
+                      }
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "lineupSlotId": 0,
+              "playerId": 4426515,
+              "playerPoolEntry": {
+                "appliedStatTotal": 13.1,
+                "id": 4426515,
+                "player": {
+                  "defaultPositionId": 3,
+                  "eligibleSlots": [
+                    3,
+                    4,
+                    5,
+                    23,
+                    7,
+                    20,
+                    21
+                  ],
+                  "firstName": "Puka",
+                  "fullName": "Puka Nacua",
+                  "id": 4426515,
+                  "lastName": "Nacua",
+                  "proTeamId": 14,
+                  "stats": [
+                    {
+                      "seasonId": 2025,
+                      "scoringPeriodId": 0,
+                      "statSourceId": 0,
+                      "statSplitTypeId": 1,
+                      "appliedTotal": 13.1,
+                      "stats": {
+                        "23": 1.0,
+                        "24": 1.0,
+                        "39": 1.0,
+                        "40": 1.0,
+                        "41": 10.0,
+                        "42": 130.0,
+                        "47": 26.0,
+                        "48": 13.0
+                      },
+                      "appliedStats": {
+                        "24": 0.1,
+                        "42": 13.0
+                      }
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "lineupSlotId": 0,
+              "playerId": 4430737,
+              "playerPoolEntry": {
+                "appliedStatTotal": 12.900000000000002,
+                "id": 4430737,
+                "player": {
+                  "defaultPositionId": 2,
+                  "eligibleSlots": [
+                    2,
+                    3,
+                    23,
+                    7,
+                    20,
+                    21
+                  ],
+                  "firstName": "Kyren",
+                  "fullName": "Kyren Williams",
+                  "id": 4430737,
+                  "lastName": "Williams",
+                  "proTeamId": 14,
+                  "stats": [
+                    {
+                      "seasonId": 2025,
+                      "scoringPeriodId": 0,
+                      "statSourceId": 0,
+                      "statSplitTypeId": 1,
+                      "appliedTotal": 12.9,
+                      "stats": {
+                        "23": 18.0,
+                        "24": 66.0,
+                        "25": 1.0,
+                        "27": 13.0,
+                        "28": 6.0,
+                        "29": 3.0,
+                        "30": 2.0,
+                        "31": 1.0
+                      },
+                      "appliedStats": {
+                        "24": 6.6000000000000005,
+                        "25": 6.0,
+                        "42": 0.30000000000000004
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        "teamId": 8,
+        "tiebreak": 0.0,
+        "totalPoints": 97.86
+      },
+      "id": 2,
+      "matchupPeriodId": 1
+    }
+  ],
+  "scoringPeriodId": 1,
+  "seasonId": 2025,
+  "segmentId": 0,
+  "settings": {
+    "isCustomizable": true,
+    "isPublic": true,
+    "scheduleSettings": {
+      "divisions": [
+        {
+          "id": 0,
+          "name": "Division 0"
+        },
+        {
+          "id": 1,
+          "name": "Division 1"
+        }
+      ],
+      "matchupPeriods": {
+        "1": [
+          1
+        ],
+        "2": [
+          2
+        ],
+        "3": [
+          3
+        ],
+        "4": [
+          4
+        ],
+        "5": [
+          5
+        ],
+        "6": [
+          6
+        ],
+        "7": [
+          7
+        ],
+        "8": [
+          8
+        ],
+        "9": [
+          9
+        ],
+        "10": [
+          10
+        ],
+        "11": [
+          11
+        ],
+        "12": [
+          12
+        ],
+        "13": [
+          13
+        ],
+        "14": [
+          14
+        ],
+        "15": [
+          15
+        ],
+        "16": [
+          16,
+          17
+        ]
+      },
+      "periodTypeId": 1
+    },
+    "scoringSettings": {
+      "scoringItems": [
+        {
+          "isReverseItem": false,
+          "points": 0.0,
+          "statId": 89
+        },
+        {
+          "isReverseItem": false,
+          "points": 0.0,
+          "statId": 90
+        },
+        {
+          "isReverseItem": false,
+          "points": 0.0,
+          "statId": 123
+        },
+        {
+          "isReverseItem": false,
+          "points": 2.0,
+          "statId": 206
+        },
+        {
+          "isReverseItem": false,
+          "points": 0.0,
+          "statId": 133
+        },
+        {
+          "isReverseItem": false,
+          "points": 6.0,
+          "statId": 25
+        },
+        {
+          "isReverseItem": false,
+          "points": 1.0,
+          "statId": 209
+        },
+        {
+          "isReverseItem": false,
+          "points": 0.0,
+          "statId": 134
+        },
+        {
+          "isReverseItem": false,
+          "points": -2.0,
+          "statId": 72
+        },
+        {
+          "isReverseItem": false,
+          "points": 0.0,
+          "statId": 135
+        },
+        {
+          "isReverseItem": false,
+          "points": 0.0,
+          "statId": 95
+        },
+        {
+          "isReverseItem": false,
+          "points": 0.0,
+          "statId": 136
+        },
+        {
+          "isReverseItem": false,
+          "points": 6.0,
+          "statId": 93
+        },
+        {
+          "isReverseItem": false,
+          "points": 0.0,
+          "statId": 98
+        },
+        {
+          "isReverseItem": false,
+          "points": 0.0,
+          "statId": 91
+        },
+        {
+          "isReverseItem": false,
+          "points": 0.0,
+          "statId": 96
+        },
+        {
+          "isReverseItem": false,
+          "points": 2.0,
+          "statId": 19
+        },
+        {
+          "isReverseItem": false,
+          "points": 6.0,
+          "statId": 43
+        },
+        {
+          "isReverseItem": false,
+          "points": 0.0,
+          "statId": 97
+        },
+        {
+          "isReverseItem": false,
+          "points": 6.0,
+          "statId": 102
+        },
+        {
+          "isReverseItem": false,
+          "points": 4.0,
+          "statId": 4
+        },
+        {
+          "isReverseItem": false,
+          "points": -2.0,
+          "statId": 20
+        },
+        {
+          "isReverseItem": false,
+          "points": 6.0,
+          "statId": 103
+        },
+        {
+          "isReverseItem": false,
+          "points": 0.1,
+          "statId": 24
+        },
+        {
+          "isReverseItem": false,
+          "points": 6.0,
+          "statId": 101
+        },
+        {
+          "isReverseItem": false,
+          "points": 6.0,
+          "statId": 63
+        },
+        {
+          "isReverseItem": false,
+          "points": 3.0,
+          "statId": 80
+        },
+        {
+          "isReverseItem": false,
+          "points": 6.0,
+          "statId": 104
+        },
+        {
+          "isReverseItem": false,
+          "points": 2.0,
+          "statId": 26
+        },
+        {
+          "isReverseItem": false,
+          "points": 4.0,
+          "statId": 77
+        },
+        {
+          "isReverseItem": false,
+          "points": 0.0,
+          "statId": 128
+        },
+        {
+          "isReverseItem": false,
+          "points": 0.0,
+          "statId": 92
+        },
+        {
+          "isReverseItem": false,
+          "points": 0.0,
+          "statId": 99
+        },
+        {
+          "isReverseItem": false,
+          "points": 0.0,
+          "statId": 125
+        },
+        {
+          "isReverseItem": false,
+          "points": -1.0,
+          "statId": 85
+        },
+        {
+          "isReverseItem": false,
+          "points": 0.04,
+          "statId": 3
+        },
+        {
+          "isReverseItem": false,
+          "points": 0.0,
+          "statId": 124
+        },
+        {
+          "isReverseItem": false,
+          "points": 0.0,
+          "statId": 132
+        },
+        {
+          "isReverseItem": false,
+          "points": 1.0,
+          "statId": 86
+        },
+        {
+          "isReverseItem": false,
+          "points": 0.1,
+          "statId": 42
+        },
+        {
+          "isReverseItem": false,
+          "points": 0.0,
+          "statId": 129
+        },
+        {
+          "isReverseItem": false,
+          "points": 2.0,
+          "statId": 44
+        },
+        {
+          "isReverseItem": false,
+          "points": 5.0,
+          "statId": 201
+        },
+        {
+          "isReverseItem": false,
+          "points": 0.0,
+          "statId": 130
+        },
+        {
+          "isReverseItem": false,
+          "points": 5.0,
+          "statId": 198
+        }
+      ]
+    }
+  },
+  "status": {
+    "activatedDate": 1748275822412,
+    "createdAsLeagueType": 0,
+    "currentLeagueType": 0,
+    "currentMatchupPeriod": 16,
+    "finalScoringPeriod": 17,
+    "firstScoringPeriod": 1,
+    "isActive": true,
+    "isExpired": false,
+    "isFull": true,
+    "isPlayoffMatchupEdited": false,
+    "isToBeDeleted": false,
+    "isViewable": false,
+    "isWaiverOrderEdited": false,
+    "latestScoringPeriod": 19,
+    "previousSeasons": [
+      2017,
+      2018,
+      2019,
+      2020,
+      2021,
+      2022,
+      2023,
+      2024
+    ],
+    "standingsUpdateDate": 1767602651897,
+    "teamsJoined": 8,
+    "transactionScoringPeriod": 19,
+    "waiverLastExecutionDate": 1770020267534,
+    "waiverProcessStatus": {
+      "2025-08-16T07:08:57.063+00:00": 4,
+      "2025-08-17T07:19:05.142+00:00": 1,
+      "2025-08-21T07:08:08.342+00:00": 1,
+      "2025-08-29T07:12:21.459+00:00": 1,
+      "2025-09-10T07:33:45.208+00:00": 8,
+      "2025-09-11T07:14:00.780+00:00": 1,
+      "2025-09-12T07:50:39.741+00:00": 1,
+      "2025-09-17T07:34:19.114+00:00": 9,
+      "2025-09-19T07:48:21.241+00:00": 1,
+      "2025-09-24T07:28:26.817+00:00": 7,
+      "2025-10-01T07:11:28.604+00:00": 10,
+      "2025-10-02T07:52:52.687+00:00": 1,
+      "2025-10-03T08:05:01.154+00:00": 2,
+      "2025-10-04T08:04:47.383+00:00": 2,
+      "2025-10-06T08:06:29.155+00:00": 1,
+      "2025-10-08T07:33:18.319+00:00": 7,
+      "2025-10-09T08:05:19.809+00:00": 1,
+      "2025-10-10T07:32:40.307+00:00": 1,
+      "2025-10-15T07:12:51.039+00:00": 6,
+      "2025-10-16T07:08:12.386+00:00": 2,
+      "2025-10-22T07:47:18.300+00:00": 4,
+      "2025-10-24T09:14:10.466+00:00": 1,
+      "2025-10-29T07:38:08.525+00:00": 4,
+      "2025-11-05T09:03:46.103+00:00": 7,
+      "2025-11-12T08:36:23.955+00:00": 5,
+      "2025-11-14T08:25:33.587+00:00": 1,
+      "2025-11-19T09:28:15.890+00:00": 5,
+      "2025-11-20T08:03:30.879+00:00": 1,
+      "2025-11-26T09:30:15.136+00:00": 6,
+      "2025-12-03T08:26:11.931+00:00": 12,
+      "2025-12-05T08:23:48.641+00:00": 1,
+      "2025-12-10T08:04:20.031+00:00": 7,
+      "2025-12-17T08:36:25.574+00:00": 5,
+      "2025-12-24T09:14:02.847+00:00": 5,
+      "2025-12-31T08:38:12.769+00:00": 3
+    }
+  }
+}

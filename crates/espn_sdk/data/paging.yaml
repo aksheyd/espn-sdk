@@ -1,0 +1,55 @@
+# Pagination and season URL cut.
+modern_season: 2018
+page_limit: 500
+max_pages: 20
+max_transaction_weeks: 23
+transaction_concurrency: 4
+activity_default_limit: 25
+activity_limit_per_message_set: 25
+players_wl_scoring_period: 0
+player_card_top_periods: 16
+stat_source_actual: 0
+stat_source_projected: 1
+stat_split_weekly: 1
+history_array_index: 0
+fa_pro_team_id: 0
+wsh_pro_team_id: 28
+dst_lineup_slot_id: 16
+receptions_preferred_stat_id: 53
+receptions_legacy_stat_id: 41
+kona_empty_offset: 0
+test_timeout_millis: 50
+sort_priority_primary: 1
+sort_asc_owned: false
+yyyymmdd_min: 10000101
+yyyymmdd_max: 99991231
+playoff_tier_none: "NONE"
+winner_none: "NONE"
+home_away_home: "home"
+owner_fallback: "member"
+player_card_stat_prefixes:
+  - "00"
+  - "10"
+  - "01"
+  - "11"
+  - "02"
+projection_slot_names:
+  - Quarterback
+  - RunningBack
+  - WideReceiver
+  - TightEnd
+  - DefenseSpecialTeams
+  - Kicker
+default_transaction_type_names:
+  - FreeAgent
+  - Waiver
+  - WaiverError
+  - TradeAccept
+flex_slot_names:
+  - RbWr
+  - WrTe
+  - Superflex
+  - DefensiveLine
+  - DefensiveBack
+  - IdpFlex
+  - Flex

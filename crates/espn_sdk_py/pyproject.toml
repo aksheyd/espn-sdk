@@ -1,0 +1,26 @@
+[build-system]
+requires = ["maturin>=1.9,<2"]
+build-backend = "maturin"
+
+[project]
+name = "espn-sdk"
+version = "0.1.0"
+description = "Unofficial ESPN Fantasy Football SDK: typed reads of ESPN's fantasy football web APIs. Not affiliated with ESPN."
+readme = "README.md"
+requires-python = ">=3.9"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "Akshey Deokule" }]
+keywords = ["espn", "fantasy", "football", "nfl"]
+classifiers = [
+    "Programming Language :: Rust",
+    "Programming Language :: Python :: Implementation :: CPython",
+    "Typing :: Typed",
+]
+
+[project.urls]
+Repository = "https://github.com/aksheyd/espn-sdk"
+Documentation = "https://github.com/aksheyd/espn-sdk/blob/main/docs/python.md"
+
+[tool.maturin]
+module-name = "espn_sdk"
