@@ -68,20 +68,23 @@ async def main(league_id, espn_s2, swid):
 
 ## Errors
 
-A failed read raises `RuntimeError`. The message never contains a cookie or the ESPN body.
+Every failure is an `espn_sdk.EspnError`, with a subclass for each case worth handling on its own:
 
 ```python
 try:
     body = await c.league_body(2025)
-except RuntimeError as e:
-    print(e)
+except espn_sdk.LeagueNotVisibleError:
+    print("the cookies expired, or that account is not in the league")
+except espn_sdk.RateLimitError as e:
+    print("slow down", e.retry_after)
+except espn_sdk.DecodeError as e:
+    print("ESPN changed", e.field)
+except espn_sdk.EspnError as e:
+    print(e.code, e.status, e)
 ```
 
-Common messages:
+`EspnError` is a `RuntimeError`, so code written for earlier versions still works. [errors.md](errors.md) lists every code and class.
 
-- `ESPN league is not visible with the cookies sent on this request`
-- `ESPN returned 401 (cookies were not sent on this request)`: the league is private
-- `ESPN returned 404`
-- `ESPN returned 429`
-- `ESPN response could not be decoded: body: unexpected string at teams[0].record`: ESPN changed a known field's type. The message names the field and the JSON type ESPN sent, never the value
-- `this method needs a league id; use Client::new(league_id)`
+## Retries and proxies
+
+Brief failures are retried up to twice. `c.with_max_retries(0)` turns that off. `c.with_proxy("http://host:8080")` sends every request through a proxy. [errors.md](errors.md) has the details.

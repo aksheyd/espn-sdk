@@ -1,3 +1,5 @@
+mod errors;
+
 use std::sync::Mutex;
 
 use espn_sdk_core::{
@@ -9,6 +11,8 @@ use espn_sdk_core::{
 use pyo3::exceptions::PyRuntimeError;
 use pyo3::prelude::*;
 use serde::Serialize;
+
+use crate::errors::py_err;
 
 #[pyclass]
 struct Client {
@@ -34,13 +38,15 @@ impl Client {
     }
 
     fn with_cookies(&self, espn_s2: &str, swid: &str) -> PyResult<()> {
-        let mut guard = self
-            .inner
-            .lock()
-            .map_err(|_| PyRuntimeError::new_err("client lock"))?;
-        let next = guard.clone().with_cookies(espn_s2, swid).map_err(py_err)?;
-        *guard = next;
-        Ok(())
+        self.update(|core| core.with_cookies(espn_s2, swid))
+    }
+
+    fn with_proxy(&self, url: &str) -> PyResult<()> {
+        self.update(|core| core.with_proxy(url))
+    }
+
+    fn with_max_retries(&self, max_retries: u32) -> PyResult<()> {
+        self.update(|core| Ok(core.with_max_retries(max_retries)))
     }
 
     fn league_body<'py>(&self, py: Python<'py>, season: u16) -> PyResult<Bound<'py, PyAny>> {
@@ -420,18 +426,26 @@ impl Client {
             .map_err(|_| PyRuntimeError::new_err("client lock"))?;
         Ok(guard.clone())
     }
+
+    fn update(
+        &self,
+        change: impl FnOnce(Core) -> Result<Core, espn_sdk_core::Error>,
+    ) -> PyResult<()> {
+        let mut guard = self
+            .inner
+            .lock()
+            .map_err(|_| PyRuntimeError::new_err("client lock"))?;
+        *guard = change(guard.clone()).map_err(py_err)?;
+        Ok(())
+    }
 }
 
 #[pymodule]
 fn espn_sdk(m: &Bound<'_, PyModule>) -> PyResult<()> {
     m.add_class::<Client>()?;
-    Ok(())
+    errors::register(m)
 }
 
 fn json_of<T: Serialize>(value: &T) -> PyResult<String> {
     serde_json::to_string(value).map_err(|_| PyRuntimeError::new_err("body is not JSON"))
-}
-
-fn py_err(err: espn_sdk_core::Error) -> PyErr {
-    PyRuntimeError::new_err(err.to_string())
 }

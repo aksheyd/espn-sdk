@@ -12,7 +12,7 @@ The nicer models are mapped from that body. They may unwrap history, join pages,
 
 Python and JavaScript expose the passthrough bodies. TypeScript types come from the napi-rs `index.d.ts`.
 
-Cookies stay in memory. They are sent only to the fantasy origins, `lm-api-reads.fantasy.espn.com` and `lm-api-communication.fantasy.espn.com`, never to `site.api.espn.com`. The library never reads the environment.
+Cookies stay in memory. They are sent only to the fantasy origins, `lm-api-reads.fantasy.espn.com` and `lm-api-communication.fantasy.espn.com`, never to `site.api.espn.com`. The library never reads the environment, so a proxy is an explicit `with_proxy` URL.
 
 ## Rules
 
@@ -28,6 +28,7 @@ Cookies stay in memory. They are sent only to the fantasy origins, `lm-api-reads
 ## Checks
 
 - `just check`
+- `just smoke` builds the Python and Node packages and calls them through `scripts/fake_espn.py`, a local HTTPS proxy that answers from the fixtures.
 - `just scrub-fixture <in> <out> [--trim N] [--keep k1,k2] [--drop k1,k2]` anonymizes an ESPN body before it becomes a fixture. Never commit a raw ESPN body. `every_fixture_is_scrubbed` fails on a real member GUID, member or team name, league name, or message text, and on any league id other than the fake 123456 in a `leagueId`, `leagueIds`, URL, or league `id`.
 - `just live-check` runs every read serially, with a short pause, and reports every failure at the end. Exit 1 means a read failed. Exit 2 means the setup is wrong. With no league variables set it runs only the public reads.
 - Activity and the message board pass on any successful body. An empty topic list is a pass.

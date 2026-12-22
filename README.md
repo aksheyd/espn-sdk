@@ -51,6 +51,7 @@ console.log(body.events.length);
 - [Rust](docs/rust.md)
 - [Python](docs/python.md)
 - [TypeScript](docs/typescript.md)
+- [Errors, retries, and proxies](docs/errors.md)
 - [League access](docs/league-access.md): league id and cookies for a private league
 
 ## Develop

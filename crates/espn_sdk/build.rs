@@ -153,7 +153,8 @@ fn emit_http(s: &mut String, v: &Value) {
         if val.is_string() {
             writeln!(s, "    pub const {ident}: &str = {};", lit_str(val)).unwrap();
         } else if let Some(n) = val.as_u64() {
-            writeln!(s, "    pub const {ident}: u64 = {n};").unwrap();
+            let ty = if *k == "max_retries" { "u32" } else { "u64" };
+            writeln!(s, "    pub const {ident}: {ty} = {n};").unwrap();
         } else {
             panic!("http.yaml {k}: unsupported {val}");
         }
@@ -163,6 +164,10 @@ fn emit_http(s: &mut String, v: &Value) {
     );
     s.push_str(
         "    pub const CONNECT_TIMEOUT: Duration = Duration::from_secs(CONNECT_TIMEOUT_SECS);\n",
+    );
+    s.push_str("    pub const RETRY_BASE: Duration = Duration::from_millis(RETRY_BASE_MILLIS);\n");
+    s.push_str(
+        "    pub const RETRY_AFTER_MAX: Duration = Duration::from_secs(RETRY_AFTER_MAX_SECS);\n",
     );
     s.push_str("}\n\n");
 }

@@ -229,7 +229,7 @@ async fn call(State(app): State<Arc<App>>, Json(req): Json<Call>) -> Response {
             json!({
                 "ok": false,
                 "error": e.to_string(),
-                "kind": error_kind(&e),
+                "kind": e.code(),
             }),
         ),
     };
@@ -271,28 +271,6 @@ enum CallError {
 impl From<espn_sdk::Error> for CallError {
     fn from(e: espn_sdk::Error) -> Self {
         Self::Espn(e)
-    }
-}
-
-fn error_kind(e: &espn_sdk::Error) -> &'static str {
-    use espn_sdk::Error::*;
-    match e {
-        Unauthorized { .. } => "Unauthorized",
-        LeagueNotVisible => "LeagueNotVisible",
-        NotFound => "NotFound",
-        Forbidden => "Forbidden",
-        RateLimited => "RateLimited",
-        Status { .. } => "Status",
-        Redirect => "Redirect",
-        Timeout => "Timeout",
-        Connect => "Connect",
-        Request => "Request",
-        Decode(_) => "Decode",
-        InvalidCookies => "InvalidCookies",
-        InvalidDateWindow => "InvalidDateWindow",
-        InvalidWeekRange => "InvalidWeekRange",
-        PageCap { .. } => "PageCap",
-        MissingLeagueId => "MissingLeagueId",
     }
 }
 

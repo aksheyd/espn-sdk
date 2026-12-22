@@ -119,7 +119,7 @@ match client.league(espn_sdk::LeagueParams::new(2025)).await {
     Err(Error::LeagueNotVisible) => eprintln!("these cookies cannot see the league"),
     Err(Error::Unauthorized { reason }) => eprintln!("private league: {reason}"),
     Err(Error::NotFound) => eprintln!("no such league or season"),
-    Err(Error::RateLimited) => eprintln!("slow down"),
+    Err(Error::RateLimited { retry_after }) => eprintln!("slow down: {retry_after:?}"),
     Err(Error::Decode(e)) => eprintln!("ESPN changed a field: {e}"),
     Err(e) => eprintln!("{e}"),
 }
@@ -128,3 +128,5 @@ match client.league(espn_sdk::LeagueParams::new(2025)).await {
 `DecodeError::field()` names the ESPN field that changed, such as `teams[0].record`. The message adds the JSON type ESPN sent, never the value.
 
 `MissingLeagueId` means a league read ran on `Client::public()`. `InvalidCookies`, `InvalidDateWindow`, and `InvalidWeekRange` are input errors raised before any request. `PageCap` means a mapped player read stopped at the page limit instead of returning a partial list.
+
+`Error::code()` is a stable name for each failure, shared with Python and Node. [errors.md](errors.md) lists them, and covers retries (`with_max_retries`) and proxies (`with_proxy`).

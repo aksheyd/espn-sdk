@@ -23,6 +23,7 @@
   },
   "napi": {
     "binaryName": "espn-sdk",
+    "dtsHeaderFile": "types.d.ts",
     "targets": [
       "x86_64-unknown-linux-gnu",
       "aarch64-unknown-linux-gnu",

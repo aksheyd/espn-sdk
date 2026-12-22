@@ -66,21 +66,27 @@ const active = JSON.parse(await pub.playersWlBody(2025));
 
 ## Errors
 
-A failed read rejects with an `Error`. The message never contains a cookie or the ESPN body.
+A failed read rejects with an `Error` that carries a `code`. The `EspnError` and `EspnErrorCode` types describe it:
 
 ```typescript
+import type { EspnError } from "espn-sdk";
+
 try {
   await c.leagueBody(2025);
 } catch (e) {
-  console.error((e as Error).message);
+  const err = e as EspnError;
+  switch (err.code) {
+    case "LEAGUE_NOT_VISIBLE": // the cookies expired, or that account is not in the league
+    case "RATE_LIMITED":       // err.retryAfter is the wait in seconds, when ESPN sent one
+    case "DECODE":             // err.field is the ESPN field that changed
+    default:
+      console.error(err.code, err.status, err.message);
+  }
 }
 ```
 
-Common messages:
+[errors.md](errors.md) lists every code.
 
-- `ESPN league is not visible with the cookies sent on this request`
-- `ESPN returned 401 (cookies were not sent on this request)`: the league is private
-- `ESPN returned 404`
-- `ESPN returned 429`
-- `ESPN response could not be decoded: body: unexpected string at teams[0].record`: ESPN changed a known field's type. The message names the field and the JSON type ESPN sent, never the value
-- `this method needs a league id; use Client::new(league_id)`
+## Retries and proxies
+
+Brief failures are retried up to twice. `c.withMaxRetries(0)` turns that off. `c.withProxy("http://host:8080")` sends every request through a proxy. [errors.md](errors.md) has the details.
