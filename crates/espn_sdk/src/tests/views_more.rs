@@ -188,6 +188,46 @@ fn flipping_a_typed_field_in_each_new_fixture_is_decode() {
             .unwrap_or_else(|| panic!("{name} has no {pointer}"));
         *slot = json!("flipped");
         let err = check(&body).expect_err(name);
-        assert!(matches!(err, Error::Decode(_)), "{name} {pointer}");
+        let Error::Decode(err) = err else {
+            panic!("{name} {pointer}: {err:?}");
+        };
+        let mut field = String::new();
+        for part in pointer.split('/').skip(1) {
+            if part.parse::<usize>().is_ok() {
+                field.push_str(&format!("[{part}]"));
+            } else {
+                if !field.is_empty() {
+                    field.push('.');
+                }
+                field.push_str(part);
+            }
+        }
+        assert_eq!(err.field(), Some(field.as_str()), "{name}");
+        assert_eq!(
+            err.to_string(),
+            format!("case: unexpected string at {field}")
+        );
+    }
+}
+
+#[test]
+fn decode_error_hides_keys_that_are_data() {
+    type ByMember = std::collections::BTreeMap<String, payload::Team>;
+    let body = json!({"{0F0F-1234}": {"id": "secret-value"}});
+    let err = crate::de::from_value::<ByMember>(&body, "case").unwrap_err();
+    assert_eq!(
+        err.to_string(),
+        "ESPN response could not be decoded: case: unexpected string at *.id"
+    );
+}
+
+#[test]
+fn a_number_error_does_not_quote_the_value() {
+    let bad = json!("secret-value");
+    for message in [
+        crate::de::value_i64(&bad).unwrap_err(),
+        crate::de::value_f64(&bad).unwrap_err(),
+    ] {
+        assert!(!message.contains("secret-value"));
     }
 }

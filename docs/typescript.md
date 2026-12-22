@@ -82,5 +82,5 @@ Common messages:
 - `ESPN returned 401 (cookies were not sent on this request)`: the league is private
 - `ESPN returned 404`
 - `ESPN returned 429`
-- `ESPN response could not be decoded`: ESPN changed a known field's type
+- `ESPN response could not be decoded: body: unexpected string at teams[0].record`: ESPN changed a known field's type. The message names the field and the JSON type ESPN sent, never the value
 - `this method needs a league id; use Client::new(league_id)`

@@ -30,11 +30,21 @@ impl fmt::Display for AuthReason {
 #[derive(Clone, Debug, Eq, PartialEq)]
 pub struct DecodeError {
     what: SmolStr,
+    field: Option<SmolStr>,
 }
 
 impl DecodeError {
     pub(crate) fn new(what: impl Into<SmolStr>) -> Self {
-        Self { what: what.into() }
+        Self {
+            what: what.into(),
+            field: None,
+        }
+    }
+
+    /// The ESPN field that no longer has its known type, such as
+    /// `teams[0].record`. [`None`] when the failure is not about one field.
+    pub fn field(&self) -> Option<&str> {
+        self.field.as_deref()
     }
 }
 
@@ -80,7 +90,7 @@ pub enum Error {
     #[error("request failed")]
     Request,
 
-    #[error("ESPN response could not be decoded")]
+    #[error("ESPN response could not be decoded: {0}")]
     Decode(#[source] Box<DecodeError>),
 
     #[error("cookie values contain a character that is not a cookie-octet")]
@@ -118,6 +128,18 @@ fn page_cap_msg(pages: &u32, fetched: &u32, total: &Option<u32>) -> String {
 impl Error {
     pub(crate) fn decode(what: impl Into<SmolStr>) -> Self {
         Self::Decode(Box::new(DecodeError::new(what)))
+    }
+
+    pub(crate) fn decode_at(what: &str, field: String, found: &str) -> Self {
+        let message = if field.is_empty() {
+            format!("{what}: unexpected {found}")
+        } else {
+            format!("{what}: unexpected {found} at {field}")
+        };
+        Self::Decode(Box::new(DecodeError {
+            what: message.into(),
+            field: (!field.is_empty()).then(|| field.into()),
+        }))
     }
 
     pub(crate) fn from_status(status: u16, cookies_sent: bool, fantasy_origin: bool) -> Self {

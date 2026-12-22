@@ -2,12 +2,13 @@
 //! f64, or a decimal string. A missing field is `None`, never a silent `0`.
 
 use std::collections::BTreeMap;
-use std::fmt;
+use std::fmt::{self, Write as _};
 use std::marker::PhantomData;
 
 use serde::de::{self, Deserializer, MapAccess, Visitor};
 use serde::Deserialize;
 use serde_json::{Map, Value};
+use serde_path_to_error::{Path, Segment};
 use smol_str::SmolStr;
 
 /// Unknown keys from ESPN, preserved so a server addition does not drop data.
@@ -24,7 +25,49 @@ pub fn from_value<'de, T: Deserialize<'de>>(
     what: &str,
 ) -> Result<T, crate::Error> {
     // Do not keep serde's message: it quotes the offending value.
-    T::deserialize(value).map_err(|_| crate::Error::decode(format!("{what}: typed decode failed")))
+    serde_path_to_error::deserialize(value).map_err(|e| {
+        let (field, found) = locate(e.path(), value);
+        crate::Error::decode_at(what, field, found)
+    })
+}
+
+/// The failing field as `teams[0].record`, and the JSON type ESPN sent there.
+fn locate(path: &Path, root: &Value) -> (String, &'static str) {
+    let mut field = String::new();
+    let mut at = Some(root);
+    for segment in path {
+        match segment {
+            Segment::Seq { index } => {
+                let _ = write!(field, "[{index}]");
+                at = at.and_then(|v| v.get(*index));
+            }
+            Segment::Map { key } => {
+                if !field.is_empty() {
+                    field.push('.');
+                }
+                field.push_str(if is_plain_key(key) { key } else { "*" });
+                at = at.and_then(|v| v.get(key.as_str()));
+            }
+            Segment::Enum { .. } | Segment::Unknown => at = None,
+        }
+    }
+    (field, at.map_or("unknown", json_type))
+}
+
+/// A key such as a member GUID is data, so it is not named in an error.
+fn is_plain_key(key: &str) -> bool {
+    !key.is_empty() && key.bytes().all(|b| b.is_ascii_alphanumeric() || b == b'_')
+}
+
+fn json_type(v: &Value) -> &'static str {
+    match v {
+        Value::Null => "null",
+        Value::Bool(_) => "boolean",
+        Value::Number(_) => "number",
+        Value::String(_) => "string",
+        Value::Array(_) => "array",
+        Value::Object(_) => "object",
+    }
 }
 
 pub fn opt_i64<'de, D>(d: D) -> Result<Option<i64>, D::Error>
@@ -81,7 +124,7 @@ where
     match v {
         None | Some(Value::Null) => Ok(None),
         Some(Value::Bool(b)) => Ok(Some(b)),
-        Some(other) => Err(de::Error::custom(format!("not a bool: {other}"))),
+        Some(_) => Err(de::Error::custom("not a bool")),
     }
 }
 
@@ -94,7 +137,7 @@ where
         None | Some(Value::Null) => Ok(None),
         Some(Value::String(s)) => Ok(Some(SmolStr::new(s))),
         Some(Value::Number(n)) => Ok(Some(SmolStr::new(n.to_string()))),
-        Some(other) => Err(de::Error::custom(format!("not a string: {other}"))),
+        Some(_) => Err(de::Error::custom("not a string")),
     }
 }
 
@@ -141,29 +184,29 @@ where
     d.deserialize_any(MapVisitor(PhantomData))
 }
 
-pub fn value_i64(v: &Value) -> Result<i64, String> {
+pub fn value_i64(v: &Value) -> Result<i64, &'static str> {
     match v {
         Value::Number(n) => n
             .as_i64()
             .or_else(|| n.as_u64().and_then(|u| i64::try_from(u).ok()))
             .or_else(|| n.as_f64().map(|f| f as i64))
-            .ok_or_else(|| format!("{v} is not a number")),
+            .ok_or("value is not a number"),
         Value::String(s) => s
             .parse::<i64>()
             .or_else(|_| s.parse::<f64>().map(|f| f as i64))
-            .map_err(|_| format!("{s} is not a number")),
-        _ => Err(format!("{v} is not a number")),
+            .map_err(|_| "value is not a number"),
+        _ => Err("value is not a number"),
     }
 }
 
-pub fn value_f64(v: &Value) -> Result<f64, String> {
+pub fn value_f64(v: &Value) -> Result<f64, &'static str> {
     match v {
         Value::Number(n) => n
             .as_f64()
             .or_else(|| n.as_i64().map(|i| i as f64))
             .or_else(|| n.as_u64().map(|u| u as f64))
-            .ok_or_else(|| format!("{v} is not a number")),
-        Value::String(s) => s.parse::<f64>().map_err(|_| format!("{s} is not a number")),
-        _ => Err(format!("{v} is not a number")),
+            .ok_or("value is not a number"),
+        Value::String(s) => s.parse::<f64>().map_err(|_| "value is not a number"),
+        _ => Err("value is not a number"),
     }
 }

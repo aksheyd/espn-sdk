@@ -12,194 +12,211 @@ const PAUSE: Duration = Duration::from_millis(750);
 
 #[tokio::main]
 async fn main() -> ExitCode {
-    match run().await {
+    let mut report = Report::default();
+    let setup = run(&mut report).await;
+    println!("{} ok, {} failed", report.passed, report.failed.len());
+    if !report.failed.is_empty() {
+        eprintln!("failed: {}", report.failed.join(", "));
+        return ExitCode::from(1);
+    }
+    match setup {
         Ok(()) => ExitCode::SUCCESS,
-        Err(code) => code,
+        Err(message) => {
+            eprintln!("{message}");
+            ExitCode::from(2)
+        }
     }
 }
 
-async fn run() -> Result<(), ExitCode> {
-    let public = Client::public().map_err(|_| ExitCode::from(1))?;
-    check("pro_teams", || async {
+#[derive(Default)]
+struct Report {
+    passed: u32,
+    failed: Vec<&'static str>,
+}
+
+async fn run(report: &mut Report) -> Result<(), String> {
+    let public = Client::public().map_err(|e| e.to_string())?;
+    check(report, "pro_teams", || async {
         public.pro_teams_body(ProTeamsParams::new(2025)).await
     })
-    .await?;
-    check("pro_schedule", || async {
+    .await;
+    check(report, "pro_schedule", || async {
         public.pro_schedule_body(ProScheduleParams::new(2025)).await
     })
-    .await?;
-    let window = NflScoreboardParams::new(20251130, 20251201).map_err(|_| ExitCode::from(1))?;
-    check("nfl_scoreboard", || async {
+    .await;
+    let window = NflScoreboardParams::new(20251130, 20251201).map_err(|e| e.to_string())?;
+    check(report, "nfl_scoreboard", || async {
         public.nfl_scoreboard_body(window).await
     })
-    .await?;
+    .await;
     let season: u16 = std::env::var("ESPN_SEASON")
         .ok()
         .and_then(|s| s.parse().ok())
         .unwrap_or(2026);
-    check("game_state", || async {
+    check(report, "game_state", || async {
         public.game_state_body(GameStateParams::new(season)).await
     })
-    .await?;
-    check("players_wl", || async {
+    .await;
+    check(report, "players_wl", || async {
         public.players_wl_body(SeasonParams::new(season)).await
     })
-    .await?;
+    .await;
 
-    let league_id = required("ESPN_LEAGUE_ID")?;
-    let espn_s2 = required("ESPN_S2")?;
-    let swid = required("ESPN_SWID")?;
-    let league_id: u32 = league_id.parse().map_err(|_| ExitCode::from(2))?;
+    let names = ["ESPN_LEAGUE_ID", "ESPN_S2", "ESPN_SWID"];
+    let [league_id, espn_s2, swid] =
+        names.map(|name| std::env::var(name).ok().filter(|v| !v.is_empty()));
+    let (league_id, espn_s2, swid) = match (league_id, espn_s2, swid) {
+        (Some(league_id), Some(espn_s2), Some(swid)) => (league_id, espn_s2, swid),
+        (None, None, None) => {
+            println!("league reads skipped: {} are not set", names.join(", "));
+            return Ok(());
+        }
+        _ => return Err(format!("set all of {}, or none", names.join(", "))),
+    };
+    let league_id: u32 = league_id
+        .trim()
+        .parse()
+        .map_err(|_| "ESPN_LEAGUE_ID is not a number".to_owned())?;
     let client = Client::new(league_id)
         .and_then(|c| c.with_cookies(&espn_s2, &swid))
-        .map_err(|_| ExitCode::from(2))?;
+        .map_err(|e| e.to_string())?;
     drop((espn_s2, swid));
 
-    check("league", || async {
+    check(report, "league", || async {
         client.league_body(LeagueParams::new(season)).await
     })
-    .await?;
-    check("teams", || async {
+    .await;
+    check(report, "teams", || async {
         client.teams_body(TeamsParams::new(season)).await
     })
-    .await?;
+    .await;
     let week = 1;
-    check("roster", || async {
+    check(report, "roster", || async {
         client.roster_body(RosterParams::new(season, week)).await
     })
-    .await?;
-    check("scoreboard", || async {
+    .await;
+    check(report, "scoreboard", || async {
         client
             .scoreboard_body(ScoreboardParams::new(season, week))
             .await
     })
-    .await?;
-    check("boxscores", || async {
+    .await;
+    check(report, "boxscores", || async {
         client
             .boxscore_body(BoxscoreParams::new(season, week))
             .await
     })
-    .await?;
-    check("draft", || async {
+    .await;
+    check(report, "draft", || async {
         client.draft_body(DraftParams::new(season)).await
     })
-    .await?;
-    check("players", || async {
+    .await;
+    check(report, "players", || async {
         client
             .players_body(PlayersParams::new(season, week), 0)
             .await
     })
-    .await?;
-    check("free_agents", || async {
+    .await;
+    check(report, "free_agents", || async {
         client
             .free_agents_body(FreeAgentsParams::new(season, week), 0)
             .await
     })
-    .await?;
-    check("projections", || async {
+    .await;
+    check(report, "projections", || async {
         client
             .projections_body(ProjectionsParams::new(season, week), 0)
             .await
     })
-    .await?;
-    check("player_card", || async {
+    .await;
+    check(report, "player_card", || async {
         client
             .player_card_body(PlayerCardParams::new(season, 3139477, week))
             .await
     })
-    .await?;
-    check("transactions", || async {
+    .await;
+    check(report, "transactions", || async {
         client
             .transactions_body(TransactionsParams::new(season, week, week), week)
             .await
     })
-    .await?;
-    check("recent_activity", || async {
+    .await;
+    check(report, "recent_activity", || async {
         client.activity_body(ActivityParams::new(season)).await
     })
-    .await?;
-    check("message_board", || async {
+    .await;
+    check(report, "message_board", || async {
         client
             .message_board_body(MessageBoardParams::new(season))
             .await
     })
-    .await?;
-    check("communication_index", || async {
+    .await;
+    check(report, "communication_index", || async {
         client
             .communication_index_body(SeasonParams::new(season))
             .await
     })
-    .await?;
-    check("matchup", || async {
+    .await;
+    check(report, "matchup", || async {
         client.matchup_body(MatchupParams::new(season, week)).await
     })
-    .await?;
-    check("current_scoreboard", || async {
+    .await;
+    check(report, "current_scoreboard", || async {
         client
             .current_scoreboard_body(SeasonParams::new(season))
             .await
     })
-    .await?;
-    check("standings", || async {
+    .await;
+    check(report, "standings", || async {
         client.standings_body(StandingsParams::new(season)).await
     })
-    .await?;
-    check("live_scoring", || async {
+    .await;
+    check(report, "live_scoring", || async {
         client.live_scoring_body(SeasonParams::new(season)).await
     })
-    .await?;
-    check("pending_transactions", || async {
+    .await;
+    check(report, "pending_transactions", || async {
         client
             .pending_transactions_body(SeasonParams::new(season))
             .await
     })
-    .await?;
-    check("positional_ratings", || async {
+    .await;
+    check(report, "positional_ratings", || async {
         client
             .positional_ratings_body(SeasonParams::new(season))
             .await
     })
-    .await?;
-    check("top_performers", || async {
+    .await;
+    check(report, "top_performers", || async {
         client.top_performers_body(SeasonParams::new(season)).await
     })
-    .await?;
-    check("history_standings", || async {
+    .await;
+    check(report, "history_standings", || async {
         client.history_standings_body().await
     })
-    .await?;
+    .await;
     Ok(())
 }
 
-async fn check<T, F, Fut>(name: &str, mut call: F) -> Result<(), ExitCode>
+async fn check<T, F, Fut>(report: &mut Report, name: &'static str, mut call: F)
 where
     F: FnMut() -> Fut,
     Fut: std::future::Future<Output = Result<T, Error>>,
 {
     tokio::time::sleep(PAUSE).await;
     let mut result = call().await;
-    if matches!(result, Err(Error::Request)) {
+    if matches!(result, Err(Error::Request | Error::Connect)) {
         tokio::time::sleep(PAUSE).await;
         result = call().await;
     }
     match result {
         Ok(_) => {
             println!("{name}\tok");
-            Ok(())
+            report.passed += 1;
         }
         Err(err) => {
             eprintln!("{name}\t{err}");
-            Err(ExitCode::from(1))
-        }
-    }
-}
-
-fn required(name: &str) -> Result<String, ExitCode> {
-    match std::env::var(name) {
-        Ok(value) if !value.is_empty() => Ok(value),
-        _ => {
-            eprintln!("{name} is missing");
-            Err(ExitCode::from(2))
+            report.failed.push(name);
         }
     }
 }
