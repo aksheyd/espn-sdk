@@ -206,6 +206,7 @@ impl Client {
         })
     }
 
+    #[pyo3(signature = (season, start, end, scoring_period, types=None))]
     fn transactions_body<'py>(
         &self,
         py: Python<'py>,
@@ -213,22 +214,30 @@ impl Client {
         start: u16,
         end: u16,
         scoring_period: u16,
+        types: Option<Vec<String>>,
     ) -> PyResult<Bound<'py, PyAny>> {
         let client = self.clone_core()?;
         pyo3_async_runtimes::tokio::future_into_py(py, async move {
+            let params = transactions_params(season, start, end, types).map_err(py_err)?;
             let body = client
-                .transactions_body(TransactionsParams::new(season, start, end), scoring_period)
+                .transactions_body(params, scoring_period)
                 .await
                 .map_err(py_err)?;
             json_of(&body)
         })
     }
 
-    fn activity_body<'py>(&self, py: Python<'py>, season: u16) -> PyResult<Bound<'py, PyAny>> {
+    #[pyo3(signature = (season, limit=None))]
+    fn activity_body<'py>(
+        &self,
+        py: Python<'py>,
+        season: u16,
+        limit: Option<u32>,
+    ) -> PyResult<Bound<'py, PyAny>> {
         let client = self.clone_core()?;
         pyo3_async_runtimes::tokio::future_into_py(py, async move {
             let body = client
-                .activity_body(ActivityParams::new(season))
+                .activity_body(activity_params(season, limit))
                 .await
                 .map_err(py_err)?;
             json_of(&body)
@@ -457,4 +466,25 @@ fn espn_sdk(m: &Bound<'_, PyModule>) -> PyResult<()> {
 
 fn json_of<T: Serialize>(value: &T) -> PyResult<String> {
     serde_json::to_string(value).map_err(|_| PyRuntimeError::new_err("body is not JSON"))
+}
+
+pub(crate) fn activity_params(season: u16, limit: Option<u32>) -> ActivityParams {
+    let params = ActivityParams::new(season);
+    match limit {
+        Some(limit) => params.limit(limit),
+        None => params,
+    }
+}
+
+pub(crate) fn transactions_params(
+    season: u16,
+    start: u16,
+    end: u16,
+    types: Option<Vec<String>>,
+) -> Result<TransactionsParams, espn_sdk_core::Error> {
+    let params = TransactionsParams::new(season, start, end);
+    match types {
+        Some(types) => params.type_names(&types),
+        None => Ok(params),
+    }
 }

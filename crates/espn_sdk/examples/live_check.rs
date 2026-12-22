@@ -195,6 +195,84 @@ async fn run(report: &mut Report) -> Result<(), String> {
         client.history_standings_body().await
     })
     .await;
+    check(report, "models.league", || async {
+        client.league(LeagueParams::new(season)).await
+    })
+    .await;
+    check(report, "models.teams", || async {
+        client.teams(TeamsParams::new(season)).await
+    })
+    .await;
+    check(report, "models.standings", || async {
+        client.standings(StandingsParams::new(season)).await
+    })
+    .await;
+    check(report, "models.roster_for_week", || async {
+        client
+            .roster_for_week(RosterParams::new(season, week))
+            .await
+    })
+    .await;
+    check(report, "models.scoreboard", || async {
+        client.scoreboard(ScoreboardParams::new(season, week)).await
+    })
+    .await;
+    check(report, "models.boxscores", || async {
+        client.boxscores(BoxscoreParams::new(season, week)).await
+    })
+    .await;
+    check(report, "models.draft", || async {
+        client.draft(DraftParams::new(season)).await
+    })
+    .await;
+    check(report, "models.players", || async {
+        client.players(PlayersParams::new(season, week)).await
+    })
+    .await;
+    check(report, "models.free_agents", || async {
+        client
+            .free_agents(FreeAgentsParams::new(season, week))
+            .await
+    })
+    .await;
+    check(report, "models.projections", || async {
+        client
+            .projections(ProjectionsParams::new(season, week))
+            .await
+    })
+    .await;
+    check(report, "models.player_card", || async {
+        client
+            .player_card(PlayerCardParams::new(season, 3139477, week))
+            .await
+    })
+    .await;
+    check(report, "models.transactions", || async {
+        client
+            .transactions(TransactionsParams::new(season, week, week))
+            .await
+    })
+    .await;
+    check(report, "models.recent_activity", || async {
+        client.recent_activity(ActivityParams::new(season)).await
+    })
+    .await;
+    check(report, "models.message_board", || async {
+        client.message_board(MessageBoardParams::new(season)).await
+    })
+    .await;
+    check(report, "models.pro_teams", || async {
+        client.pro_teams(ProTeamsParams::new(season)).await
+    })
+    .await;
+    check(report, "models.pro_schedule", || async {
+        client.pro_schedule(ProScheduleParams::new(season)).await
+    })
+    .await;
+    check(report, "models.nfl_scoreboard", || async {
+        client.nfl_scoreboard(window).await
+    })
+    .await;
     Ok(())
 }
 

@@ -1,8 +1,8 @@
 use espn_sdk_core::{
-    ActivityParams, BoxscoreParams, Client as Core, DraftParams, Error, FreeAgentsParams,
-    LeagueParams, MessageBoardParams, NflScoreboardParams, PlayerCardParams, PlayersParams,
-    ProScheduleParams, ProTeamsParams, ProjectionsParams, RosterParams, ScoreboardParams,
-    StandingsParams, TeamsParams, TransactionsParams,
+    BoxscoreParams, Client as Core, DraftParams, Error, FreeAgentsParams, LeagueParams,
+    MessageBoardParams, NflScoreboardParams, PlayerCardParams, PlayersParams, ProScheduleParams,
+    ProTeamsParams, ProjectionsParams, RosterParams, ScoreboardParams, StandingsParams,
+    TeamsParams,
 };
 use pyo3::exceptions::PyRuntimeError;
 use pyo3::prelude::*;
@@ -10,7 +10,7 @@ use serde::Serialize;
 use std::future::Future;
 
 use crate::errors::py_err;
-use crate::{json_of, Shared};
+use crate::{activity_params, json_of, transactions_params, Shared};
 
 #[pyclass]
 pub(crate) struct Models {
@@ -153,22 +153,30 @@ impl Models {
         })
     }
 
+    #[pyo3(signature = (season, start, end, types=None))]
     fn transactions<'py>(
         &self,
         py: Python<'py>,
         season: u16,
         start: u16,
         end: u16,
+        types: Option<Vec<String>>,
     ) -> PyResult<Bound<'py, PyAny>> {
         self.read(py, move |c| async move {
-            c.transactions(TransactionsParams::new(season, start, end))
+            c.transactions(transactions_params(season, start, end, types)?)
                 .await
         })
     }
 
-    fn recent_activity<'py>(&self, py: Python<'py>, season: u16) -> PyResult<Bound<'py, PyAny>> {
+    #[pyo3(signature = (season, limit=None))]
+    fn recent_activity<'py>(
+        &self,
+        py: Python<'py>,
+        season: u16,
+        limit: Option<u32>,
+    ) -> PyResult<Bound<'py, PyAny>> {
         self.read(py, move |c| async move {
-            c.recent_activity(ActivityParams::new(season)).await
+            c.recent_activity(activity_params(season, limit)).await
         })
     }
 

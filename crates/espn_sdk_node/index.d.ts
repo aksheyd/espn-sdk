@@ -18,6 +18,7 @@ export type EspnErrorCode =
   | 'INVALID_PROXY'
   | 'INVALID_DATE_WINDOW'
   | 'INVALID_WEEK_RANGE'
+  | 'INVALID_TRANSACTION_TYPE'
   | 'PAGE_CAP'
   | 'MISSING_LEAGUE_ID'
 
@@ -374,8 +375,8 @@ export declare class Client {
   freeAgentsBody(season: number, scoringPeriod: number, offset: number): Promise<string>
   projectionsBody(season: number, scoringPeriod: number, offset: number): Promise<string>
   playerCardBody(season: number, playerId: number, scoringPeriod: number): Promise<string>
-  transactionsBody(season: number, start: number, end: number, scoringPeriod: number): Promise<string>
-  activityBody(season: number): Promise<string>
+  transactionsBody(season: number, start: number, end: number, scoringPeriod: number, types?: Array<string> | undefined | null): Promise<string>
+  activityBody(season: number, limit?: number | undefined | null): Promise<string>
   messageBoardBody(season: number): Promise<string>
   proTeamsBody(season: number): Promise<string>
   proScheduleBody(season: number): Promise<string>
@@ -405,8 +406,8 @@ export declare class Models {
   freeAgents(season: number, scoringPeriod: number): Promise<Player[]>
   projections(season: number, scoringPeriod: number): Promise<Projection[]>
   playerCard(season: number, playerId: number, scoringPeriod: number): Promise<PlayerCard>
-  transactions(season: number, start: number, end: number): Promise<Transaction[]>
-  recentActivity(season: number): Promise<ActivityTopic[]>
+  transactions(season: number, start: number, end: number, types?: Array<string> | undefined | null): Promise<Transaction[]>
+  recentActivity(season: number, limit?: number | undefined | null): Promise<ActivityTopic[]>
   messageBoard(season: number): Promise<MessageTopic[]>
   proTeams(season: number): Promise<ProTeam[]>
   proSchedule(season: number): Promise<ProSchedule>

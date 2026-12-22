@@ -28,6 +28,8 @@ Every `*Body` method returns a `Promise<string>` that holds the ESPN body as JSO
 - A pre-2018 season returns the array ESPN sent. A modern season returns one object.
 - One player page per call. `offset` selects the page.
 
+Two reads take an extra option. `activityBody(season, 50)` changes how many topics ESPN returns. `transactionsBody(season, start, end, week, ["WAIVER"])` changes which transaction types it returns. The model reads take the same options. The default is 25 topics, and the types `FREEAGENT`, `WAIVER`, `WAIVER_ERROR`, and `TRADE_ACCEPT`.
+
 ## Simple models, when you ask for them
 
 `client.models()` gives a second set of reads that return small typed objects instead of the ESPN body:

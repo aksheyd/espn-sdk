@@ -30,7 +30,7 @@ Cookies stay in memory. They are sent only to the fantasy origins, `lm-api-reads
 - `just check`
 - `just smoke` builds the Python and Node packages and calls them through `scripts/fake_espn.py`, a local HTTPS proxy that answers from the fixtures.
 - `just scrub-fixture <in> <out> [--trim N] [--keep k1,k2] [--drop k1,k2]` anonymizes an ESPN body before it becomes a fixture. Never commit a raw ESPN body. `every_fixture_is_scrubbed` fails on a real member GUID, member or team name, league name, or message text, and on any league id other than the fake 123456 in a `leagueId`, `leagueIds`, URL, or league `id`.
-- `just live-check` runs every read serially, with a short pause, and reports every failure at the end. Exit 1 means a read failed. Exit 2 means the setup is wrong. With no league variables set it runs only the public reads.
+- `just live-check` runs every passthrough and mapped read serially, with a short pause, and reports every failure at the end. Exit 1 means a read failed. Exit 2 means the setup is wrong. With no league variables set it runs only the public reads.
 - Activity and the message board pass on any successful body. An empty topic list is a pass.
 - On failure, `scripts/open-read-issue.sh` opens or comments on one issue. It does not print cookies.
 - `just package` mirrors the release locally: `cargo package`, a maturin wheel and sdist, and `npm pack --dry-run`. It publishes nothing.

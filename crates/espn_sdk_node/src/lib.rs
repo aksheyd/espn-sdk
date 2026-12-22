@@ -182,21 +182,24 @@ impl Client {
         start: u16,
         end: u16,
         scoring_period: u16,
+        types: Option<Vec<String>>,
     ) -> Read<String> {
-        json_of(
+        let read = async {
+            let params = transactions_params(season, start, end, types)?;
             self.inner
                 .core()
-                .transactions_body(TransactionsParams::new(season, start, end), scoring_period)
-                .await,
-        )
+                .transactions_body(params, scoring_period)
+                .await
+        };
+        json_of(read.await)
     }
 
     #[napi(ts_return_type = "Promise<string>")]
-    pub async fn activity_body(&self, season: u16) -> Read<String> {
+    pub async fn activity_body(&self, season: u16, limit: Option<u32>) -> Read<String> {
         json_of(
             self.inner
                 .core()
-                .activity_body(ActivityParams::new(season))
+                .activity_body(activity_params(season, limit))
                 .await,
         )
     }
@@ -369,4 +372,25 @@ fn json_of<T: Serialize>(read: std::result::Result<T, espn_sdk_core::Error>) -> 
             serde_json::to_string(&body).map_err(|_| espn_sdk_core::Error::Request)
         }),
     )
+}
+
+pub(crate) fn activity_params(season: u16, limit: Option<u32>) -> ActivityParams {
+    let params = ActivityParams::new(season);
+    match limit {
+        Some(limit) => params.limit(limit),
+        None => params,
+    }
+}
+
+pub(crate) fn transactions_params(
+    season: u16,
+    start: u16,
+    end: u16,
+    types: Option<Vec<String>>,
+) -> std::result::Result<TransactionsParams, espn_sdk_core::Error> {
+    let params = TransactionsParams::new(season, start, end);
+    match types {
+        Some(types) => params.type_names(&types),
+        None => Ok(params),
+    }
 }

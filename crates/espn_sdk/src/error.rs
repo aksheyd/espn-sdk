@@ -108,6 +108,9 @@ pub enum Error {
     #[error("transaction week range is longer than a season or start is after end")]
     InvalidWeekRange,
 
+    #[error("transaction type is not one the SDK knows")]
+    InvalidTransactionType,
+
     /// `total` is `Some` only when ESPN sent `x-fantasy-filter-player-count`.
     #[error("{}", page_cap_msg(.pages, .fetched, .total))]
     PageCap {
@@ -157,6 +160,7 @@ impl Error {
             Self::InvalidProxy => "INVALID_PROXY",
             Self::InvalidDateWindow => "INVALID_DATE_WINDOW",
             Self::InvalidWeekRange => "INVALID_WEEK_RANGE",
+            Self::InvalidTransactionType => "INVALID_TRANSACTION_TYPE",
             Self::PageCap { .. } => "PAGE_CAP",
             Self::MissingLeagueId => "MISSING_LEAGUE_ID",
         }

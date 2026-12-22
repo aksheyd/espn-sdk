@@ -146,6 +146,18 @@ impl TransactionsParams {
         self
     }
 
+    /// Set the type filter from ESPN names, such as `WAIVER`.
+    pub fn type_names<S: AsRef<str>>(self, names: &[S]) -> Result<Self, Error> {
+        let types: Vec<TransactionType> = names
+            .iter()
+            .map(|name| match TransactionType::from_espn(name.as_ref()) {
+                TransactionType::Unknown => Err(Error::InvalidTransactionType),
+                known => Ok(known),
+            })
+            .collect::<Result<_, _>>()?;
+        Ok(self.types(types))
+    }
+
     /// Inclusive week count. `None` if start is after end.
     pub fn week_count(&self) -> Option<u16> {
         self.end_scoring_period

@@ -43,6 +43,7 @@ pub(crate) fn py_err(err: Error) -> PyErr {
         | Error::InvalidProxy
         | Error::InvalidDateWindow
         | Error::InvalidWeekRange
+        | Error::InvalidTransactionType
         | Error::MissingLeagueId => InputError::new_err(message),
         _ => EspnError::new_err(message),
     };
