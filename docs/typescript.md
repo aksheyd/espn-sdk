@@ -20,15 +20,40 @@ league.withCookies(espnS2, swid);
 
 A public client reads NFL data and the season game state. A league client reads one league. A private league needs `espn_s2` and `SWID`. [league-access.md](league-access.md) shows where to find them. The library never reads the environment for league ids or cookies. The generated napi-rs loader in `index.js` reads only its own `NAPI_RS_NATIVE_LIBRARY_PATH`, `NAPI_RS_ENFORCE_VERSION_CHECK`, `NAPI_RS_FORCE_WASI`, and `NAPI_RS_WASI_FLAVOR` variables, which choose which binary to load. Cookies stay in memory and go only to ESPN's two fantasy hosts.
 
-## Passthrough only
+## Passthrough by default
 
-The Node package exposes the passthrough reads. Every method returns a `Promise<string>` that holds the ESPN body as JSON:
+Every `*Body` method returns a `Promise<string>` that holds the ESPN body as JSON:
 
 - Keys the SDK knows were type-checked before the string was built. Keys ESPN adds later are kept.
 - A pre-2018 season returns the array ESPN sent. A modern season returns one object.
 - One player page per call. `offset` selects the page.
 
-The Rust crate also has mapped models, such as `league()` and `teams()`. The Node package does not expose them.
+## Simple models, when you ask for them
+
+`client.models()` gives a second set of reads that return small typed objects instead of the ESPN body:
+
+```typescript
+import type { League, Team } from "espn-sdk";
+
+const models = c.models();
+
+const league: League = await models.league(2025);
+console.log(league.name, league.size);
+
+const teams: Team[] = await models.teams(2025);
+for (const team of teams) console.log(team.name, team.record.wins, team.record.losses);
+
+for (const player of await models.freeAgents(2025, 13)) {
+  console.log(player.fullName, player.position, player.nflTeam);
+}
+```
+
+- Every key in the type is always present. A value ESPN did not send is `null`.
+- Positions, lineup slots, NFL teams, and stats are names such as `"QB"` and `"KC"`. Keys of `stats` and `appliedStats` are ESPN stat ids.
+- Dates are ISO 8601 strings in UTC.
+- One call can make several requests. `players`, `freeAgents`, and `projections` join every page. `transactions(season, start, end)` reads each week in the range. A row ESPN sent broken can be skipped.
+- Fields the model leaves out are only in the body. Use the `*Body` read for those.
+- Cookies, proxy, and retry settings are shared with the client.
 
 ## Reads
 

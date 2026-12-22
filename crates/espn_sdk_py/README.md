@@ -14,4 +14,4 @@ async def main():
 asyncio.run(main())
 ```
 
-Every method is async and returns the ESPN body as a JSON string. Guide: [docs/python.md](https://github.com/aksheyd/espn-sdk/blob/main/docs/python.md). License: MIT.
+Every `*_body` method is async and returns the ESPN body as a JSON string. `client.models()` opts in to smaller dicts instead. Guide: [docs/python.md](https://github.com/aksheyd/espn-sdk/blob/main/docs/python.md). License: MIT.

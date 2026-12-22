@@ -1,0 +1,204 @@
+use espn_sdk_core::{
+    ActivityParams, BoxscoreParams, Client as Core, DraftParams, Error, FreeAgentsParams,
+    LeagueParams, MessageBoardParams, NflScoreboardParams, PlayerCardParams, PlayersParams,
+    ProScheduleParams, ProTeamsParams, ProjectionsParams, RosterParams, ScoreboardParams,
+    StandingsParams, TeamsParams, TransactionsParams,
+};
+use pyo3::exceptions::PyRuntimeError;
+use pyo3::prelude::*;
+use serde::Serialize;
+use std::future::Future;
+
+use crate::errors::py_err;
+use crate::{json_of, Shared};
+
+#[pyclass]
+pub(crate) struct Models {
+    client: Shared,
+}
+
+impl Models {
+    pub(crate) fn new(client: Shared) -> Self {
+        Self { client }
+    }
+
+    fn read<'py, T, F, Fut>(&self, py: Python<'py>, call: F) -> PyResult<Bound<'py, PyAny>>
+    where
+        T: Serialize,
+        F: FnOnce(Core) -> Fut + Send + 'static,
+        Fut: Future<Output = Result<T, Error>> + Send,
+    {
+        let core = self
+            .client
+            .lock()
+            .map_err(|_| PyRuntimeError::new_err("client lock"))?
+            .clone();
+        pyo3_async_runtimes::tokio::future_into_py(py, async move {
+            let text = json_of(&call(core).await.map_err(py_err)?)?;
+            Python::attach(|py| {
+                let model = py.import("json")?.call_method1("loads", (text,))?;
+                Ok(model.unbind())
+            })
+        })
+    }
+}
+
+#[pymethods]
+impl Models {
+    fn league<'py>(&self, py: Python<'py>, season: u16) -> PyResult<Bound<'py, PyAny>> {
+        self.read(py, move |c| async move {
+            c.league(LeagueParams::new(season)).await
+        })
+    }
+
+    fn teams<'py>(&self, py: Python<'py>, season: u16) -> PyResult<Bound<'py, PyAny>> {
+        self.read(py, move |c| async move {
+            c.teams(TeamsParams::new(season)).await
+        })
+    }
+
+    fn standings<'py>(&self, py: Python<'py>, season: u16) -> PyResult<Bound<'py, PyAny>> {
+        self.read(py, move |c| async move {
+            c.standings(StandingsParams::new(season)).await
+        })
+    }
+
+    fn roster_for_week<'py>(
+        &self,
+        py: Python<'py>,
+        season: u16,
+        scoring_period: u16,
+    ) -> PyResult<Bound<'py, PyAny>> {
+        self.read(py, move |c| async move {
+            c.roster_for_week(RosterParams::new(season, scoring_period))
+                .await
+        })
+    }
+
+    fn scoreboard<'py>(
+        &self,
+        py: Python<'py>,
+        season: u16,
+        scoring_period: u16,
+    ) -> PyResult<Bound<'py, PyAny>> {
+        self.read(py, move |c| async move {
+            c.scoreboard(ScoreboardParams::new(season, scoring_period))
+                .await
+        })
+    }
+
+    fn boxscores<'py>(
+        &self,
+        py: Python<'py>,
+        season: u16,
+        scoring_period: u16,
+    ) -> PyResult<Bound<'py, PyAny>> {
+        self.read(py, move |c| async move {
+            c.boxscores(BoxscoreParams::new(season, scoring_period))
+                .await
+        })
+    }
+
+    fn draft<'py>(&self, py: Python<'py>, season: u16) -> PyResult<Bound<'py, PyAny>> {
+        self.read(py, move |c| async move {
+            c.draft(DraftParams::new(season)).await
+        })
+    }
+
+    fn players<'py>(
+        &self,
+        py: Python<'py>,
+        season: u16,
+        scoring_period: u16,
+    ) -> PyResult<Bound<'py, PyAny>> {
+        self.read(py, move |c| async move {
+            c.players(PlayersParams::new(season, scoring_period)).await
+        })
+    }
+
+    fn free_agents<'py>(
+        &self,
+        py: Python<'py>,
+        season: u16,
+        scoring_period: u16,
+    ) -> PyResult<Bound<'py, PyAny>> {
+        self.read(py, move |c| async move {
+            c.free_agents(FreeAgentsParams::new(season, scoring_period))
+                .await
+        })
+    }
+
+    fn projections<'py>(
+        &self,
+        py: Python<'py>,
+        season: u16,
+        scoring_period: u16,
+    ) -> PyResult<Bound<'py, PyAny>> {
+        self.read(py, move |c| async move {
+            c.projections(ProjectionsParams::new(season, scoring_period))
+                .await
+        })
+    }
+
+    fn player_card<'py>(
+        &self,
+        py: Python<'py>,
+        season: u16,
+        player_id: i64,
+        scoring_period: u16,
+    ) -> PyResult<Bound<'py, PyAny>> {
+        self.read(py, move |c| async move {
+            c.player_card(PlayerCardParams::new(season, player_id, scoring_period))
+                .await
+        })
+    }
+
+    fn transactions<'py>(
+        &self,
+        py: Python<'py>,
+        season: u16,
+        start: u16,
+        end: u16,
+    ) -> PyResult<Bound<'py, PyAny>> {
+        self.read(py, move |c| async move {
+            c.transactions(TransactionsParams::new(season, start, end))
+                .await
+        })
+    }
+
+    fn recent_activity<'py>(&self, py: Python<'py>, season: u16) -> PyResult<Bound<'py, PyAny>> {
+        self.read(py, move |c| async move {
+            c.recent_activity(ActivityParams::new(season)).await
+        })
+    }
+
+    fn message_board<'py>(&self, py: Python<'py>, season: u16) -> PyResult<Bound<'py, PyAny>> {
+        self.read(py, move |c| async move {
+            c.message_board(MessageBoardParams::new(season)).await
+        })
+    }
+
+    fn pro_teams<'py>(&self, py: Python<'py>, season: u16) -> PyResult<Bound<'py, PyAny>> {
+        self.read(py, move |c| async move {
+            c.pro_teams(ProTeamsParams::new(season)).await
+        })
+    }
+
+    fn pro_schedule<'py>(&self, py: Python<'py>, season: u16) -> PyResult<Bound<'py, PyAny>> {
+        self.read(py, move |c| async move {
+            c.pro_schedule(ProScheduleParams::new(season)).await
+        })
+    }
+
+    fn nfl_scoreboard<'py>(
+        &self,
+        py: Python<'py>,
+        start: u32,
+        end: u32,
+    ) -> PyResult<Bound<'py, PyAny>> {
+        self.read(py, move |c| async move {
+            c.nfl_scoreboard(NflScoreboardParams::new(start, end)?)
+                .await
+        })
+    }
+}

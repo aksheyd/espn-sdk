@@ -46,6 +46,14 @@ const body = JSON.parse(await client.nflScoreboardBody(20251130, 20251201));
 console.log(body.events.length);
 ```
 
+Those reads return ESPN's own JSON. For smaller, ready-to-use results in Python and TypeScript, opt in with `client.models()`:
+
+```python
+client = espn_sdk.Client.new(league_id)
+teams = await client.models().teams(2025)
+print(teams[0]["name"], teams[0]["record"]["wins"])
+```
+
 ## Docs
 
 - [Rust](docs/rust.md)

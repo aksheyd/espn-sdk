@@ -26,6 +26,46 @@ await rejects(client(404).leagueBody(2025), "NOT_FOUND", 404);
 await rejects(client(429).leagueBody(2025), "RATE_LIMITED", 429, 3600);
 await rejects(client(1).leagueBody(2025), "DECODE", null, null, "teams[0].record");
 
+await rejects(client(1).models().teams(2025), "DECODE", null, null, "teams[0].record");
+
+const models = client(123456).models();
+const results = {
+  league: await models.league(2025),
+  teams: await models.teams(2025),
+  standings: await models.standings(2025),
+  rosterForWeek: await models.rosterForWeek(2025, 1),
+  scoreboard: await models.scoreboard(2025, 1),
+  boxscores: await models.boxscores(2025, 1),
+  draft: await models.draft(2025),
+  players: await models.players(2025, 1),
+  freeAgents: await models.freeAgents(2025, 1),
+  projections: await models.projections(2025, 1),
+  playerCard: await models.playerCard(2025, 3139477, 1),
+  transactions: await models.transactions(2025, 1, 1),
+  recentActivity: await models.recentActivity(2025),
+  messageBoard: await models.messageBoard(2025),
+  proTeams: await models.proTeams(2025),
+  proSchedule: await models.proSchedule(2025),
+  nflScoreboard: await models.nflScoreboard(20251130, 20251201),
+};
+
+function check(value, where) {
+  assert.notEqual(value, undefined, where);
+  assert.notEqual(typeof value, "bigint", where);
+  if (value === null || typeof value !== "object") return;
+  for (const [key, item] of Object.entries(value)) {
+    assert.ok(!key.includes("_"), `${where}.${key}`);
+    check(item, `${where}.${key}`);
+  }
+}
+for (const [name, result] of Object.entries(results)) check(result, name);
+
+assert.equal(results.league.id, 123456);
+assert.ok(results.league.rosterSlots.some((row) => row.slot === "QB"));
+assert.equal(typeof results.teams[0].record.pointsFor, "number");
+assert.ok(results.players[0].fullName.length > 0);
+assert.ok(!Number.isNaN(Date.parse(results.nflScoreboard.games[0].start)));
+
 const offline = Client.publicClient();
 offline.withProxy("http://127.0.0.1:1");
 offline.withMaxRetries(0);

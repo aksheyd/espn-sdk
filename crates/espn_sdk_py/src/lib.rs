@@ -1,6 +1,7 @@
 mod errors;
+mod models;
 
-use std::sync::Mutex;
+use std::sync::{Arc, Mutex};
 
 use espn_sdk_core::{
     ActivityParams, BoxscoreParams, Client as Core, DraftParams, FreeAgentsParams, GameStateParams,
@@ -13,10 +14,13 @@ use pyo3::prelude::*;
 use serde::Serialize;
 
 use crate::errors::py_err;
+use crate::models::Models;
+
+type Shared = Arc<Mutex<Core>>;
 
 #[pyclass]
 struct Client {
-    inner: Mutex<Core>,
+    inner: Shared,
 }
 
 #[pymethods]
@@ -25,7 +29,7 @@ impl Client {
     fn new(league_id: u32) -> PyResult<Self> {
         let core = Core::new(league_id).map_err(py_err)?;
         Ok(Self {
-            inner: Mutex::new(core),
+            inner: Arc::new(Mutex::new(core)),
         })
     }
 
@@ -33,7 +37,7 @@ impl Client {
     fn public() -> PyResult<Self> {
         let core = Core::public().map_err(py_err)?;
         Ok(Self {
-            inner: Mutex::new(core),
+            inner: Arc::new(Mutex::new(core)),
         })
     }
 
@@ -47,6 +51,10 @@ impl Client {
 
     fn with_max_retries(&self, max_retries: u32) -> PyResult<()> {
         self.update(|core| Ok(core.with_max_retries(max_retries)))
+    }
+
+    fn models(&self) -> Models {
+        Models::new(self.inner.clone())
     }
 
     fn league_body<'py>(&self, py: Python<'py>, season: u16) -> PyResult<Bound<'py, PyAny>> {
@@ -443,6 +451,7 @@ impl Client {
 #[pymodule]
 fn espn_sdk(m: &Bound<'_, PyModule>) -> PyResult<()> {
     m.add_class::<Client>()?;
+    m.add_class::<Models>()?;
     errors::register(m)
 }
 

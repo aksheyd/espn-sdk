@@ -30,6 +30,7 @@ pub mod models;
 pub mod nfl_team;
 pub mod payload;
 pub mod position;
+mod ser;
 pub mod stats;
 mod wire;
 
