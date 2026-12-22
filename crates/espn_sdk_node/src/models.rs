@@ -1,15 +1,14 @@
 use espn_sdk_core::{
-    ActivityParams, BoxscoreParams, DraftParams, FreeAgentsParams, LeagueParams,
-    MessageBoardParams, NflScoreboardParams, PlayerCardParams, PlayersParams, ProScheduleParams,
-    ProTeamsParams, ProjectionsParams, RosterParams, ScoreboardParams, StandingsParams,
-    TeamsParams, TransactionsParams,
+    BoxscoreParams, DraftParams, FreeAgentsParams, LeagueParams, MessageBoardParams,
+    NflScoreboardParams, PlayerCardParams, PlayersParams, ProScheduleParams, ProTeamsParams,
+    ProjectionsParams, RosterParams, ScoreboardParams, StandingsParams, TeamsParams,
 };
 use napi_derive::napi;
 use serde::Serialize;
 use serde_json::{Map, Value};
 
 use crate::errors::Read;
-use crate::Shared;
+use crate::{activity_params, transactions_params, Shared};
 
 #[napi]
 pub struct Models {
@@ -119,21 +118,26 @@ impl Models {
     }
 
     #[napi(ts_return_type = "Promise<Transaction[]>")]
-    pub async fn transactions(&self, season: u16, start: u16, end: u16) -> Read<Value> {
-        model_of(
-            self.client
-                .core()
-                .transactions(TransactionsParams::new(season, start, end))
-                .await,
-        )
+    pub async fn transactions(
+        &self,
+        season: u16,
+        start: u16,
+        end: u16,
+        types: Option<Vec<String>>,
+    ) -> Read<Value> {
+        let read = async {
+            let params = transactions_params(season, start, end, types)?;
+            self.client.core().transactions(params).await
+        };
+        model_of(read.await)
     }
 
     #[napi(ts_return_type = "Promise<ActivityTopic[]>")]
-    pub async fn recent_activity(&self, season: u16) -> Read<Value> {
+    pub async fn recent_activity(&self, season: u16, limit: Option<u32>) -> Read<Value> {
         model_of(
             self.client
                 .core()
-                .recent_activity(ActivityParams::new(season))
+                .recent_activity(activity_params(season, limit))
                 .await,
         )
     }

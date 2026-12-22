@@ -68,3 +68,18 @@ async fn transactions_range_longer_than_a_season_is_input_error() {
         .unwrap_err();
     assert!(matches!(err, Error::InvalidWeekRange));
 }
+
+#[test]
+fn type_names_set_the_filter_and_reject_unknown_names() {
+    let params = TransactionsParams::new(2025, 1, 1)
+        .type_names(&["WAIVER", "TRADE_VETO"])
+        .unwrap();
+    assert_eq!(
+        params.types,
+        [TransactionType::Waiver, TransactionType::TradeVeto]
+    );
+    let err = TransactionsParams::new(2025, 1, 1)
+        .type_names(&["waiver"])
+        .unwrap_err();
+    assert!(matches!(err, crate::Error::InvalidTransactionType));
+}

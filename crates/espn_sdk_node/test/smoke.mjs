@@ -66,6 +66,13 @@ assert.equal(typeof results.teams[0].record.pointsFor, "number");
 assert.ok(results.players[0].fullName.length > 0);
 assert.ok(!Number.isNaN(Date.parse(results.nflScoreboard.games[0].start)));
 
+const c = client(123456);
+assert.ok(JSON.parse(await c.transactionsBody(2025, 1, 1, 1, ["WAIVER"])));
+assert.ok(JSON.parse(await c.activityBody(2025, 5)));
+assert.ok(await c.models().recentActivity(2025, 5));
+await rejects(c.transactionsBody(2025, 1, 1, 1, ["NOPE"]), "INVALID_TRANSACTION_TYPE");
+await rejects(c.models().transactions(2025, 1, 1, ["NOPE"]), "INVALID_TRANSACTION_TYPE");
+
 const offline = Client.publicClient();
 offline.withProxy("http://127.0.0.1:1");
 offline.withMaxRetries(0);

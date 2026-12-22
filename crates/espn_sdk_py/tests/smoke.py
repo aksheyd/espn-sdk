@@ -44,7 +44,8 @@ async def check_models():
     models = c.models()
     results = {}
     for method in CLASSES["Models"].body:
-        names = [arg.arg for arg in method.args.args[1:]]
+        required = len(method.args.args) - len(method.args.defaults)
+        names = [arg.arg for arg in method.args.args[1:required]]
         values = {"season": 2025, "scoring_period": 1, "player_id": 3139477, "start": 1, "end": 1}
         if method.name == "nfl_scoreboard":
             values.update(start=20251130, end=20251201)
@@ -116,6 +117,16 @@ async def main():
         espn_sdk.NetworkError, "CONNECT", None, None, None)
     assert await raised(espn_sdk.Client.public().league_body(2025)) == (
         espn_sdk.InputError, "MISSING_LEAGUE_ID", None, None, None)
+
+    c = client(123456)
+    assert json.loads(await c.transactions_body(2025, 1, 1, 1, types=["WAIVER"]))
+    assert json.loads(await c.activity_body(2025, limit=5))
+    assert await c.models().recent_activity(2025, limit=5)
+    for read in (
+        c.transactions_body(2025, 1, 1, 1, types=["NOPE"]),
+        c.models().transactions(2025, 1, 1, types=["NOPE"]),
+    ):
+        assert (await raised(read))[1] == "INVALID_TRANSACTION_TYPE"
 
     assert rejected(offline.with_proxy, "nope") == "INVALID_PROXY"
     assert rejected(offline.with_cookies, "a;b", "c") == "INVALID_COOKIES"
