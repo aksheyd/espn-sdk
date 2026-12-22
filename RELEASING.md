@@ -25,6 +25,7 @@ Before the first tag, and after any change to the build setup, run the workflow 
    - `crates/espn_sdk/Cargo.toml`, `version`
    - `crates/espn_sdk_py/pyproject.toml`, `version`
    - `crates/espn_sdk_node/package.json`, `version`
+   Set the same version in the other `Cargo.toml` files, and add the release to `CHANGELOG.md`.
 2. Run `cargo check` so `Cargo.lock` picks up the new version, then `just check-version vX.Y.Z` and `just check`.
 3. Merge the change to `main`.
 4. Tag that commit and push the tag:

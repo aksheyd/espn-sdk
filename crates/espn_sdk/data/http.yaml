@@ -2,7 +2,7 @@
 fantasy_origin: "https://lm-api-reads.fantasy.espn.com"
 communication_origin: "https://lm-api-communication.fantasy.espn.com"
 site_origin: "https://site.api.espn.com"
-user_agent: "espn-sdk/0.1"
+user_agent: "espn-sdk/0.2"
 request_timeout_secs: 15
 connect_timeout_secs: 10
 player_count_header: "x-fantasy-filter-player-count"
