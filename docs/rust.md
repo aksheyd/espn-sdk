@@ -125,4 +125,6 @@ match client.league(espn_sdk::LeagueParams::new(2025)).await {
 }
 ```
 
+`DecodeError::field()` names the ESPN field that changed, such as `teams[0].record`. The message adds the JSON type ESPN sent, never the value.
+
 `MissingLeagueId` means a league read ran on `Client::public()`. `InvalidCookies`, `InvalidDateWindow`, and `InvalidWeekRange` are input errors raised before any request. `PageCap` means a mapped player read stopped at the page limit instead of returning a partial list.

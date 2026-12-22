@@ -29,13 +29,13 @@ Cookies stay in memory. They are sent only to the fantasy origins, `lm-api-reads
 
 - `just check`
 - `just scrub-fixture <in> <out> [--trim N] [--keep k1,k2] [--drop k1,k2]` anonymizes an ESPN body before it becomes a fixture. Never commit a raw ESPN body. `every_fixture_is_scrubbed` fails on a real member GUID, member or team name, league name, or message text, and on any league id other than the fake 123456 in a `leagueId`, `leagueIds`, URL, or league `id`.
-- `just live-check` runs each read serially, with a short pause, and retries one transport failure.
+- `just live-check` runs every read serially, with a short pause, and reports every failure at the end. Exit 1 means a read failed. Exit 2 means the setup is wrong. With no league variables set it runs only the public reads.
 - Activity and the message board pass on any successful body. An empty topic list is a pass.
 - On failure, `scripts/open-read-issue.sh` opens or comments on one issue. It does not print cookies.
 - `just package` mirrors the release locally: `cargo package`, a maturin wheel and sdist, and `npm pack --dry-run`. It publishes nothing.
 - `.github/workflows/release.yml` builds on a `v*` tag push or a manual run. A manual run builds every target and publishes nothing. Only a plain `vX.Y.Z` tag push publishes. Every publish job waits for every build. Each one skips a version that is already on its registry, so a failed release can be re-run. Actions are pinned by commit SHA. It publishes to crates.io, PyPI, and npm with trusted publishing from the `release` environment. It holds no tokens. Each publish job fails when the tag differs from that package's version (`just check-version <tag>`).
 - npm gets one `espn-sdk` package that bundles all five `espn-sdk.<triple>.node` binaries. There are no per-platform packages.
-- GitHub live checks need repository secrets. Do not copy cookies into those secrets unless asked.
+- GitHub live checks run the league reads only when the repository secrets are set. Do not copy cookies into those secrets unless asked.
 
 ## Learnings
 
