@@ -9,3 +9,6 @@ player_count_header: "x-fantasy-filter-player-count"
 fantasy_filter_header: "x-fantasy-filter"
 cookie_espn_s2: "espn_s2"
 cookie_swid: "SWID"
+max_retries: 2
+retry_base_millis: 250
+retry_after_max_secs: 10

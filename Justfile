@@ -9,6 +9,18 @@ node:
 python:
     cd crates/espn_sdk_py && maturin develop
 
+smoke: smoke-node smoke-python
+
+smoke-node:
+    cd crates/espn_sdk_node && npm ci && npx napi build --platform
+    python3 scripts/fake_espn.py node crates/espn_sdk_node/test/smoke.mjs
+
+smoke-python:
+    python3 -m venv target/venv
+    target/venv/bin/pip install --quiet "maturin>=1.9,<2"
+    cd crates/espn_sdk_py && VIRTUAL_ENV="$PWD/../../target/venv" ../../target/venv/bin/maturin develop
+    python3 scripts/fake_espn.py target/venv/bin/python crates/espn_sdk_py/tests/smoke.py
+
 package: package-rust package-python package-node
 
 package-rust:

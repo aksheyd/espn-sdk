@@ -135,6 +135,25 @@ impl Client {
         Ok(self)
     }
 
+    /// Send every request through an `http` or `https` proxy, such as
+    /// `http://user:pass@host:8080`. Without this call the client connects
+    /// directly and ignores proxy environment variables.
+    pub fn with_proxy(mut self, proxy: &str) -> Result<Self, Error> {
+        self.http = self.http.with_proxy(proxy)?;
+        Ok(self)
+    }
+
+    /// How many times one request is retried after a brief failure. The default
+    /// is 2. `0` turns retries off.
+    ///
+    /// Retried: a failed connection, a broken response, HTTP 502, 503, and 504,
+    /// and HTTP 429 when ESPN sends `Retry-After`. A wait over 10 seconds is
+    /// not taken; the error is returned instead.
+    pub fn with_max_retries(mut self, max_retries: u32) -> Self {
+        self.http.max_retries = max_retries;
+        self
+    }
+
     pub fn has_cookies(&self) -> bool {
         self.cookies.is_some()
     }

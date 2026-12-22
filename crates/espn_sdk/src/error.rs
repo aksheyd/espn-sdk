@@ -1,4 +1,5 @@
 use std::fmt;
+use std::time::Duration;
 
 use smol_str::SmolStr;
 
@@ -58,6 +59,7 @@ impl std::error::Error for DecodeError {}
 
 /// Failure from a read.
 #[derive(Debug, thiserror::Error)]
+#[non_exhaustive]
 pub enum Error {
     #[error("ESPN returned 401 ({reason})")]
     Unauthorized { reason: AuthReason },
@@ -72,8 +74,9 @@ pub enum Error {
     #[error("ESPN returned 403")]
     Forbidden,
 
-    #[error("ESPN returned 429")]
-    RateLimited,
+    /// `retry_after` is the wait ESPN asked for, when it sent one.
+    #[error("{}", rate_limited_msg(.retry_after))]
+    RateLimited { retry_after: Option<Duration> },
 
     #[error("ESPN returned HTTP {status}")]
     Status { status: u16 },
@@ -96,6 +99,9 @@ pub enum Error {
     #[error("cookie values contain a character that is not a cookie-octet")]
     InvalidCookies,
 
+    #[error("proxy is not a valid http or https URL")]
+    InvalidProxy,
+
     #[error("NFL scoreboard date window is not a valid YYYYMMDD range")]
     InvalidDateWindow,
 
@@ -114,6 +120,13 @@ pub enum Error {
     MissingLeagueId,
 }
 
+fn rate_limited_msg(retry_after: &Option<Duration>) -> String {
+    match retry_after {
+        Some(wait) => format!("ESPN returned 429; retry after {}s", wait.as_secs()),
+        None => "ESPN returned 429".to_owned(),
+    }
+}
+
 fn page_cap_msg(pages: &u32, fetched: &u32, total: &Option<u32>) -> String {
     match total {
         Some(t) => {
@@ -126,6 +139,41 @@ fn page_cap_msg(pages: &u32, fetched: &u32, total: &Option<u32>) -> String {
 }
 
 impl Error {
+    /// A stable name for this failure, the same in Rust, Python, and Node.
+    pub fn code(&self) -> &'static str {
+        match self {
+            Self::Unauthorized { .. } => "UNAUTHORIZED",
+            Self::LeagueNotVisible => "LEAGUE_NOT_VISIBLE",
+            Self::NotFound => "NOT_FOUND",
+            Self::Forbidden => "FORBIDDEN",
+            Self::RateLimited { .. } => "RATE_LIMITED",
+            Self::Status { .. } => "HTTP_STATUS",
+            Self::Redirect => "REDIRECT",
+            Self::Timeout => "TIMEOUT",
+            Self::Connect => "CONNECT",
+            Self::Request => "REQUEST",
+            Self::Decode(_) => "DECODE",
+            Self::InvalidCookies => "INVALID_COOKIES",
+            Self::InvalidProxy => "INVALID_PROXY",
+            Self::InvalidDateWindow => "INVALID_DATE_WINDOW",
+            Self::InvalidWeekRange => "INVALID_WEEK_RANGE",
+            Self::PageCap { .. } => "PAGE_CAP",
+            Self::MissingLeagueId => "MISSING_LEAGUE_ID",
+        }
+    }
+
+    /// The HTTP status ESPN returned, when the failure is an HTTP status.
+    pub fn status(&self) -> Option<u16> {
+        match self {
+            Self::Unauthorized { .. } | Self::LeagueNotVisible => Some(401),
+            Self::Forbidden => Some(403),
+            Self::NotFound => Some(404),
+            Self::RateLimited { .. } => Some(429),
+            Self::Status { status } => Some(*status),
+            _ => None,
+        }
+    }
+
     pub(crate) fn decode(what: impl Into<SmolStr>) -> Self {
         Self::Decode(Box::new(DecodeError::new(what)))
     }
@@ -154,7 +202,7 @@ impl Error {
             },
             403 => Self::Forbidden,
             404 => Self::NotFound,
-            429 => Self::RateLimited,
+            429 => Self::RateLimited { retry_after: None },
             other => Self::Status { status: other },
         }
     }

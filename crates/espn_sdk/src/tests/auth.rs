@@ -163,7 +163,9 @@ async fn status_403_429_500_do_not_retry() {
             403u16,
             (|e: &Error| matches!(e, Error::Forbidden)) as fn(&Error) -> bool,
         ),
-        (429, |e| matches!(e, Error::RateLimited)),
+        (429, |e| {
+            matches!(e, Error::RateLimited { retry_after: None })
+        }),
         (500, |e| matches!(e, Error::Status { status: 500 })),
     ] {
         let servers = Servers::start().await;

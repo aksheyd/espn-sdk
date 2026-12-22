@@ -19,6 +19,7 @@ mod players;
 mod pro;
 mod quality;
 mod raw;
+mod retry;
 mod scrubbed;
 mod transactions;
 mod views;
@@ -53,7 +54,13 @@ impl Client {
 }
 
 fn test_http(origins: Origins) -> Http {
-    Http::with_timeouts(origins, paging::TEST_TIMEOUT, paging::TEST_TIMEOUT).expect("test http")
+    Http::with_timings(
+        origins,
+        paging::TEST_TIMEOUT,
+        paging::TEST_TIMEOUT,
+        std::time::Duration::from_millis(1),
+    )
+    .expect("test http")
 }
 
 pub(crate) fn fixture(name: &str) -> String {

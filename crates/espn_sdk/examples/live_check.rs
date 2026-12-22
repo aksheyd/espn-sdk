@@ -198,18 +198,13 @@ async fn run(report: &mut Report) -> Result<(), String> {
     Ok(())
 }
 
-async fn check<T, F, Fut>(report: &mut Report, name: &'static str, mut call: F)
+async fn check<T, F, Fut>(report: &mut Report, name: &'static str, call: F)
 where
-    F: FnMut() -> Fut,
+    F: FnOnce() -> Fut,
     Fut: std::future::Future<Output = Result<T, Error>>,
 {
     tokio::time::sleep(PAUSE).await;
-    let mut result = call().await;
-    if matches!(result, Err(Error::Request | Error::Connect)) {
-        tokio::time::sleep(PAUSE).await;
-        result = call().await;
-    }
-    match result {
+    match call().await {
         Ok(_) => {
             println!("{name}\tok");
             report.passed += 1;

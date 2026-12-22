@@ -1,5 +1,10 @@
-use reqwest::header::{HeaderMap, HeaderValue, COOKIE};
-use reqwest::{Client as ReqwestClient, Method, Url};
+use std::fmt;
+use std::time::Duration;
+
+use reqwest::header::{HeaderMap, HeaderValue, COOKIE, RETRY_AFTER};
+use reqwest::{Client as ReqwestClient, Method, Proxy, Url};
+use time::format_description::well_known::Rfc2822;
+use time::OffsetDateTime;
 
 use crate::cookies::Cookies;
 use crate::error::Error;
@@ -49,10 +54,38 @@ fn same_origin(a: &Url, b: &Url) -> bool {
         && a.port_or_known_default() == b.port_or_known_default()
 }
 
-#[derive(Clone, Debug)]
+#[derive(Clone)]
 pub(crate) struct Http {
-    pub(crate) client: ReqwestClient,
-    pub(crate) origins: Origins,
+    client: ReqwestClient,
+    origins: Origins,
+    request_timeout: Duration,
+    connect_timeout: Duration,
+    pub(crate) max_retries: u32,
+    retry_base: Duration,
+}
+
+/// The proxy URL can hold a password, so the inner client is not shown.
+impl fmt::Debug for Http {
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+        f.debug_struct("Http")
+            .field("origins", &self.origins)
+            .field("max_retries", &self.max_retries)
+            .finish_non_exhaustive()
+    }
+}
+
+struct Failure {
+    error: Error,
+    retry_after: Option<Duration>,
+}
+
+impl From<Error> for Failure {
+    fn from(error: Error) -> Self {
+        Self {
+            error,
+            retry_after: None,
+        }
+    }
 }
 
 /// Response bytes plus the optional kona player-count header.
@@ -65,27 +98,39 @@ pub(crate) struct GetBody {
 
 impl Http {
     pub(crate) fn production() -> Result<Self, Error> {
-        Self::with_timeouts(
+        Self::with_timings(
             Origins::production()?,
             http_cfg::REQUEST_TIMEOUT,
             http_cfg::CONNECT_TIMEOUT,
+            http_cfg::RETRY_BASE,
         )
     }
 
-    pub(crate) fn with_timeouts(
+    pub(crate) fn with_timings(
         origins: Origins,
-        request: std::time::Duration,
-        connect: std::time::Duration,
+        request_timeout: Duration,
+        connect_timeout: Duration,
+        retry_base: Duration,
     ) -> Result<Self, Error> {
-        let client = ReqwestClient::builder()
-            .user_agent(http_cfg::USER_AGENT)
-            .timeout(request)
-            .connect_timeout(connect)
-            .redirect(reqwest::redirect::Policy::none())
-            .no_proxy()
-            .build()
-            .map_err(|_| Error::Request)?;
-        Ok(Self { client, origins })
+        Ok(Self {
+            client: build_client(request_timeout, connect_timeout, None)?,
+            origins,
+            request_timeout,
+            connect_timeout,
+            max_retries: http_cfg::MAX_RETRIES,
+            retry_base,
+        })
+    }
+
+    /// Send every request through `proxy`.
+    pub(crate) fn with_proxy(mut self, proxy: &str) -> Result<Self, Error> {
+        let url = Url::parse(proxy).map_err(|_| Error::InvalidProxy)?;
+        if !matches!(url.scheme(), "http" | "https") || url.host_str().is_none() {
+            return Err(Error::InvalidProxy);
+        }
+        let proxy = Proxy::all(url).map_err(|_| Error::InvalidProxy)?;
+        self.client = build_client(self.request_timeout, self.connect_timeout, Some(proxy))?;
+        Ok(self)
     }
 
     pub(crate) fn fantasy_url(&self, path: &str) -> Result<Url, Error> {
@@ -104,12 +149,59 @@ impl Http {
     /// origin (reads or communication). `site.api` never gets them. Status
     /// mapping lives only here.
     /// JSON parse runs on a blocking thread.
+    ///
+    /// A brief failure is retried up to `max_retries` times.
     pub(crate) async fn get(
         &self,
         url: Url,
         cookies: Option<&Cookies>,
         extra_headers: Option<HeaderMap>,
     ) -> Result<GetBody, Error> {
+        let mut attempt = 0;
+        loop {
+            let failure = match self
+                .get_once(url.clone(), cookies, extra_headers.clone())
+                .await
+            {
+                Ok(body) => return Ok(body),
+                Err(failure) => failure,
+            };
+            let Some(wait) = self.retry_wait(&failure, attempt) else {
+                return Err(failure.error);
+            };
+            tokio::time::sleep(wait).await;
+            attempt += 1;
+        }
+    }
+
+    /// How long to wait before the next try, or [`None`] to give up. A 429 is
+    /// retried only when ESPN says how long to wait. A timeout is not retried,
+    /// because the caller has already waited the full limit.
+    fn retry_wait(&self, failure: &Failure, attempt: u32) -> Option<Duration> {
+        if attempt >= self.max_retries {
+            return None;
+        }
+        let backoff = self
+            .retry_base
+            .saturating_mul(4u32.saturating_pow(attempt))
+            .min(http_cfg::RETRY_AFTER_MAX);
+        let wait = match failure.error {
+            Error::Connect | Error::Request => backoff,
+            Error::Status {
+                status: 502..=504, ..
+            } => failure.retry_after.unwrap_or(backoff),
+            Error::RateLimited { .. } => failure.retry_after?,
+            _ => return None,
+        };
+        (wait <= http_cfg::RETRY_AFTER_MAX).then_some(wait)
+    }
+
+    async fn get_once(
+        &self,
+        url: Url,
+        cookies: Option<&Cookies>,
+        extra_headers: Option<HeaderMap>,
+    ) -> Result<GetBody, Failure> {
         let cookies_sent = cookies.is_some() && self.origins.is_fantasy(&url);
         let fantasy_origin = self.origins.is_fantasy(&url);
         let mut req = self.client.request(Method::GET, url);
@@ -126,14 +218,15 @@ impl Http {
         let response = req.send().await.map_err(Error::from)?;
         let status = response.status();
         if status.is_redirection() {
-            return Err(Error::Redirect);
+            return Err(Error::Redirect.into());
         }
         if !status.is_success() {
-            return Err(Error::from_status(
-                status.as_u16(),
-                cookies_sent,
-                fantasy_origin,
-            ));
+            let retry_after = retry_after(response.headers());
+            let error = match Error::from_status(status.as_u16(), cookies_sent, fantasy_origin) {
+                Error::RateLimited { .. } => Error::RateLimited { retry_after },
+                other => other,
+            };
+            return Err(Failure { error, retry_after });
         }
         let player_count = response
             .headers()
@@ -146,6 +239,36 @@ impl Http {
             player_count,
         })
     }
+}
+
+fn build_client(
+    request_timeout: Duration,
+    connect_timeout: Duration,
+    proxy: Option<Proxy>,
+) -> Result<ReqwestClient, Error> {
+    let builder = ReqwestClient::builder()
+        .user_agent(http_cfg::USER_AGENT)
+        .timeout(request_timeout)
+        .connect_timeout(connect_timeout)
+        .redirect(reqwest::redirect::Policy::none())
+        .no_proxy();
+    match proxy {
+        Some(proxy) => builder.proxy(proxy),
+        None => builder,
+    }
+    .build()
+    .map_err(|_| Error::Request)
+}
+
+/// `Retry-After` as seconds or an HTTP date. A date in the past is zero.
+fn retry_after(headers: &HeaderMap) -> Option<Duration> {
+    let value = headers.get(RETRY_AFTER)?.to_str().ok()?.trim();
+    if let Ok(secs) = value.parse() {
+        return Some(Duration::from_secs(secs));
+    }
+    let at = OffsetDateTime::parse(value, &Rfc2822).ok()?;
+    let wait = at - OffsetDateTime::now_utc();
+    Some(wait.try_into().unwrap_or(Duration::ZERO))
 }
 
 fn join(origin: &Url, path: &str) -> Result<Url, Error> {
