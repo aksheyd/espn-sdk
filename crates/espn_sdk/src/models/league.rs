@@ -1,13 +1,15 @@
 use std::collections::BTreeMap;
 
+use serde::Serialize;
 use smol_str::SmolStr;
 use time::OffsetDateTime;
 
 use crate::position::LineupSlot;
+use crate::ser;
 use crate::stats::Stat;
 
 /// League settings, status, scoring, roster slots, and draft detail.
-#[derive(Clone, Debug, PartialEq)]
+#[derive(Clone, Debug, PartialEq, Serialize)]
 pub struct League {
     pub id: u32,
     pub season: u16,
@@ -25,10 +27,11 @@ pub struct League {
     /// Playoff matchup-period count. `None` when `matchupPeriods` is `{}`.
     pub playoff_matchup_periods: Option<u32>,
     /// Complete typed ESPN body. Unknown keys live in `raw.extras`.
+    #[serde(skip)]
     pub raw: crate::payload::League,
 }
 
-#[derive(Clone, Debug, PartialEq)]
+#[derive(Clone, Debug, PartialEq, Serialize)]
 pub struct LeagueStatus {
     pub current_matchup_period: Option<u16>,
     pub final_scoring_period: u16,
@@ -40,9 +43,10 @@ pub struct LeagueStatus {
     pub previous_seasons: Vec<u16>,
 }
 
-#[derive(Clone, Debug, PartialEq)]
+#[derive(Clone, Debug, PartialEq, Serialize)]
 pub struct ScoringItem {
     pub stat_id: i64,
+    #[serde(serialize_with = "ser::shown")]
     pub stat: Stat,
     pub points: Option<f64>,
     /// Per-slot overrides; key is a lineup-slot id (16 is D/ST).
@@ -50,13 +54,14 @@ pub struct ScoringItem {
     pub is_reverse_item: Option<bool>,
 }
 
-#[derive(Clone, Copy, Debug, Eq, PartialEq)]
+#[derive(Clone, Copy, Debug, Eq, PartialEq, Serialize)]
 pub struct RosterSlotCount {
+    #[serde(serialize_with = "ser::shown")]
     pub slot: LineupSlot,
     pub count: u32,
 }
 
-#[derive(Clone, Debug, PartialEq)]
+#[derive(Clone, Debug, PartialEq, Serialize)]
 pub struct ScheduleSettings {
     pub matchup_period_count: Option<u16>,
     pub matchup_period_length: Option<u16>,
@@ -67,20 +72,20 @@ pub struct ScheduleSettings {
     pub matchup_periods: BTreeMap<i64, MatchupPeriod>,
 }
 
-#[derive(Clone, Debug, Eq, PartialEq)]
+#[derive(Clone, Debug, Eq, PartialEq, Serialize)]
 pub struct MatchupPeriod {
     pub id: i64,
     pub scoring_periods: Vec<u16>,
 }
 
-#[derive(Clone, Debug, Eq, PartialEq)]
+#[derive(Clone, Debug, Eq, PartialEq, Serialize)]
 pub struct Division {
     pub id: Option<i64>,
     pub name: SmolStr,
     pub size: Option<u32>,
 }
 
-#[derive(Clone, Debug, PartialEq)]
+#[derive(Clone, Debug, PartialEq, Serialize)]
 pub struct AcquisitionSettings {
     pub acquisition_type: Option<SmolStr>,
     pub is_using_acquisition_budget: Option<bool>,
@@ -89,8 +94,9 @@ pub struct AcquisitionSettings {
     pub waiver_hours: Option<u32>,
 }
 
-#[derive(Clone, Debug, PartialEq)]
+#[derive(Clone, Debug, PartialEq, Serialize)]
 pub struct TradeSettings {
+    #[serde(with = "time::serde::rfc3339::option")]
     pub deadline: Option<OffsetDateTime>,
     pub max: Option<i64>,
     pub revision_hours: Option<u32>,

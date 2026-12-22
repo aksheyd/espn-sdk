@@ -1,4 +1,5 @@
 check:
+    python3 scripts/gen_model_types.py --check
     cargo fmt --all --check
     cargo clippy --workspace --all-targets -- -D warnings
     cargo test --workspace
@@ -8,6 +9,9 @@ node:
 
 python:
     cd crates/espn_sdk_py && maturin develop
+
+types:
+    python3 scripts/gen_model_types.py
 
 smoke: smoke-node smoke-python
 

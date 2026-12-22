@@ -27,6 +27,18 @@ HOSTS = [
 ]
 VIEWS = {
     "mSettings": "league_settings.json",
+    "mTeam": "teams.json",
+    "mStandings": "standings.json",
+    "mRoster": "roster.json",
+    "mBoxscore": "boxscore.json",
+    "mMatchupScore": "matchup_score.json",
+    "mDraftDetail": "draft.json",
+    "kona_player_info": "kona_players.json",
+    "kona_playercard": "player_card.json",
+    "mTransactions2": "transactions.json",
+    "kona_league_communication": "communication_topics.json",
+    "kona_league_messageboard": "message_board.json",
+    "proTeamSchedules_wl": "pro_teams.json",
 }
 CHANGED = json.dumps({"id": 1, "teams": [{"id": 1, "record": "changed"}]})
 

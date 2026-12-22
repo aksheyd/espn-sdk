@@ -29,7 +29,7 @@ League paths are `seasons/{season}/segments/0/leagues/{league_id}` for 2018 and 
 | `kona_communication_league_index` | communication | `communication_index_body` / `communication_index_body` / `communicationIndexBody` | `topics`, `topicsByType` |
 | `mMatchup` | reads | `matchup_body` / `matchup_body` / `matchupBody` | `schedule[].home/away.gamesPlayed`, `rosterForMatchupPeriod`, `rosterForMatchupPeriodDelayed` |
 | `mScoreboard` | reads | `current_scoreboard_body` / `current_scoreboard_body` / `currentScoreboardBody` | `cumulativeScoreLive`, `totalProjectedPoints`, `winProbability` |
-| `mStandings` | reads | `standings_body` / `standings_body` / `standingsBody`; mapped `standings` in Rust | `teams[].currentSimulationResults`, `teams[].playoffClinchType`, `status.requestedMatchupPeriodId` |
+| `mStandings` | reads | `standings_body` / `standings_body` / `standingsBody`; mapped `standings` | `teams[].currentSimulationResults`, `teams[].playoffClinchType`, `status.requestedMatchupPeriodId` |
 | `mLiveScoring` | reads | `live_scoring_body` / `live_scoring_body` / `liveScoringBody` | none distinct; see note |
 | `mPendingTransactions` | reads | `pending_transactions_body` / `pending_transactions_body` / `pendingTransactionsBody` | `pendingTransactions` |
 | `mPositionalRatings` | reads | `positional_ratings_body` / `positional_ratings_body` / `positionalRatingsBody` | `positionAgainstOpponent.positionalRatings` |

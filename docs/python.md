@@ -20,15 +20,39 @@ league.with_cookies(espn_s2, swid)
 
 A public client reads NFL data and the season game state. A league client reads one league. A private league needs `espn_s2` and `SWID`. [league-access.md](league-access.md) shows where to find them. The module never reads the environment. Cookies stay in memory and go only to ESPN's two fantasy hosts.
 
-## Passthrough only
+## Passthrough by default
 
-Python exposes the passthrough reads. Every method is a coroutine that returns the ESPN body as a JSON string:
+Every `*_body` method is a coroutine that returns the ESPN body as a JSON string:
 
 - Keys the SDK knows were type-checked before the string was built. Keys ESPN adds later are kept.
 - A pre-2018 season returns the array ESPN sent. A modern season returns one object.
 - One player page per call. `offset` selects the page.
 
-The Rust crate also has mapped models, such as `league()` and `teams()`. Python does not expose them.
+## Simple models, when you ask for them
+
+`client.models()` gives a second set of reads that return small dicts instead of the ESPN body:
+
+```python
+models = c.models()
+
+league = await models.league(2025)
+print(league["name"], league["size"])
+
+for team in await models.teams(2025):
+    print(team["name"], team["record"]["wins"], team["record"]["losses"])
+
+for player in await models.free_agents(2025, 13):
+    print(player["full_name"], player["position"], player["nfl_team"])
+```
+
+- Every key in the type is always present. A value ESPN did not send is `None`.
+- Positions, lineup slots, NFL teams, and stats are names such as `"QB"` and `"KC"`. Keys of `stats` and `applied_stats` are ESPN stat ids as strings.
+- Dates are ISO 8601 strings in UTC.
+- One call can make several requests. `players`, `free_agents`, and `projections` join every page. `transactions(season, start, end)` reads each week in the range. A row ESPN sent broken can be skipped.
+- Fields the model leaves out are only in the body. Use the `*_body` read for those.
+- Cookies, proxy, and retry settings are shared with the client.
+
+`espn_sdk.pyi` types each result as a `TypedDict`, such as `League` or `Team`. Those names exist for type checkers only, so import them under `typing.TYPE_CHECKING`.
 
 ## Reads
 

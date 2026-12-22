@@ -31,3 +31,320 @@ export interface EspnError extends Error {
   /** The ESPN field that changed, on `DECODE`, such as `teams[0].record`. */
   field?: string | null
 }
+
+// models: begin
+export interface ActivityTopic {
+  id: string
+  topicType: string | null
+  date: string | null
+  author: string | null
+  messages: ActivityMessage[]
+}
+
+export interface ActivityMessage {
+  id: string
+  messageTypeId: number | null
+  date: string | null
+  content: string | null
+  target: ActivityItem | null
+}
+
+export interface ActivityItem {
+  playerId: number | null
+  fromTeamId: number | null
+  toTeamId: number | null
+}
+
+export interface MessageTopic {
+  id: string
+  topicType: string | null
+  date: string | null
+  author: string | null
+  content: string | null
+  messages: ActivityMessage[]
+}
+
+export interface Draft {
+  drafted: boolean | null
+  inProgress: boolean | null
+  completeDate: string | null
+  draftType: string
+  auctionBudget: number | null
+  pickOrder: number[]
+  picks: DraftPick[]
+}
+
+export interface DraftPick {
+  id: number | null
+  overall: number | null
+  round: number | null
+  roundPick: number | null
+  teamId: number
+  playerId: number
+  player: Player | null
+  keeper: boolean | null
+  bidAmount: number | null
+  lineupSlot: string | null
+}
+
+export interface League {
+  id: number
+  season: number
+  name: string
+  size: number
+  isPublic: boolean | null
+  scoringPeriodId: number | null
+  status: LeagueStatus
+  scoringItems: ScoringItem[]
+  rosterSlots: RosterSlotCount[]
+  schedule: ScheduleSettings
+  acquisition: AcquisitionSettings
+  trade: TradeSettings
+  draft: Draft
+  playoffMatchupPeriods: number | null
+}
+
+export interface LeagueStatus {
+  currentMatchupPeriod: number | null
+  finalScoringPeriod: number
+  firstScoringPeriod: number | null
+  latestScoringPeriod: number | null
+  isActive: boolean | null
+  isExpired: boolean | null
+  teamsJoined: number | null
+  previousSeasons: number[]
+}
+
+export interface ScoringItem {
+  statId: number
+  stat: string
+  points: number | null
+  pointsOverrides: { [id: string]: number }
+  isReverseItem: boolean | null
+}
+
+export interface RosterSlotCount {
+  slot: string
+  count: number
+}
+
+export interface ScheduleSettings {
+  matchupPeriodCount: number | null
+  matchupPeriodLength: number | null
+  playoffMatchupPeriodLength: number | null
+  playoffTeamCount: number | null
+  divisions: Division[]
+  matchupPeriods: { [id: string]: MatchupPeriod }
+}
+
+export interface MatchupPeriod {
+  id: number
+  scoringPeriods: number[]
+}
+
+export interface Division {
+  id: number | null
+  name: string
+  size: number | null
+}
+
+export interface AcquisitionSettings {
+  acquisitionType: string | null
+  isUsingAcquisitionBudget: boolean | null
+  acquisitionBudget: number | null
+  minimumBid: number | null
+  waiverHours: number | null
+}
+
+export interface TradeSettings {
+  deadline: string | null
+  max: number | null
+  revisionHours: number | null
+  vetoVotesRequired: number | null
+}
+
+export interface Matchup {
+  id: number
+  matchupPeriod: number
+  home: MatchupSide | null
+  away: MatchupSide | null
+  winner: string | null
+  playoffTier: string | null
+}
+
+export interface MatchupSide {
+  teamId: number
+  points: number
+  adjustment: number | null
+}
+
+export interface Boxscore {
+  id: number
+  matchupPeriod: number
+  home: BoxscoreSide | null
+  away: BoxscoreSide | null
+  winner: string | null
+}
+
+export interface BoxscoreSide {
+  teamId: number
+  points: number
+  live: boolean
+  projectedPoints: number | null
+  players: BoxscorePlayer[]
+}
+
+export interface BoxscorePlayer {
+  player: Player
+  lineupSlot: string | null
+  points: number | null
+  projectedPoints: number | null
+}
+
+export interface NflCompetitor {
+  team: string | null
+  abbrev: string
+  name: string
+  home: boolean
+  score: number
+  winner: boolean | null
+  record: string | null
+}
+
+export interface NflGame {
+  id: string
+  start: string
+  status: string
+  summary: string | null
+  home: NflCompetitor | null
+  away: NflCompetitor | null
+  odds: NflOdds | null
+  venue: string | null
+}
+
+export interface NflScoreboard {
+  start: number
+  end: number
+  games: NflGame[]
+}
+
+export interface NflOdds {
+  spread: number
+  overUnder: number | null
+  homeMoneyline: number | null
+  awayMoneyline: number | null
+}
+
+export interface Player {
+  id: number
+  firstName: string
+  lastName: string
+  fullName: string
+  position: string | null
+  nflTeam: string | null
+  eligibleSlots: string[]
+  injuryStatus: string | null
+  injured: boolean | null
+  percentOwned: number | null
+  percentStarted: number | null
+  status: string | null
+  onTeamId: number | null
+  stats: PlayerStatLine[]
+}
+
+export interface PlayerStatLine {
+  season: number | null
+  scoringPeriod: number | null
+  projected: boolean
+  splitType: number | null
+  appliedTotal: number | null
+  appliedStats: { [id: string]: number }
+  stats: { [id: string]: number }
+}
+
+export interface PlayerCard {
+  player: Player
+  appliedStatTotal: number | null
+}
+
+export interface Projection {
+  player: Player
+  scoringPeriod: number
+  appliedTotal: number | null
+}
+
+export interface ProTeam {
+  team: string | null
+  espnId: number
+  abbrev: string
+  location: string
+  name: string
+  byeWeek: number | null
+}
+
+export interface ProGame {
+  id: number
+  scoringPeriod: number | null
+  start: string
+  home: string | null
+  away: string | null
+  startTimeTbd: boolean | null
+}
+
+export interface ProSchedule {
+  season: number
+  teams: ProTeam[]
+  games: ProGame[]
+}
+
+export interface Team {
+  id: number
+  abbrev: string
+  name: string
+  playoffSeed: number | null
+  points: number | null
+  waiverRank: number | null
+  record: TeamRecord
+  owners: string[]
+  roster: RosterEntry[]
+}
+
+export interface TeamRecord {
+  wins: number | null
+  losses: number | null
+  ties: number | null
+  pointsFor: number | null
+  pointsAgainst: number | null
+}
+
+export interface RosterEntry {
+  lineupSlot: string | null
+  player: Player
+  acquisitionType: string | null
+}
+
+export interface TeamRoster {
+  teamId: number
+  entries: RosterEntry[]
+}
+
+export interface Transaction {
+  id: string
+  kind: string
+  status: string | null
+  scoringPeriod: number | null
+  teamId: number | null
+  bidAmount: number | null
+  processDate: string | null
+  proposedDate: string | null
+  items: TransactionItem[]
+}
+
+export interface TransactionItem {
+  itemType: string
+  playerId: number
+  fromTeamId: number | null
+  toTeamId: number | null
+}
+
+// models: end

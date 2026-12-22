@@ -1,10 +1,67 @@
+import ast
 import asyncio
 import json
 import os
+import pathlib
 
 import espn_sdk
 
 PROXY = os.environ["ESPN_TEST_PROXY"]
+
+
+STUB = ast.parse((pathlib.Path(__file__).parent.parent / "espn_sdk.pyi").read_text())
+CLASSES = {node.name: node for node in STUB.body if isinstance(node, ast.ClassDef)}
+SCALARS = {"int": int, "str": str, "bool": bool, "float": (int, float)}
+
+
+def matches(value, kind, where):
+    """Fail unless `value` has exactly the shape the stub gives it."""
+    if isinstance(kind, ast.Subscript):
+        outer = kind.slice
+        if kind.value.id == "Optional":
+            if value is not None:
+                matches(value, outer, where)
+        elif kind.value.id == "List":
+            assert isinstance(value, list), where
+            for i, item in enumerate(value):
+                matches(item, outer, f"{where}[{i}]")
+        else:
+            assert isinstance(value, dict), where
+            for key, item in value.items():
+                matches(item, outer.elts[1], f"{where}[{key}]")
+    elif kind.id in SCALARS:
+        assert isinstance(value, SCALARS[kind.id]), f"{where}: {value!r}"
+        assert kind.id == "bool" or not isinstance(value, bool), where
+    else:
+        fields = {f.target.id: f.annotation for f in CLASSES[kind.id].body}
+        assert set(value) == set(fields), f"{where}: {set(value) ^ set(fields)}"
+        for name, annotation in fields.items():
+            matches(value[name], annotation, f"{where}.{name}")
+
+
+async def check_models():
+    c = client(123456)
+    models = c.models()
+    results = {}
+    for method in CLASSES["Models"].body:
+        names = [arg.arg for arg in method.args.args[1:]]
+        values = {"season": 2025, "scoring_period": 1, "player_id": 3139477, "start": 1, "end": 1}
+        if method.name == "nfl_scoreboard":
+            values.update(start=20251130, end=20251201)
+        result = await getattr(models, method.name)(*(values[name] for name in names))
+        assert result, method.name
+        matches(result, method.returns, method.name)
+        results[method.name] = result
+    assert len(results) == 17
+    slots = {row["slot"] for row in results["league"]["roster_slots"]}
+    assert "QB" in slots, slots
+    assert results["players"][0]["position"] in {"QB", "RB", "WR", "TE", "K", "D/ST"}
+    assert "T" in results["nfl_scoreboard"]["games"][0]["start"]
+
+    public = espn_sdk.Client.public()
+    late = public.models()
+    public.with_proxy(PROXY)
+    assert await late.pro_teams(2025)
 
 
 def client(league_id, cookies=False):
@@ -47,6 +104,10 @@ async def main():
         espn_sdk.RateLimitError, "RATE_LIMITED", 429, 3600.0, None)
     assert await raised(client(1).league_body(2025)) == (
         espn_sdk.DecodeError, "DECODE", None, None, "teams[0].record")
+
+    assert await raised(client(1).models().teams(2025)) == (
+        espn_sdk.DecodeError, "DECODE", None, None, "teams[0].record")
+    await check_models()
 
     offline = espn_sdk.Client.public()
     offline.with_proxy("http://127.0.0.1:1")

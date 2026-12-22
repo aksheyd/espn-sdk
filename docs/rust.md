@@ -33,6 +33,8 @@ Every `*_body` method returns the typed ESPN body for one response:
 
 The methods without `_body` map that body into smaller models. They may unwrap history, join pages, skip a bad sibling row, and pick a point total. Use the body when you need every field ESPN sent. Use the mapped model when you want a short, stable shape.
 
+Mapped models implement `Serialize`. Positions, slots, teams, and closed enums serialize as names such as `"QB"`, dates as ISO 8601, and the `raw` body is left out. Python and Node get this same shape from `client.models()`.
+
 ## Reads
 
 League settings and teams:
