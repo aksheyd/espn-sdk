@@ -5,3 +5,6 @@
 /secrets*
 node_modules
 *.node
+*.so
+*.pyd
+__pycache__

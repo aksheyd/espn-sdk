@@ -6,6 +6,7 @@ export type EspnErrorCode =
   | 'UNAUTHORIZED'
   | 'LEAGUE_NOT_VISIBLE'
   | 'NOT_FOUND'
+  | 'PLAYER_NOT_FOUND'
   | 'FORBIDDEN'
   | 'RATE_LIMITED'
   | 'HTTP_STATUS'

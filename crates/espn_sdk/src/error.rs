@@ -71,6 +71,10 @@ pub enum Error {
     #[error("ESPN returned 404")]
     NotFound,
 
+    /// A player card for a player id ESPN does not have.
+    #[error("ESPN has no player with that id")]
+    PlayerNotFound,
+
     #[error("ESPN returned 403")]
     Forbidden,
 
@@ -154,6 +158,7 @@ impl Error {
             Self::Unauthorized { .. } => "UNAUTHORIZED",
             Self::LeagueNotVisible => "LEAGUE_NOT_VISIBLE",
             Self::NotFound => "NOT_FOUND",
+            Self::PlayerNotFound => "PLAYER_NOT_FOUND",
             Self::Forbidden => "FORBIDDEN",
             Self::RateLimited { .. } => "RATE_LIMITED",
             Self::Status { .. } => "HTTP_STATUS",

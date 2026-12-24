@@ -17,21 +17,25 @@ pub struct Models {
 
 #[napi]
 impl Models {
+    /// The season and week ESPN is in now. Needs no league.
     #[napi(ts_return_type = "Promise<SeasonWeek>")]
     pub async fn current_week(&self) -> Read<Value> {
         model_of(self.client.core().current_week().await)
     }
 
+    /// League settings, status, scoring, roster slots, and draft picks.
     #[napi(ts_return_type = "Promise<League>")]
     pub async fn league(&self, season: u16) -> Read<Value> {
         model_of(self.client.core().league(LeagueParams::new(season)).await)
     }
 
+    /// Teams, owners, records, and current rosters.
     #[napi(ts_return_type = "Promise<Team[]>")]
     pub async fn teams(&self, season: u16) -> Read<Value> {
         model_of(self.client.core().teams(TeamsParams::new(season)).await)
     }
 
+    /// Teams in playoff seed order.
     #[napi(ts_return_type = "Promise<Team[]>")]
     pub async fn standings(&self, season: u16) -> Read<Value> {
         model_of(
@@ -42,6 +46,7 @@ impl Models {
         )
     }
 
+    /// Every team's roster in one week.
     #[napi(ts_return_type = "Promise<TeamRoster[]>")]
     pub async fn roster_for_week(&self, season: u16, scoring_period: u16) -> Read<Value> {
         model_of(
@@ -52,6 +57,7 @@ impl Models {
         )
     }
 
+    /// Matchups and scores in one week.
     #[napi(ts_return_type = "Promise<Matchup[]>")]
     pub async fn scoreboard(&self, season: u16, scoring_period: u16) -> Read<Value> {
         model_of(
@@ -62,6 +68,7 @@ impl Models {
         )
     }
 
+    /// Matchups in one week, with each player's points and projection.
     #[napi(ts_return_type = "Promise<Boxscore[]>")]
     pub async fn boxscores(&self, season: u16, scoring_period: u16) -> Read<Value> {
         model_of(
@@ -72,11 +79,14 @@ impl Models {
         )
     }
 
+    /// Draft picks, with the player for each.
     #[napi(ts_return_type = "Promise<Draft>")]
     pub async fn draft(&self, season: u16) -> Read<Value> {
         model_of(self.client.core().draft(DraftParams::new(season)).await)
     }
 
+    /// Every player ESPN lists, or those the filter picks. Reads as many
+    /// pages as it takes.
     #[napi(ts_return_type = "Promise<Player[]>")]
     pub async fn players(
         &self,
@@ -91,6 +101,7 @@ impl Models {
         model_of(read.await)
     }
 
+    /// Players on no team, or those the filter picks. Needs a league.
     #[napi(ts_return_type = "Promise<Player[]>")]
     pub async fn free_agents(
         &self,
@@ -105,6 +116,7 @@ impl Models {
         model_of(read.await)
     }
 
+    /// Players with a projection for one week.
     #[napi(ts_return_type = "Promise<Projection[]>")]
     pub async fn projections(
         &self,
@@ -119,6 +131,7 @@ impl Models {
         model_of(read.await)
     }
 
+    /// One player with stats for every week of the season.
     #[napi(ts_return_type = "Promise<PlayerCard>")]
     pub async fn player_card(
         &self,
@@ -134,6 +147,7 @@ impl Models {
         )
     }
 
+    /// Adds, drops, waivers, and trades from week `start` to week `end`.
     #[napi(ts_return_type = "Promise<Transaction[]>")]
     pub async fn transactions(
         &self,
@@ -149,6 +163,7 @@ impl Models {
         model_of(read.await)
     }
 
+    /// The league's recent activity feed, newest first.
     #[napi(ts_return_type = "Promise<ActivityTopic[]>")]
     pub async fn recent_activity(&self, season: u16, limit: Option<u32>) -> Read<Value> {
         model_of(
@@ -159,6 +174,7 @@ impl Models {
         )
     }
 
+    /// The league's message board.
     #[napi(ts_return_type = "Promise<MessageTopic[]>")]
     pub async fn message_board(&self, season: u16) -> Read<Value> {
         model_of(
@@ -169,6 +185,7 @@ impl Models {
         )
     }
 
+    /// NFL teams and their bye weeks. Needs no league.
     #[napi(ts_return_type = "Promise<ProTeam[]>")]
     pub async fn pro_teams(&self, season: u16) -> Read<Value> {
         model_of(
@@ -179,6 +196,7 @@ impl Models {
         )
     }
 
+    /// NFL teams and games for a season. Needs no league.
     #[napi(ts_return_type = "Promise<ProSchedule>")]
     pub async fn pro_schedule(&self, season: u16) -> Read<Value> {
         model_of(
@@ -189,6 +207,8 @@ impl Models {
         )
     }
 
+    /// NFL games in an inclusive YYYYMMDD window of up to 366 days, with
+    /// scores and odds. Needs no league.
     #[napi(ts_return_type = "Promise<NflScoreboard>")]
     pub async fn nfl_scoreboard(&self, start: u32, end: u32) -> Read<Value> {
         let read = async {

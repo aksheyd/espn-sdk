@@ -37,6 +37,7 @@ impl<T> HistoryBody<T> {
 }
 
 impl Client {
+    /// League settings, status, and draft.
     pub async fn league_body(&self, params: LeagueParams) -> Result<LeagueBody, Error> {
         self.league_read(
             params.season,
@@ -51,6 +52,7 @@ impl Client {
         .await
     }
 
+    /// Teams, owners, records, and current rosters.
     pub async fn teams_body(
         &self,
         params: TeamsParams,
@@ -64,6 +66,7 @@ impl Client {
         .await
     }
 
+    /// Every team's roster in one week.
     pub async fn roster_body(
         &self,
         params: RosterParams,
@@ -76,6 +79,7 @@ impl Client {
             .await
     }
 
+    /// Matchups and scores in one week.
     pub async fn scoreboard_body(
         &self,
         params: ScoreboardParams,
@@ -88,6 +92,7 @@ impl Client {
             .await
     }
 
+    /// Matchups in one week, with each player's points.
     pub async fn boxscore_body(
         &self,
         params: BoxscoreParams,
@@ -105,6 +110,7 @@ impl Client {
         .await
     }
 
+    /// Draft picks and draft settings.
     pub async fn draft_body(
         &self,
         params: DraftParams,
@@ -118,6 +124,8 @@ impl Client {
         .await
     }
 
+    /// One page of players, starting at `offset`. The page is 500 players
+    /// unless the filter sets a limit.
     pub async fn players_body(
         &self,
         params: PlayersParams,
@@ -126,6 +134,7 @@ impl Client {
         self.kona_body(&params, everyone_filter(), offset).await
     }
 
+    /// One page of players on no team, starting at `offset`.
     pub async fn free_agents_body(
         &self,
         params: FreeAgentsParams,
@@ -135,6 +144,7 @@ impl Client {
         self.kona_body(&params, available_filter(), offset).await
     }
 
+    /// One page of players with their projections, starting at `offset`.
     pub async fn projections_body(
         &self,
         params: ProjectionsParams,
@@ -143,6 +153,7 @@ impl Client {
         self.kona_body(&params, projections_filter(), offset).await
     }
 
+    /// One player with stats for every week of the season.
     pub async fn player_card_body(
         &self,
         params: PlayerCardParams,
@@ -175,6 +186,8 @@ impl Client {
         self.typed_history(fetched).await
     }
 
+    /// Adds, drops, waivers, and trades in one week. The week must be
+    /// inside `start` to `end`.
     pub async fn transactions_body(
         &self,
         params: TransactionsParams,
@@ -207,6 +220,7 @@ impl Client {
         self.typed_history(fetched).await
     }
 
+    /// The league's recent activity feed, newest first.
     pub async fn activity_body(
         &self,
         params: ActivityParams,
@@ -233,6 +247,7 @@ impl Client {
         self.typed_history(fetched).await
     }
 
+    /// The league's message board.
     pub async fn message_board_body(
         &self,
         params: MessageBoardParams,
@@ -243,6 +258,7 @@ impl Client {
         self.typed_history(fetched).await
     }
 
+    /// NFL teams, with bye weeks and games.
     pub async fn pro_teams_body(
         &self,
         params: ProTeamsParams,
@@ -250,6 +266,7 @@ impl Client {
         self.season_body(params.season).await
     }
 
+    /// The NFL season schedule. The same body as the pro teams read.
     pub async fn pro_schedule_body(
         &self,
         params: ProScheduleParams,
@@ -257,6 +274,8 @@ impl Client {
         self.season_body(params.season).await
     }
 
+    /// NFL games in an inclusive YYYYMMDD window. ESPN often fails on a
+    /// window longer than about a week.
     pub async fn nfl_scoreboard_body(
         &self,
         params: NflScoreboardParams,

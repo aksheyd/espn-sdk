@@ -54,7 +54,7 @@ for player in await models.free_agents(2025, 13):
 - Fields the model leaves out are only in the body. Use the `*_body` read for those.
 - Cookies, proxy, and retry settings are shared with the client.
 
-`espn_sdk.pyi` types each result as a `TypedDict`, such as `League` or `Team`. Those names exist for type checkers only, so import them under `typing.TYPE_CHECKING`.
+Each result is a plain `dict`, typed as a `TypedDict` such as `League` or `Team`. Import those names from `espn_sdk`: `from espn_sdk import Team`.
 
 `stats` is keyed by ESPN stat id, here and in the raw body. `Client.stat_names()` turns ids into names:
 
@@ -98,7 +98,7 @@ async def main(league_id, espn_s2, swid):
     active = json.loads(await public.players_wl_body(2025))
 ```
 
-`espn_sdk.pyi` lists every method with its arguments. [coverage.md](coverage.md) maps each method to the ESPN view behind it.
+`help(espn_sdk.Client)` lists every method with its arguments. [coverage.md](coverage.md) maps each method to the ESPN view behind it.
 
 ## The current week
 

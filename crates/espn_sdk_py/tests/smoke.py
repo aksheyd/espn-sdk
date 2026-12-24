@@ -3,14 +3,20 @@ import asyncio
 import json
 import os
 import pathlib
+import typing
 
 import espn_sdk
 
 PROXY = os.environ["ESPN_TEST_PROXY"]
 
 
-STUB = ast.parse((pathlib.Path(__file__).parent.parent / "espn_sdk.pyi").read_text())
-CLASSES = {node.name: node for node in STUB.body if isinstance(node, ast.ClassDef)}
+PACKAGE = pathlib.Path(__file__).parent.parent / "python/espn_sdk"
+CLASSES = {
+    node.name: node
+    for name in ("types.py", "_native.pyi")
+    for node in ast.parse((PACKAGE / name).read_text()).body
+    if isinstance(node, ast.ClassDef)
+}
 SCALARS = {"int": int, "str": str, "bool": bool, "float": (int, float)}
 
 
@@ -37,6 +43,18 @@ def matches(value, kind, where):
         assert set(value) == set(fields), f"{where}: {set(value) ^ set(fields)}"
         for name, annotation in fields.items():
             matches(value[name], annotation, f"{where}.{name}")
+
+
+def check_names():
+    for name, node in CLASSES.items():
+        exported = getattr(espn_sdk, name)
+        assert name in espn_sdk.__all__, name
+        if name in ("Client", "Models"):
+            for method in node.body:
+                stub = " ".join(ast.get_docstring(method).split())
+                assert " ".join(getattr(exported, method.name).__doc__.split()) == stub, method.name
+    assert "PlayerSort" in espn_sdk.__all__
+    assert set(typing.get_type_hints(espn_sdk.Player)) >= {"id", "stats"}
 
 
 async def check_models():
@@ -113,6 +131,7 @@ async def main():
 
     assert await raised(client(1).models().teams(2025)) == (
         espn_sdk.DecodeError, "DECODE", None, None, "teams[0].record")
+    check_names()
     await check_models()
 
     offline = espn_sdk.Client.public()

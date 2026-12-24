@@ -8,6 +8,7 @@ Every failure has a stable `code`, the same in Rust (`Error::code()`), Python (`
 | `UNAUTHORIZED` | `AuthError` | ESPN wants cookies and none were sent. The league is private. |
 | `FORBIDDEN` | `ForbiddenError` | ESPN returned 403. |
 | `NOT_FOUND` | `NotFoundError` | ESPN returned 404. No such league or season. |
+| `PLAYER_NOT_FOUND` | `NotFoundError` | A player card was asked for a player id ESPN does not have. |
 | `RATE_LIMITED` | `RateLimitError` | ESPN returned 429. The error carries the wait in seconds when ESPN sent one. |
 | `HTTP_STATUS` | `EspnError` | ESPN returned another failing status. |
 | `REDIRECT` | `EspnError` | ESPN redirected. The SDK does not follow redirects. |

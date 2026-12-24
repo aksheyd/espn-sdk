@@ -6,6 +6,7 @@ export type EspnErrorCode =
   | 'UNAUTHORIZED'
   | 'LEAGUE_NOT_VISIBLE'
   | 'NOT_FOUND'
+  | 'PLAYER_NOT_FOUND'
   | 'FORBIDDEN'
   | 'RATE_LIMITED'
   | 'HTTP_STATUS'
@@ -376,62 +377,143 @@ export interface SeasonWeek {
 export declare const __napiBindingTarget: 'native' | 'wasm32-wasi' | 'wasm32-wasip1'
 
 export declare class Client {
+  /** A client for one league. */
   static new(leagueId: number): Client
+  /** A client with no league, for NFL data, player stats, and projections. */
   static publicClient(): Client
+  /** The name of every ESPN stat id. */
   static statNames(): { [id: string]: string }
+  /**
+   * Sign in to a private league with the `espn_s2` and `SWID` cookies
+   * from a browser. They stay in memory.
+   */
   withCookies(espnS2: string, swid: string): void
+  /** Send every request through an `http` or `https` proxy. */
   withProxy(url: string): void
+  /**
+   * How many times a request is retried after a brief failure. The
+   * default is 2, and 0 turns retries off.
+   */
   withMaxRetries(maxRetries: number): void
+  /**
+   * Which default scoring a client with no league uses, `ppr` (the
+   * default) or `standard`.
+   */
   withScoring(scoring: 'standard' | 'ppr'): void
+  /** Small typed results instead of ESPN's own JSON. */
   models(): Models
+  /** League settings, status, and draft. */
   leagueBody(season: number): Promise<string>
+  /** Teams, owners, records, and current rosters. */
   teamsBody(season: number): Promise<string>
+  /** Every team's roster in one week. */
   rosterBody(season: number, scoringPeriod: number): Promise<string>
+  /** Matchups and scores in one week. */
   scoreboardBody(season: number, scoringPeriod: number): Promise<string>
+  /** Matchups in one week, with each player's points. */
   boxscoreBody(season: number, scoringPeriod: number): Promise<string>
+  /** Draft picks and draft settings. */
   draftBody(season: number): Promise<string>
+  /**
+   * One page of players, starting at `offset`. The page is 500 players
+   * unless the filter sets a limit.
+   */
   playersBody(season: number, scoringPeriod: number, offset: number, filter?: PlayerFilter | undefined | null): Promise<string>
+  /** One page of players on no team, starting at `offset`. */
   freeAgentsBody(season: number, scoringPeriod: number, offset: number, filter?: PlayerFilter | undefined | null): Promise<string>
+  /** One page of players with their projections, starting at `offset`. */
   projectionsBody(season: number, scoringPeriod: number, offset: number, filter?: PlayerFilter | undefined | null): Promise<string>
+  /** One player with stats for every week of the season. */
   playerCardBody(season: number, playerId: number, scoringPeriod: number): Promise<string>
+  /**
+   * Adds, drops, waivers, and trades in one week. The week must be
+   * inside `start` to `end`.
+   */
   transactionsBody(season: number, start: number, end: number, scoringPeriod: number, types?: Array<string> | undefined | null): Promise<string>
+  /** The league's recent activity feed, newest first. */
   activityBody(season: number, limit?: number | undefined | null): Promise<string>
+  /** The league's message board. */
   messageBoardBody(season: number): Promise<string>
+  /** NFL teams, with bye weeks and games. */
   proTeamsBody(season: number): Promise<string>
+  /** The NFL season schedule. The same body as the pro teams read. */
   proScheduleBody(season: number): Promise<string>
+  /**
+   * NFL games in an inclusive YYYYMMDD window. ESPN often fails on a
+   * window longer than about a week.
+   */
   nflScoreboardBody(start: number, end: number): Promise<string>
+  /** Matchups in one matchup period, with rosters. */
   matchupBody(season: number, matchupPeriod: number): Promise<string>
+  /** Final standings for every past season of the league. */
   historyStandingsBody(): Promise<string>
+  /** The current matchups, with live scores, projections, and win chances. */
   currentScoreboardBody(season: number): Promise<string>
+  /** Standings, with playoff odds. */
   standingsBody(season: number): Promise<string>
+  /** ESPN's live scoring view of the league. */
   liveScoringBody(season: number): Promise<string>
+  /** Waiver claims and trades that are not processed yet. */
   pendingTransactionsBody(season: number): Promise<string>
+  /** How many points each NFL team gives up to each position. */
   positionalRatingsBody(season: number): Promise<string>
+  /** ESPN's top performers view for the current matchup. */
   topPerformersBody(season: number): Promise<string>
+  /** ESPN's fantasy football game: the season and week it is in now. Needs no league. */
   gameBody(): Promise<string>
+  /** ESPN's game settings for a season. Needs no league. */
   gameStateBody(season: number): Promise<string>
+  /**
+   * Every active player's name, team, and position, in one short list.
+   * Needs no league.
+   */
   playersWlBody(season: number): Promise<string>
+  /** The first page of the message board, notes, and polls. */
   communicationIndexBody(season: number): Promise<string>
 }
 
 export declare class Models {
+  /** The season and week ESPN is in now. Needs no league. */
   currentWeek(): Promise<SeasonWeek>
+  /** League settings, status, scoring, roster slots, and draft picks. */
   league(season: number): Promise<League>
+  /** Teams, owners, records, and current rosters. */
   teams(season: number): Promise<Team[]>
+  /** Teams in playoff seed order. */
   standings(season: number): Promise<Team[]>
+  /** Every team's roster in one week. */
   rosterForWeek(season: number, scoringPeriod: number): Promise<TeamRoster[]>
+  /** Matchups and scores in one week. */
   scoreboard(season: number, scoringPeriod: number): Promise<Matchup[]>
+  /** Matchups in one week, with each player's points and projection. */
   boxscores(season: number, scoringPeriod: number): Promise<Boxscore[]>
+  /** Draft picks, with the player for each. */
   draft(season: number): Promise<Draft>
+  /**
+   * Every player ESPN lists, or those the filter picks. Reads as many
+   * pages as it takes.
+   */
   players(season: number, scoringPeriod: number, filter?: PlayerFilter | undefined | null): Promise<Player[]>
+  /** Players on no team, or those the filter picks. Needs a league. */
   freeAgents(season: number, scoringPeriod: number, filter?: PlayerFilter | undefined | null): Promise<Player[]>
+  /** Players with a projection for one week. */
   projections(season: number, scoringPeriod: number, filter?: PlayerFilter | undefined | null): Promise<Projection[]>
+  /** One player with stats for every week of the season. */
   playerCard(season: number, playerId: number, scoringPeriod: number): Promise<PlayerCard>
+  /** Adds, drops, waivers, and trades from week `start` to week `end`. */
   transactions(season: number, start: number, end: number, types?: Array<string> | undefined | null): Promise<Transaction[]>
+  /** The league's recent activity feed, newest first. */
   recentActivity(season: number, limit?: number | undefined | null): Promise<ActivityTopic[]>
+  /** The league's message board. */
   messageBoard(season: number): Promise<MessageTopic[]>
+  /** NFL teams and their bye weeks. Needs no league. */
   proTeams(season: number): Promise<ProTeam[]>
+  /** NFL teams and games for a season. Needs no league. */
   proSchedule(season: number): Promise<ProSchedule>
+  /**
+   * NFL games in an inclusive YYYYMMDD window of up to 366 days, with
+   * scores and odds. Needs no league.
+   */
   nflScoreboard(start: number, end: number): Promise<NflScoreboard>
 }
 
