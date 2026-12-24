@@ -3,20 +3,20 @@ use std::future::Future;
 use std::sync::{Arc, Mutex, PoisonError};
 
 use serde_json::{json, Map, Value};
-use tokio::sync::Semaphore;
 
 use crate::cookies::Cookies;
 use crate::error::Error;
+use crate::fetch::run_bounded;
 use crate::generated::paging;
 use crate::generated::{urls, Scoring};
 use crate::http::Http;
 use crate::models::params::MAX_TRANSACTION_WEEKS;
 use crate::models::{
     ActivityParams, ActivityTopic, Boxscore, BoxscoreParams, Draft, DraftParams, FreeAgentsParams,
-    League, LeagueParams, MessageBoardParams, MessageTopic, NflScoreboard, NflScoreboardParams,
-    Player, PlayerCard, PlayerCardParams, PlayersParams, ProSchedule, ProScheduleParams, ProTeam,
-    ProTeamsParams, Projection, ProjectionsParams, RosterParams, ScoreboardParams, Team,
-    TeamRoster, TeamsParams, Transaction, TransactionsParams,
+    League, LeagueParams, MessageBoardParams, MessageTopic, Player, PlayerCard, PlayerCardParams,
+    PlayersParams, ProSchedule, ProScheduleParams, ProTeam, ProTeamsParams, Projection,
+    ProjectionsParams, RosterParams, ScoreboardParams, Team, TeamRoster, TeamsParams, Transaction,
+    TransactionsParams,
 };
 use crate::raw::{available_filter, everyone_filter, projections_filter};
 use crate::wire;
@@ -289,18 +289,6 @@ impl Client {
         map_blocking(move || wire::pro::pro_schedule_from_payload(raw, params.season)).await
     }
 
-    /// NFL games in an inclusive YYYYMMDD window. Validated before HTTP.
-    /// Cookies are never sent (`site.api`).
-    pub async fn nfl_scoreboard(
-        &self,
-        params: NflScoreboardParams,
-    ) -> Result<NflScoreboard, Error> {
-        let params = NflScoreboardParams::new(params.start, params.end)?;
-        let raw = self.nfl_scoreboard_body(params).await?;
-        map_blocking(move || wire::nfl::scoreboard_from_payload(raw, params.start, params.end))
-            .await
-    }
-
     /// `mTransactions2` over an inclusive scoring-period range.
     /// Default type filter: FREEAGENT, WAIVER, WAIVER_ERROR, TRADE_ACCEPT.
     /// Independent weeks run with bounded concurrency.
@@ -312,33 +300,16 @@ impl Client {
             Some(n) if n > 0 && n <= MAX_TRANSACTION_WEEKS => {}
             _ => return Err(Error::InvalidWeekRange),
         }
-        let sem = Arc::new(Semaphore::new(
-            paging::TRANSACTION_CONCURRENCY.max(1) as usize
-        ));
-        let mut set = tokio::task::JoinSet::new();
-        let mut week = params.start_scoring_period;
-        loop {
+        let weeks = params.start_scoring_period..=params.end_scoring_period;
+        let reads = weeks.map(|week| {
             let client = self.clone();
-            let sem = Arc::clone(&sem);
-            let week_params = params.clone();
-            set.spawn(async move {
-                let _permit = sem.acquire_owned().await.map_err(|_| Error::Request)?;
-                let raw = one_body(client.transactions_body(week_params, week).await?)?;
-                let txns =
-                    map_blocking(move || wire::transaction::transactions_from_payload(raw)).await?;
-                Ok::<_, Error>((week, txns))
-            });
-            if week == params.end_scoring_period {
-                break;
+            let params = params.clone();
+            async move {
+                let raw = one_body(client.transactions_body(params, week).await?)?;
+                map_blocking(move || wire::transaction::transactions_from_payload(raw)).await
             }
-            week = week.checked_add(1).ok_or(Error::InvalidWeekRange)?;
-        }
-        let mut pairs = Vec::new();
-        while let Some(joined) = set.join_next().await {
-            pairs.push(joined.map_err(|_| Error::Request)??);
-        }
-        pairs.sort_unstable_by_key(|(w, _)| *w);
-        Ok(pairs.into_iter().flat_map(|(_, t)| t).collect())
+        });
+        Ok(run_bounded(reads).await?.into_iter().flatten().collect())
     }
 
     pub async fn player_card(&self, params: PlayerCardParams) -> Result<PlayerCard, Error> {

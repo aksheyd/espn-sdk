@@ -60,6 +60,11 @@ async fn run(report: &mut Report) -> Result<(), String> {
         public.nfl_scoreboard_body(upcoming).await
     })
     .await;
+    let month = NflScoreboardParams::new(20250901, 20250930).map_err(|e| e.to_string())?;
+    check(report, "models.nfl_scoreboard, one month", || async {
+        public.nfl_scoreboard(month).await
+    })
+    .await;
     let season: u16 = std::env::var("ESPN_SEASON")
         .ok()
         .and_then(|s| s.parse().ok())

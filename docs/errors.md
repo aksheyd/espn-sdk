@@ -17,7 +17,7 @@ Every failure has a stable `code`, the same in Rust (`Error::code()`), Python (`
 | `DECODE` | `DecodeError` | ESPN changed the type of a known field. The error names the field. |
 | `INVALID_COOKIES` | `InputError` | A cookie value has a character a cookie cannot hold. |
 | `INVALID_PROXY` | `InputError` | The proxy is not an `http` or `https` URL. |
-| `INVALID_DATE_WINDOW` | `InputError` | The dates are not a valid YYYYMMDD range. |
+| `INVALID_DATE_WINDOW` | `InputError` | The dates are not a valid YYYYMMDD range, or `nfl_scoreboard` was given more than 366 days. |
 | `INVALID_WEEK_RANGE` | `InputError` | The week range is backwards or longer than a season. |
 | `INVALID_TRANSACTION_TYPE` | `InputError` | A transaction type name is not one the SDK knows. |
 | `INVALID_PLAYER_FILTER` | `InputError` | A player filter names a position, NFL team, or sort the SDK does not know, or has a limit of 0. |

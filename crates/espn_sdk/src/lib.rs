@@ -27,7 +27,8 @@ mod generated {
 }
 mod http;
 pub mod models;
-pub mod nfl_team;
+pub mod nfl_games;
+mod nfl_team;
 pub mod payload;
 pub mod position;
 mod ser;

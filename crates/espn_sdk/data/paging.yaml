@@ -3,7 +3,9 @@ modern_season: 2018
 page_limit: 500
 max_pages: 20
 max_transaction_weeks: 23
-transaction_concurrency: 4
+read_concurrency: 4
+nfl_window_days: 7
+max_nfl_window_days: 366
 activity_default_limit: 25
 activity_limit_per_message_set: 25
 players_wl_scoring_period: 0

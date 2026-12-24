@@ -1,5 +1,5 @@
 use serde::Serialize;
-use time::{Date, Month};
+use time::{Date, Duration, Month};
 
 use crate::error::Error;
 use crate::generated::paging;
@@ -130,6 +130,53 @@ impl NflScoreboardParams {
     pub fn end_date(self) -> Result<Date, Error> {
         parse_yyyymmdd(self.end)
     }
+
+    /// This window as two halves, or [`None`] for a single day.
+    pub(crate) fn halves(self) -> Result<Option<(Self, Self)>, Error> {
+        let start = self.start_date()?;
+        let end = self.end_date()?;
+        let middle = start.saturating_add((end - start) / 2);
+        Ok(middle.next_day().filter(|next| *next <= end).map(|next| {
+            let first = Self {
+                start: self.start,
+                end: yyyymmdd(middle),
+            };
+            let second = Self {
+                start: yyyymmdd(next),
+                end: self.end,
+            };
+            (first, second)
+        }))
+    }
+
+    /// This window cut into parts short enough for ESPN to return in full.
+    pub(crate) fn windows(self) -> Result<Vec<Self>, Error> {
+        let mut start = self.start_date()?;
+        let end = self.end_date()?;
+        let days = (end - start).whole_days() + 1;
+        if !(1..=i64::from(paging::MAX_NFL_WINDOW_DAYS)).contains(&days) {
+            return Err(Error::InvalidDateWindow);
+        }
+        let step = Duration::days(i64::from(paging::NFL_WINDOW_DAYS) - 1);
+        let mut out = Vec::new();
+        loop {
+            let last = start.saturating_add(step).min(end);
+            out.push(Self {
+                start: yyyymmdd(start),
+                end: yyyymmdd(last),
+            });
+            match last.next_day() {
+                Some(next) if next <= end => start = next,
+                _ => return Ok(out),
+            }
+        }
+    }
+}
+
+fn yyyymmdd(date: Date) -> u32 {
+    date.year().unsigned_abs() * 10_000
+        + u32::from(u8::from(date.month())) * 100
+        + u32::from(date.day())
 }
 
 pub(crate) fn parse_yyyymmdd(n: u32) -> Result<Date, Error> {
