@@ -49,6 +49,8 @@ League paths are `seasons/{season}/segments/0/leagues/{league_id}` for 2018 and 
 | `kona_playercard` | reads | `player_card_body` / `player_card_body` / `playerCardBody` |
 | `mTransactions2` | reads | `transactions_body` / `transactions_body` / `transactionsBody` |
 
+`game_body` / `game_body` / `gameBody` reads `games/ffl` with no view: the current season and week. `current_week` is its mapped form.
+
 The NFL games window on `site.api.espn.com` is also supported as `nfl_scoreboard_body`. It is not a fantasy view.
 
 ## Excluded

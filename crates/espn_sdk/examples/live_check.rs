@@ -64,6 +64,10 @@ async fn run(report: &mut Report) -> Result<(), String> {
         .ok()
         .and_then(|s| s.parse().ok())
         .unwrap_or(2026);
+    check(report, "models.current_week", || async {
+        public.current_week().await
+    })
+    .await;
     check(report, "game_state", || async {
         public.game_state_body(GameStateParams::new(season)).await
     })

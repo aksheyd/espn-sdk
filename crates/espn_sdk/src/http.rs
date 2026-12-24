@@ -275,9 +275,26 @@ fn join(origin: &Url, path: &str) -> Result<Url, Error> {
     origin.join(path).map_err(|_| Error::Request)
 }
 
+/// Escape every non-ASCII character as `\u`. ESPN misreads raw UTF-8 in a
+/// header, so a name such as `Piñeiro` would match nobody.
+fn ascii_json(json: &str) -> String {
+    let mut out = String::with_capacity(json.len());
+    let mut units = [0; 2];
+    for c in json.chars() {
+        if c.is_ascii() {
+            out.push(c);
+        } else {
+            for unit in c.encode_utf16(&mut units) {
+                out.push_str(&format!("\\u{unit:04x}"));
+            }
+        }
+    }
+    out
+}
+
 pub(crate) fn fantasy_filter(value: &serde_json::Value) -> Result<HeaderMap, Error> {
     let mut headers = HeaderMap::new();
-    let raw = serde_json::to_string(value).map_err(|_| Error::Request)?;
+    let raw = ascii_json(&serde_json::to_string(value).map_err(|_| Error::Request)?);
     let header = HeaderValue::from_str(&raw).map_err(|_| Error::Request)?;
     headers.insert(http_cfg::FANTASY_FILTER_HEADER, header);
     Ok(headers)

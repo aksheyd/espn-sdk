@@ -360,4 +360,9 @@ export interface TransactionItem {
   toTeamId: number | null
 }
 
+export interface SeasonWeek {
+  season: number
+  scoringPeriod: number
+}
+
 // models: end

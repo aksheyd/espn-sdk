@@ -45,6 +45,10 @@ impl Models {
 
 #[pymethods]
 impl Models {
+    fn current_week<'py>(&self, py: Python<'py>) -> PyResult<Bound<'py, PyAny>> {
+        self.read(py, move |c| async move { c.current_week().await })
+    }
+
     fn league<'py>(&self, py: Python<'py>, season: u16) -> PyResult<Bound<'py, PyAny>> {
         self.read(py, move |c| async move {
             c.league(LeagueParams::new(season)).await

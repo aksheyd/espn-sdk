@@ -297,3 +297,11 @@ fn every_id_maps_back_to_itself() {
     }
     assert_eq!(Stat::from_espn(41), Receptions);
 }
+
+#[test]
+fn stat_names_cover_every_id() {
+    let names = crate::stat_names();
+    assert!(names.keys().copied().eq(0..=234));
+    assert_eq!(names[&99], "def_sack");
+    assert_eq!((names[&41].as_ref(), names[&53].as_ref()), ("rec", "rec"));
+}

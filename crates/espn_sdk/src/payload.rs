@@ -37,8 +37,8 @@ pub use pro::{ProGame, ProSchedule, ProTeam, SeasonBody};
 pub use team::{Member, Record, RecordSplit, Roster, RosterEntry, Team, TeamRoster};
 pub use transaction::{Transaction, TransactionItem, TransactionsBody};
 pub use views::{
-    GameSettings, GameState, OpponentRating, PositionAgainstOpponent, PositionalRating,
-    ScoringPeriodRef, SimulationResults,
+    Game, GameSeason, GameSettings, GameState, OpponentRating, PositionAgainstOpponent,
+    PositionalRating, ScoringPeriodRef, SimulationResults,
 };
 
 pub use crate::de::Extras;

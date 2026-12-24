@@ -54,6 +54,35 @@ pub struct SimulationResults {
     pub extras: Extras,
 }
 
+/// ESPN's fantasy football game, with the season and week it is in now.
+#[derive(Clone, Debug, Default, PartialEq, Serialize, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct Game {
+    #[serde(default, deserialize_with = "de::opt_i64")]
+    pub id: Option<i64>,
+    #[serde(default, deserialize_with = "de::opt_u16")]
+    pub current_season_id: Option<u16>,
+    #[serde(default)]
+    pub current_season: Option<GameSeason>,
+    #[serde(flatten, default = "de::empty_extras")]
+    pub extras: Extras,
+}
+
+#[derive(Clone, Debug, Default, PartialEq, Serialize, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct GameSeason {
+    #[serde(default, deserialize_with = "de::opt_u16")]
+    pub id: Option<u16>,
+    #[serde(default)]
+    pub current_scoring_period: Option<ScoringPeriodRef>,
+    #[serde(default, deserialize_with = "de::opt_i64")]
+    pub start_date: Option<i64>,
+    #[serde(default, deserialize_with = "de::opt_i64")]
+    pub end_date: Option<i64>,
+    #[serde(flatten, default = "de::empty_extras")]
+    pub extras: Extras,
+}
+
 #[derive(Clone, Debug, Default, PartialEq, Serialize, Deserialize)]
 #[serde(rename_all = "camelCase")]
 pub struct GameState {

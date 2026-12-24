@@ -2,6 +2,7 @@ mod errors;
 mod models;
 mod params;
 
+use std::collections::BTreeMap;
 use std::future::Future;
 use std::sync::{Arc, Mutex};
 
@@ -41,6 +42,14 @@ impl Client {
         Ok(Self {
             inner: Arc::new(Mutex::new(core)),
         })
+    }
+
+    #[staticmethod]
+    fn stat_names() -> BTreeMap<String, String> {
+        espn_sdk_core::stat_names()
+            .into_iter()
+            .map(|(id, name)| (id.to_string(), name.into_owned()))
+            .collect()
     }
 
     fn with_cookies(&self, espn_s2: &str, swid: &str) -> PyResult<()> {
@@ -337,6 +346,10 @@ impl Client {
         self.read(py, move |client| async move {
             client.top_performers_body(SeasonParams::new(season)).await
         })
+    }
+
+    fn game_body<'py>(&self, py: Python<'py>) -> PyResult<Bound<'py, PyAny>> {
+        self.read(py, move |client| async move { client.game_body().await })
     }
 
     fn game_state_body<'py>(&self, py: Python<'py>, season: u16) -> PyResult<Bound<'py, PyAny>> {

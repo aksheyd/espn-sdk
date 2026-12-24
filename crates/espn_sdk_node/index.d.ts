@@ -360,6 +360,11 @@ export interface TransactionItem {
   toTeamId: number | null
 }
 
+export interface SeasonWeek {
+  season: number
+  scoringPeriod: number
+}
+
 // models: end
 
 /**
@@ -373,6 +378,7 @@ export declare const __napiBindingTarget: 'native' | 'wasm32-wasi' | 'wasm32-was
 export declare class Client {
   static new(leagueId: number): Client
   static publicClient(): Client
+  static statNames(): { [id: string]: string }
   withCookies(espnS2: string, swid: string): void
   withProxy(url: string): void
   withMaxRetries(maxRetries: number): void
@@ -402,12 +408,14 @@ export declare class Client {
   pendingTransactionsBody(season: number): Promise<string>
   positionalRatingsBody(season: number): Promise<string>
   topPerformersBody(season: number): Promise<string>
+  gameBody(): Promise<string>
   gameStateBody(season: number): Promise<string>
   playersWlBody(season: number): Promise<string>
   communicationIndexBody(season: number): Promise<string>
 }
 
 export declare class Models {
+  currentWeek(): Promise<SeasonWeek>
   league(season: number): Promise<League>
   teams(season: number): Promise<Team[]>
   standings(season: number): Promise<Team[]>

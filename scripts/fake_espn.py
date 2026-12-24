@@ -63,6 +63,8 @@ def answer(path):
     url = urllib.parse.urlsplit(path)
     if url.path.endswith("/games"):
         return 200, (FIXTURES / "nfl_scoreboard.json").read_text()
+    if url.path.endswith("/games/ffl"):
+        return 200, (FIXTURES / "game.json").read_text()
     league = url.path.rsplit("/", 1)[-1]
     if league in ("401", "404", "429"):
         return int(league), "{}"

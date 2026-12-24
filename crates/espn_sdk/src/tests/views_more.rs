@@ -1,10 +1,12 @@
 use serde_json::{json, Value};
+use wiremock::matchers::{method, path};
+use wiremock::Mock;
 
 use crate::error::Error;
 use crate::payload;
 use crate::tests::views::{kept, mount_view, with_unknown};
 use crate::tests::{fixture, json_ok, Servers};
-use crate::{GameStateParams, HistoryBody, SeasonParams};
+use crate::{GameStateParams, HistoryBody, SeasonParams, SeasonWeek};
 
 #[tokio::test]
 async fn history_standings_body_stays_an_array_of_seasons() {
@@ -43,6 +45,23 @@ async fn game_state_body_is_public_and_reads_the_current_period() {
     assert!(state.current_scoring_period.as_ref().unwrap().id.is_some());
     assert!(!state.settings.as_ref().unwrap().client_flags.is_empty());
     assert!(kept(&state.extras));
+}
+
+#[tokio::test]
+async fn current_week_reads_the_game_with_no_season() {
+    let s = Servers::start().await;
+    Mock::given(method("GET"))
+        .and(path("/apis/v3/games/ffl"))
+        .respond_with(json_ok(&with_unknown("game.json")))
+        .expect(2)
+        .mount(&s.fantasy)
+        .await;
+    let game = s.public().game_body().await.unwrap();
+    assert!(kept(&game.extras));
+    assert_eq!(
+        s.public().current_week().await.unwrap(),
+        SeasonWeek::new(2026, 16)
+    );
 }
 
 #[tokio::test]
@@ -127,7 +146,7 @@ fn decodes<T: serde::de::DeserializeOwned>(v: &Value) -> Result<(), Error> {
 #[test]
 fn flipping_a_typed_field_in_each_new_fixture_is_decode() {
     type Check = fn(&Value) -> Result<(), Error>;
-    let cases: [(&str, &str, Check); 11] = [
+    let cases: [(&str, &str, Check); 12] = [
         (
             "matchup.json",
             "/schedule/0/away/gamesPlayed",
@@ -167,6 +186,11 @@ fn flipping_a_typed_field_in_each_new_fixture_is_decode() {
             "history_standings.json",
             "/0/teams",
             decodes::<Vec<payload::League>>,
+        ),
+        (
+            "game.json",
+            "/currentSeason/currentScoringPeriod/id",
+            decodes::<payload::Game>,
         ),
         (
             "game_state.json",
@@ -230,4 +254,13 @@ fn a_number_error_does_not_quote_the_value() {
     ] {
         assert!(!message.contains("secret-value"));
     }
+}
+
+#[test]
+fn a_filter_header_escapes_accents() {
+    let headers = crate::http::fantasy_filter(&json!({"name": "Piñeiro 🏈"})).unwrap();
+    let sent = headers.values().next().unwrap().to_str().unwrap();
+    assert_eq!(sent, r#"{"name":"Pi\u00f1eiro \ud83c\udfc8"}"#);
+    let back: Value = serde_json::from_str(sent).unwrap();
+    assert_eq!(back, json!({"name": "Piñeiro 🏈"}));
 }
