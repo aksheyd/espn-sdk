@@ -85,6 +85,7 @@ class ActivityTopic(TypedDict):
 class ActivityMessage(TypedDict):
     id: str
     message_type_id: Optional[int]
+    action: Optional[str]
     date: Optional[str]
     content: Optional[str]
     target: Optional[ActivityItem]

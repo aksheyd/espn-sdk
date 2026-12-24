@@ -3,7 +3,10 @@ use smol_str::SmolStr;
 
 use crate::error::Error;
 use crate::generated::cookies as cookie_cfg;
-use crate::models::activity::{ActivityItem, ActivityMessage, ActivityTopic, MessageTopic};
+use crate::generated::paging;
+use crate::models::activity::{
+    ActivityAction, ActivityItem, ActivityMessage, ActivityTopic, MessageTopic,
+};
 use crate::payload;
 use crate::wire::millis_to_utc;
 
@@ -100,38 +103,53 @@ fn messages_of(items: &[payload::ActivityMessage]) -> Result<Vec<ActivityMessage
 }
 
 fn message(raw: &payload::ActivityMessage) -> Result<ActivityMessage, Error> {
+    let action = raw.message_type_id.and_then(action_of);
     Ok(ActivityMessage {
         id: id_of(&raw.id)?,
         message_type_id: raw.message_type_id,
+        action,
         date: millis(raw.date)?,
         content: raw.content.clone().or(raw.message.clone()),
-        target: target_of(raw),
+        target: action.map(|action| target_of(raw, action)),
     })
 }
 
-fn target_of(raw: &payload::ActivityMessage) -> Option<ActivityItem> {
-    if raw.r#for.is_none() && raw.to.is_none() && raw.target_id.is_none() {
-        return None;
+fn action_of(message_type_id: i64) -> Option<ActivityAction> {
+    match message_type_id {
+        paging::ACTIVITY_FREE_AGENT_ADDED_TYPE_ID => Some(ActivityAction::FreeAgentAdded),
+        paging::ACTIVITY_WAIVER_ADDED_TYPE_ID => Some(ActivityAction::WaiverAdded),
+        paging::ACTIVITY_FREE_AGENT_DROPPED_TYPE_ID
+        | paging::ACTIVITY_WAIVER_DROPPED_TYPE_ID
+        | paging::ACTIVITY_ROSTER_DROPPED_TYPE_ID => Some(ActivityAction::Dropped),
+        paging::ACTIVITY_TRADED_TYPE_ID => Some(ActivityAction::Traded),
+        _ => None,
     }
-    let player_id = raw.target_id.or(raw.r#for.as_ref().and_then(|f| f.id));
-    let from_team_id = raw
-        .from
-        .as_ref()
-        .and_then(|f| f.id.and_then(|n| u32::try_from(n).ok()))
-        .or(raw.to.as_ref().and_then(|t| t.from_team_id))
-        .filter(|id| *id > 0);
-    let to_team_id = raw
-        .to
-        .as_ref()
-        .and_then(|t| match t.id.or(t.team_id.map(i64::from)) {
-            Some(n) if n > 0 => u32::try_from(n).ok(),
-            _ => None,
-        });
-    Some(ActivityItem {
-        player_id,
-        from_team_id,
-        to_team_id,
-    })
+}
+
+/// ESPN's `from`, `to`, and `for` change meaning with the message type. In a
+/// drop, `to` is the team that dropped the player, except on a roster drop,
+/// where that team is `for` and `from` is the lineup slot.
+fn target_of(raw: &payload::ActivityMessage, action: ActivityAction) -> ActivityItem {
+    let (from, to) = match action {
+        ActivityAction::FreeAgentAdded | ActivityAction::WaiverAdded => (&None, &raw.to),
+        ActivityAction::Dropped
+            if raw.message_type_id == Some(paging::ACTIVITY_ROSTER_DROPPED_TYPE_ID) =>
+        {
+            (&raw.r#for, &None)
+        }
+        ActivityAction::Dropped => (&raw.to, &None),
+        ActivityAction::Traded => (&raw.from, &raw.to),
+    };
+    ActivityItem {
+        player_id: raw.target_id,
+        from_team_id: team_of(from),
+        to_team_id: team_of(to),
+    }
+}
+
+fn team_of(target: &Option<payload::MessageTarget>) -> Option<u32> {
+    let id = target.as_ref()?.id?;
+    u32::try_from(id).ok().filter(|id| *id > 0)
 }
 
 fn millis(ms: Option<i64>) -> Result<Option<time::OffsetDateTime>, Error> {

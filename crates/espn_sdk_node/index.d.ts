@@ -56,6 +56,7 @@ export interface ActivityTopic {
 export interface ActivityMessage {
   id: string
   messageTypeId: number | null
+  action: string | null
   date: string | null
   content: string | null
   target: ActivityItem | null

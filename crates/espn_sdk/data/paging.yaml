@@ -27,6 +27,12 @@ playoff_tier_none: "NONE"
 winner_none: "NONE"
 home_away_home: "home"
 owner_fallback: "member"
+activity_free_agent_added_type_id: 178
+activity_free_agent_dropped_type_id: 179
+activity_waiver_added_type_id: 180
+activity_waiver_dropped_type_id: 181
+activity_roster_dropped_type_id: 239
+activity_traded_type_id: 244
 default_league_standard: 1
 default_league_ppr: 3
 stat_id_season: "00"

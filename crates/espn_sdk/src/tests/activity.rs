@@ -1,6 +1,6 @@
 use crate::error::Error;
 use crate::tests::{fixture, json_ok, Servers};
-use crate::{ActivityParams, MessageBoardParams};
+use crate::{ActivityAction, ActivityParams, MessageBoardParams};
 use wiremock::matchers::{method, path_regex, query_param};
 use wiremock::{Mock, ResponseTemplate};
 
@@ -170,4 +170,82 @@ async fn settings_message_from_a_member_decodes_and_maps() {
         .await
         .unwrap();
     assert_eq!(topics[0].id.as_str(), "t-settings");
+}
+
+#[test]
+fn each_action_names_the_teams_the_player_moved_between() {
+    let cases = [
+        (
+            178,
+            json(None, None, 8),
+            ActivityAction::FreeAgentAdded,
+            None,
+            Some(8),
+        ),
+        (
+            180,
+            json(None, None, 8),
+            ActivityAction::WaiverAdded,
+            None,
+            Some(8),
+        ),
+        (
+            179,
+            json(None, None, 8),
+            ActivityAction::Dropped,
+            Some(8),
+            None,
+        ),
+        (
+            181,
+            json(None, None, 8),
+            ActivityAction::Dropped,
+            Some(8),
+            None,
+        ),
+        (
+            239,
+            json(Some(8), Some(21), -1),
+            ActivityAction::Dropped,
+            Some(8),
+            None,
+        ),
+        (
+            244,
+            json(None, Some(2), 8),
+            ActivityAction::Traded,
+            Some(2),
+            Some(8),
+        ),
+    ];
+    for (type_id, mut message, action, from, to) in cases {
+        message["messageTypeId"] = type_id.into();
+        let got = only_message(message);
+        assert_eq!(got.action, Some(action), "{type_id}");
+        let target = got.target.unwrap();
+        assert_eq!(target.player_id, Some(4427095));
+        assert_eq!(
+            (target.from_team_id, target.to_team_id),
+            (from, to),
+            "{type_id}"
+        );
+    }
+    let mut other = json(None, None, 8);
+    other["messageTypeId"] = 1.into();
+    let got = only_message(other);
+    assert_eq!(
+        (got.action, got.target, got.message_type_id),
+        (None, None, Some(1))
+    );
+}
+
+fn json(r#for: Option<i64>, from: Option<i64>, to: i64) -> serde_json::Value {
+    serde_json::json!({"id": "m", "targetId": 4427095, "for": r#for, "from": from, "to": to})
+}
+
+fn only_message(message: serde_json::Value) -> crate::ActivityMessage {
+    let body = serde_json::json!({"topics": [{"id": "t", "messages": [message]}]});
+    let raw = serde_json::from_value(body).unwrap();
+    let topics = crate::wire::activity::activity_from_body(raw).unwrap();
+    topics[0].messages[0].clone()
 }

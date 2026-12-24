@@ -6,8 +6,9 @@ use espn_sdk::{
     LeagueParams, LineupSlot, MatchupParams, MessageBoardParams, NflScoreboardParams, Player,
     PlayerCardParams, PlayerFilter, PlayerSort, PlayersParams, Position, ProScheduleParams,
     ProTeamsParams, ProjectionsParams, RosterParams, ScoreboardParams, Scoring, SeasonParams,
-    StandingsParams, TeamsParams, TransactionsParams,
+    StandingsParams, TeamsParams, TransactionType, TransactionsParams,
 };
+use strum::IntoEnumIterator;
 
 const PAUSE: Duration = Duration::from_millis(750);
 
@@ -156,6 +157,12 @@ async fn run(report: &mut Report) -> Result<(), String> {
         client
             .transactions_body(TransactionsParams::new(season, week, week), week)
             .await
+    })
+    .await;
+    check(report, "transactions, every type", || async {
+        let types: Vec<TransactionType> = TransactionType::iter().collect();
+        let params = TransactionsParams::new(season, week, week).types(types);
+        client.transactions_body(params, week).await
     })
     .await;
     check(report, "recent_activity", || async {

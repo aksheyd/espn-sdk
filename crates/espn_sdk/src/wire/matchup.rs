@@ -105,7 +105,9 @@ fn box_side(
     let mut players = Vec::new();
     if let Some(roster) = roster {
         for e in &roster.entries {
-            players.push(box_player(e, season, scoring_period)?);
+            if let Ok(player) = box_player(e, season, scoring_period) {
+                players.push(player);
+            }
         }
     }
     Ok(Some(BoxscoreSide {
