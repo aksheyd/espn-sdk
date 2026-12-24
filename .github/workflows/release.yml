@@ -54,6 +54,7 @@ jobs:
           python-version: "3.12"
       - uses: PyO3/maturin-action@e83996d129638aa358a18fbd1dfb82f0b0fb5d3b
         with:
+          maturin-version: v1.17.0
           working-directory: crates/espn_sdk_py
           target: ${{ matrix.target }}
           manylinux: "2_28"
@@ -71,13 +72,14 @@ jobs:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
       - uses: PyO3/maturin-action@e83996d129638aa358a18fbd1dfb82f0b0fb5d3b
         with:
+          maturin-version: v1.17.0
           working-directory: crates/espn_sdk_py
           command: sdist
-          args: --out dist
+          args: --out ../../target/sdist
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
           name: wheels-sdist
-          path: crates/espn_sdk_py/dist/*.tar.gz
+          path: target/sdist/*.tar.gz
           if-no-files-found: error
 
   node-binaries:

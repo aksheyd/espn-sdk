@@ -1,6 +1,8 @@
 # Changelog
 
-## 0.2.0
+## 0.2.1
+
+0.2.0 was tagged but never published, because its release build failed. 0.2.1 is the first release with these changes.
 
 Python and Node code written for 0.1 keeps working. Rust code that matches on `Error` may need a small change.
 
