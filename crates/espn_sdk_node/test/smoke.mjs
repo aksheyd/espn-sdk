@@ -82,6 +82,13 @@ await rejects(c.models().players(2025, 1, { sort: "NOPE" }), "INVALID_PLAYER_FIL
 await rejects(c.transactionsBody(2025, 1, 1, 1, ["NOPE"]), "INVALID_TRANSACTION_TYPE");
 await rejects(c.models().transactions(2025, 1, 1, ["NOPE"]), "INVALID_TRANSACTION_TYPE");
 
+const pub = Client.publicClient();
+pub.withProxy(process.env.ESPN_TEST_PROXY);
+pub.withScoring("standard");
+assert.ok((await pub.models().players(2025, 1)).length > 0);
+await rejects(pub.freeAgentsBody(2025, 1, 0), "MISSING_LEAGUE_ID");
+assert.throws(() => pub.withScoring("half"), { code: "INVALID_SCORING" });
+
 const offline = Client.publicClient();
 offline.withProxy("http://127.0.0.1:1");
 offline.withMaxRetries(0);

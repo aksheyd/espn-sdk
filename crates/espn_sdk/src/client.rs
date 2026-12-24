@@ -7,7 +7,7 @@ use tokio::sync::Semaphore;
 use crate::cookies::Cookies;
 use crate::error::Error;
 use crate::generated::paging;
-use crate::generated::urls;
+use crate::generated::{urls, Scoring};
 use crate::http::Http;
 use crate::models::params::MAX_TRANSACTION_WEEKS;
 use crate::models::{
@@ -84,6 +84,7 @@ pub struct Client {
     pub(crate) http: Http,
     pub(crate) league_id: Option<u32>,
     pub(crate) cookies: Option<Cookies>,
+    pub(crate) scoring: Scoring,
     pub(crate) page_limit: u32,
     pub(crate) max_pages: u32,
 }
@@ -101,18 +102,21 @@ impl Client {
             http: Http::production()?,
             league_id: Some(league_id),
             cookies: None,
+            scoring: Scoring::Ppr,
             page_limit: paging::PAGE_LIMIT,
             max_pages: paging::MAX_PAGES,
         })
     }
 
-    /// A client with no league. Use for `pro_teams`, `pro_schedule`, and
-    /// `nfl_scoreboard`.
+    /// A client with no league. Use for NFL data and for player stats and
+    /// projections under ESPN's default scoring. A read that needs a league
+    /// fails with [`Error::MissingLeagueId`].
     pub fn public() -> Result<Self, Error> {
         Ok(Self {
             http: Http::production()?,
             league_id: None,
             cookies: None,
+            scoring: Scoring::Ppr,
             page_limit: paging::PAGE_LIMIT,
             max_pages: paging::MAX_PAGES,
         })
@@ -152,6 +156,20 @@ impl Client {
     pub fn with_max_retries(mut self, max_retries: u32) -> Self {
         self.http.max_retries = max_retries;
         self
+    }
+
+    /// Which of ESPN's default scorings a client with no league reads players
+    /// under. The default is [`Scoring::Ppr`]. A client with a league always
+    /// uses that league's own scoring.
+    pub fn with_scoring(mut self, scoring: Scoring) -> Self {
+        self.scoring = scoring;
+        self
+    }
+
+    /// Set the scoring from its name, `standard` or `ppr`.
+    pub fn with_scoring_name(self, name: &str) -> Result<Self, Error> {
+        let scoring = Scoring::from_espn(name).ok_or(Error::InvalidScoring)?;
+        Ok(self.with_scoring(scoring))
     }
 
     pub fn has_cookies(&self) -> bool {
@@ -220,6 +238,7 @@ impl Client {
     }
 
     pub async fn free_agents(&self, params: FreeAgentsParams) -> Result<Vec<Player>, Error> {
+        self.require_league()?;
         self.kona_pages(&params, available_filter()).await
     }
 

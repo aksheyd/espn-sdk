@@ -21,7 +21,8 @@ Every failure has a stable `code`, the same in Rust (`Error::code()`), Python (`
 | `INVALID_WEEK_RANGE` | `InputError` | The week range is backwards or longer than a season. |
 | `INVALID_TRANSACTION_TYPE` | `InputError` | A transaction type name is not one the SDK knows. |
 | `INVALID_PLAYER_FILTER` | `InputError` | A player filter names a position, NFL team, or sort the SDK does not know, or has a limit of 0. |
-| `MISSING_LEAGUE_ID` | `InputError` | A league read ran on a public client. |
+| `INVALID_SCORING` | `InputError` | The scoring name is not `standard` or `ppr`. |
+| `MISSING_LEAGUE_ID` | `InputError` | A read that needs a league ran on a public client. |
 | `PAGE_CAP` | `EspnError` | A joined player read stopped at the page limit instead of returning a partial list. |
 
 `LeagueNotVisibleError` is an `AuthError`. Every Python class is an `EspnError`, which is a `RuntimeError`.

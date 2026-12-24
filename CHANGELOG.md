@@ -4,6 +4,7 @@
 
 Added:
 
+- Player stats, projections, and player cards on a public client, with no league and no cookies. `with_scoring` picks ESPN's PPR (the default) or standard scoring.
 - Optional filters for players, free agents, and projections: position, NFL team, player id, name, sort, and limit. Without one, a read sends what it always sent.
 
 Fixed:

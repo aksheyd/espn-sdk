@@ -18,7 +18,7 @@ league = espn_sdk.Client.new(league_id)
 league.with_cookies(espn_s2, swid)
 ```
 
-A public client reads NFL data and the season game state. A league client reads one league. A private league needs `espn_s2` and `SWID`. [league-access.md](league-access.md) shows where to find them. The module never reads the environment. Cookies stay in memory and go only to ESPN's two fantasy hosts.
+A public client reads NFL data, the season game state, and player stats and projections. Those players are scored with ESPN's default PPR rules, or standard rules after `public.with_scoring("standard")`, from season 2018 on. A league client reads one league. A private league needs `espn_s2` and `SWID`. [league-access.md](league-access.md) shows where to find them. The module never reads the environment. Cookies stay in memory and go only to ESPN's two fantasy hosts.
 
 ## Passthrough by default
 
@@ -111,6 +111,8 @@ page = json.loads(await c.players_body(2025, 13, 0, nfl_teams=["KC"], limit=25))
 | `limit` | At most this many players. For a `*_body` read this is the page size. The default page is 500. |
 
 ESPN applies the filter, so a filtered read is also a much smaller download.
+
+Without a league, `players`, `projections`, and `player_card` work on `Client.public()`. `free_agents` needs a league, because that is where players are free or taken.
 
 ## Errors
 

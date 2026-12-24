@@ -20,6 +20,7 @@ export type EspnErrorCode =
   | 'INVALID_WEEK_RANGE'
   | 'INVALID_TRANSACTION_TYPE'
   | 'INVALID_PLAYER_FILTER'
+  | 'INVALID_SCORING'
   | 'PAGE_CAP'
   | 'MISSING_LEAGUE_ID'
 
@@ -374,6 +375,7 @@ export declare class Client {
   withCookies(espnS2: string, swid: string): void
   withProxy(url: string): void
   withMaxRetries(maxRetries: number): void
+  withScoring(scoring: 'standard' | 'ppr'): void
   models(): Models
   leagueBody(season: number): Promise<string>
   teamsBody(season: number): Promise<string>

@@ -131,6 +131,7 @@ impl Client {
         params: FreeAgentsParams,
         offset: u32,
     ) -> Result<HistoryBody<payload::KonaBody>, Error> {
+        self.require_league()?;
         self.kona_body(&params, available_filter(), offset).await
     }
 
@@ -169,12 +170,7 @@ impl Client {
             params.scoring_period.to_string(),
         )];
         let fetched = self
-            .fantasy_get(
-                params.season,
-                &[urls::VIEW_KONA_PLAYERCARD],
-                &extra,
-                Some(headers),
-            )
+            .players_get(params.season, urls::VIEW_KONA_PLAYERCARD, &extra, headers)
             .await?;
         self.typed_history(fetched).await
     }
@@ -313,12 +309,7 @@ impl Client {
             params.scoring_period.to_string(),
         )];
         let fetched = self
-            .fantasy_get(
-                params.season,
-                &[urls::VIEW_KONA_PLAYER_INFO],
-                &extra,
-                Some(headers),
-            )
+            .players_get(params.season, urls::VIEW_KONA_PLAYER_INFO, &extra, headers)
             .await?;
         let player_count = fetched.player_count;
         let body = self.typed_history(fetched).await?;

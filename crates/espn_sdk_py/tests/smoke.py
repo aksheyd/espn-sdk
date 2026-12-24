@@ -63,6 +63,10 @@ async def check_models():
     late = public.models()
     public.with_proxy(PROXY)
     assert await late.pro_teams(2025)
+    public.with_scoring("standard")
+    assert await late.players(2025, 1)
+    assert (await raised(late.free_agents(2025, 1)))[1] == "MISSING_LEAGUE_ID"
+    assert rejected(public.with_scoring, "half") == "INVALID_SCORING"
 
 
 def client(league_id, cookies=False):

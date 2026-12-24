@@ -18,7 +18,7 @@ const league = Client.new(leagueId);
 league.withCookies(espnS2, swid);
 ```
 
-A public client reads NFL data and the season game state. A league client reads one league. A private league needs `espn_s2` and `SWID`. [league-access.md](league-access.md) shows where to find them. The library never reads the environment for league ids or cookies. The generated napi-rs loader in `index.js` reads only its own `NAPI_RS_NATIVE_LIBRARY_PATH`, `NAPI_RS_ENFORCE_VERSION_CHECK`, `NAPI_RS_FORCE_WASI`, and `NAPI_RS_WASI_FLAVOR` variables, which choose which binary to load. Cookies stay in memory and go only to ESPN's two fantasy hosts.
+A public client reads NFL data, the season game state, and player stats and projections. Those players are scored with ESPN's default PPR rules, or standard rules after `pub.withScoring("standard")`, from season 2018 on. A league client reads one league. A private league needs `espn_s2` and `SWID`. [league-access.md](league-access.md) shows where to find them. The library never reads the environment for league ids or cookies. The generated napi-rs loader in `index.js` reads only its own `NAPI_RS_NATIVE_LIBRARY_PATH`, `NAPI_RS_ENFORCE_VERSION_CHECK`, `NAPI_RS_FORCE_WASI`, and `NAPI_RS_WASI_FLAVOR` variables, which choose which binary to load. Cookies stay in memory and go only to ESPN's two fantasy hosts.
 
 ## Passthrough by default
 
@@ -110,6 +110,8 @@ const page = JSON.parse(await client.playersBody(2025, 13, 0, { nflTeams: ["KC"]
 | `limit` | At most this many players. For a `*Body` read this is the page size. The default page is 500. |
 
 ESPN applies the filter, so a filtered read is also a much smaller download.
+
+Without a league, `players`, `projections`, and `playerCard` work on `Client.publicClient()`. `freeAgents` needs a league, because that is where players are free or taken.
 
 ## Errors
 

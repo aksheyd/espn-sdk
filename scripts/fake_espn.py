@@ -66,7 +66,7 @@ def answer(path):
     league = url.path.rsplit("/", 1)[-1]
     if league in ("401", "404", "429"):
         return int(league), "{}"
-    if league == "1":
+    if league == "1" and "leaguedefaults" not in url.path:
         return 200, CHANGED
     for view in urllib.parse.parse_qs(url.query).get("view", []):
         if view in VIEWS:

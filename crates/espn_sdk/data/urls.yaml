@@ -1,6 +1,7 @@
 # Path templates. `{season}` and `{league_id}` are filled at request time.
 modern_league: "apis/v3/games/ffl/seasons/{season}/segments/0/leagues/{league_id}"
 history_league: "apis/v3/games/ffl/leagueHistory/{league_id}"
+default_league: "apis/v3/games/ffl/seasons/{season}/segments/0/leaguedefaults/{league_id}"
 modern_communication: "apis/v3/games/ffl/seasons/{season}/segments/0/leagues/{league_id}/communication/"
 history_communication: "apis/v3/games/ffl/leagueHistory/{league_id}/communication/"
 season: "apis/v3/games/ffl/seasons/{season}"

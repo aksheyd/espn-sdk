@@ -54,6 +54,15 @@ teams = await client.models().teams(2025)
 print(teams[0]["name"], teams[0]["record"]["wins"])
 ```
 
+Player stats and projections need no league. They use ESPN's PPR scoring, or standard with `with_scoring("standard")`:
+
+```python
+client = espn_sdk.Client.public()
+backs = await client.models().projections(2025, 13, positions=["RB"], sort="week_projection", limit=10)
+for back in backs:
+    print(back["player"]["full_name"], back["applied_total"])
+```
+
 ## Docs
 
 - [Rust](docs/rust.md)

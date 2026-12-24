@@ -5,7 +5,7 @@ use espn_sdk::{
     ActivityParams, BoxscoreParams, Client, DraftParams, Error, FreeAgentsParams, GameStateParams,
     LeagueParams, LineupSlot, MatchupParams, MessageBoardParams, NflScoreboardParams, Player,
     PlayerCardParams, PlayerFilter, PlayerSort, PlayersParams, Position, ProScheduleParams,
-    ProTeamsParams, ProjectionsParams, RosterParams, ScoreboardParams, SeasonParams,
+    ProTeamsParams, ProjectionsParams, RosterParams, ScoreboardParams, Scoring, SeasonParams,
     StandingsParams, TeamsParams, TransactionsParams,
 };
 
@@ -60,6 +60,22 @@ async fn run(report: &mut Report) -> Result<(), String> {
     .await;
     check(report, "players_wl", || async {
         public.players_wl_body(SeasonParams::new(season)).await
+    })
+    .await;
+    let week = PlayersParams::new(2025, 13).filter(PlayerFilter::new().limit(25));
+    check(report, "players, no league", || async {
+        public.players_body(week.clone(), 0).await
+    })
+    .await;
+    let standard = public.clone().with_scoring(Scoring::Standard);
+    check(report, "models.projections, no league", || async {
+        standard.projections(week).await
+    })
+    .await;
+    check(report, "models.player_card, no league", || async {
+        public
+            .player_card(PlayerCardParams::new(2025, 3139477, 13))
+            .await
     })
     .await;
 

@@ -2,7 +2,7 @@ use crate::error::Error;
 use crate::tests::{fixture, json_ok, Servers};
 use crate::{
     FreeAgentsParams, LineupSlot, NflTeam, PlayerCardParams, PlayerFilter, PlayerSort,
-    PlayersParams, ProjectionsParams,
+    PlayersParams, ProjectionsParams, Scoring,
 };
 use serde_json::{json, Value};
 use wiremock::matchers::{method, query_param};
@@ -343,4 +343,55 @@ async fn a_bad_filter_fails_before_any_request() {
     let err = servers.client(1).players(none).await.unwrap_err();
     assert!(matches!(err, Error::InvalidPlayerFilter));
     assert!(sent_filters(&servers).await.is_empty());
+}
+
+#[tokio::test]
+async fn a_client_with_no_league_reads_players_under_default_scoring() {
+    let servers = Servers::start().await;
+    mount_players(&servers, fixture("kona_players.json"), "6").await;
+    Mock::given(method("GET"))
+        .and(query_param("view", "kona_playercard"))
+        .respond_with(json_ok(&fixture("player_card.json")))
+        .mount(&servers.fantasy)
+        .await;
+    let ppr = servers.public();
+    let standard = servers.public().with_scoring(Scoring::Standard);
+    let week = PlayersParams::new(2025, 1);
+    ppr.players(week.clone()).await.unwrap();
+    standard.players_body(week.clone(), 0).await.unwrap();
+    ppr.projections(week.clone()).await.unwrap();
+    let card = PlayerCardParams::new(2025, 3139477, 1);
+    standard.player_card(card).await.unwrap();
+    let league = servers.client(123456).with_scoring(Scoring::Standard);
+    league.players(week.clone()).await.unwrap();
+
+    let paths: Vec<String> = servers
+        .fantasy
+        .received_requests()
+        .await
+        .unwrap()
+        .iter()
+        .map(|r| {
+            let (_, tail) = r.url.path().split_once("/segments/0/").unwrap();
+            tail.to_owned()
+        })
+        .collect();
+    assert_eq!(
+        paths,
+        [
+            "leaguedefaults/3",
+            "leaguedefaults/1",
+            "leaguedefaults/3",
+            "leaguedefaults/1",
+            "leagues/123456"
+        ]
+    );
+
+    let missing = |err| assert!(matches!(err, Error::MissingLeagueId));
+    missing(ppr.free_agents(week.clone()).await.unwrap_err());
+    missing(ppr.free_agents_body(week, 0).await.unwrap_err());
+    assert!(matches!(
+        ppr.with_scoring_name("half"),
+        Err(Error::InvalidScoring)
+    ));
 }
