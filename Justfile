@@ -39,8 +39,42 @@ package-node:
 check-version tag which="all":
     python3 scripts/check_version.py "{{tag}}" "{{which}}"
 
+try: try-rust try-python try-node
+
+[no-exit-message]
+try-rust:
+    @just _with-env cargo run -p espn_sdk --example quick_look --quiet
+
+[no-exit-message]
+try-python:
+    @test -x target/venv/bin/maturin || { python3 -m venv target/venv && target/venv/bin/pip install --quiet "maturin>=1.9,<2"; }
+    @cd crates/espn_sdk_py && VIRTUAL_ENV="$PWD/../../target/venv" ../../target/venv/bin/maturin develop --quiet
+    @just _with-env target/venv/bin/python crates/espn_sdk_py/examples/quick_look.py
+
+[no-exit-message]
+try-node:
+    @cd crates/espn_sdk_node && npm ci --silent && npx napi build --platform >/dev/null
+    @just _with-env node crates/espn_sdk_node/examples/quick_look.mjs
+
+latest:
+    git switch main
+    git pull --ff-only
+    just try
+
+playground:
+    cargo run -p espn_sdk_playground
+
+[no-exit-message]
 live-check:
-    cargo run -p espn_sdk --example live_check --quiet
+    @just _with-env cargo run -p espn_sdk --example live_check --quiet
+
+[no-exit-message]
+_with-env +command:
+    @if [ -f .env ]; then just --dotenv-path .env _run {{command}}; else {{command}}; fi
+
+[no-exit-message]
+_run +command:
+    @{{command}}
 
 live-check-issue:
     #!/usr/bin/env bash
