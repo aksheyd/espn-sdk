@@ -20,7 +20,36 @@ fn every_error_code_is_typed_in_node_and_documented() {
         assert!(node.contains(&format!("| '{code}'")), "index.d.ts: {code}");
         assert!(docs.contains(&format!("| `{code}` |")), "errors.md: {code}");
     }
-    assert_eq!(node.matches("\n  | '").count(), codes.len());
+    let start = node.find("export type EspnErrorCode").unwrap();
+    let listed = node[start..].split("\n\n").next().unwrap();
+    assert_eq!(listed.matches("\n  | '").count(), codes.len());
+}
+
+#[test]
+fn every_player_sort_is_typed_and_documented() {
+    let data = read("espn_sdk/data/enums.yaml");
+    let start = data.find("player_sort:").unwrap();
+    let block = data[start..].split("\n\n").next().unwrap();
+    let sorts: Vec<&str> = block
+        .split("wire: ")
+        .skip(1)
+        .map(|rest| rest.split(' ').next().unwrap())
+        .collect();
+    assert_eq!(sorts.len(), 6);
+    let stub = read("espn_sdk_py/espn_sdk.pyi");
+    let quoted: Vec<String> = sorts.iter().map(|s| format!("\"{s}\"")).collect();
+    let literal = format!("PlayerSort = Literal[{}]\n", quoted.join(", "));
+    assert!(stub.contains(&literal), "espn_sdk.pyi: {literal}");
+    let node = read("espn_sdk_node/index.d.ts");
+    let variants: Vec<String> = sorts.iter().map(|s| format!("\n  | '{s}'")).collect();
+    let union = format!("export type PlayerSort ={}\n", variants.concat());
+    assert!(node.contains(&union), "index.d.ts: {union}");
+    for path in ["../docs/python.md", "../docs/typescript.md"] {
+        let docs = read(path);
+        for sort in &quoted {
+            assert!(docs.contains(sort), "{path}: {sort}");
+        }
+    }
 }
 
 #[test]

@@ -1,14 +1,14 @@
 use espn_sdk_core::{
-    BoxscoreParams, DraftParams, FreeAgentsParams, LeagueParams, MessageBoardParams,
-    NflScoreboardParams, PlayerCardParams, PlayersParams, ProScheduleParams, ProTeamsParams,
-    ProjectionsParams, RosterParams, ScoreboardParams, StandingsParams, TeamsParams,
+    BoxscoreParams, DraftParams, LeagueParams, MessageBoardParams, NflScoreboardParams,
+    PlayerCardParams, ProScheduleParams, ProTeamsParams, RosterParams, ScoreboardParams,
+    StandingsParams, TeamsParams,
 };
 use napi_derive::napi;
 use serde::Serialize;
 use serde_json::{Map, Value};
 
 use crate::errors::Read;
-use crate::{activity_params, transactions_params, Shared};
+use crate::{activity_params, players_params, transactions_params, PlayerFilter, Shared};
 
 #[napi]
 pub struct Models {
@@ -73,33 +73,45 @@ impl Models {
     }
 
     #[napi(ts_return_type = "Promise<Player[]>")]
-    pub async fn players(&self, season: u16, scoring_period: u16) -> Read<Value> {
-        model_of(
-            self.client
-                .core()
-                .players(PlayersParams::new(season, scoring_period))
-                .await,
-        )
+    pub async fn players(
+        &self,
+        season: u16,
+        scoring_period: u16,
+        filter: Option<PlayerFilter>,
+    ) -> Read<Value> {
+        let read = async {
+            let params = players_params(season, scoring_period, filter)?;
+            self.client.core().players(params).await
+        };
+        model_of(read.await)
     }
 
     #[napi(ts_return_type = "Promise<Player[]>")]
-    pub async fn free_agents(&self, season: u16, scoring_period: u16) -> Read<Value> {
-        model_of(
-            self.client
-                .core()
-                .free_agents(FreeAgentsParams::new(season, scoring_period))
-                .await,
-        )
+    pub async fn free_agents(
+        &self,
+        season: u16,
+        scoring_period: u16,
+        filter: Option<PlayerFilter>,
+    ) -> Read<Value> {
+        let read = async {
+            let params = players_params(season, scoring_period, filter)?;
+            self.client.core().free_agents(params).await
+        };
+        model_of(read.await)
     }
 
     #[napi(ts_return_type = "Promise<Projection[]>")]
-    pub async fn projections(&self, season: u16, scoring_period: u16) -> Read<Value> {
-        model_of(
-            self.client
-                .core()
-                .projections(ProjectionsParams::new(season, scoring_period))
-                .await,
-        )
+    pub async fn projections(
+        &self,
+        season: u16,
+        scoring_period: u16,
+        filter: Option<PlayerFilter>,
+    ) -> Read<Value> {
+        let read = async {
+            let params = players_params(season, scoring_period, filter)?;
+            self.client.core().projections(params).await
+        };
+        model_of(read.await)
     }
 
     #[napi(ts_return_type = "Promise<PlayerCard>")]

@@ -23,7 +23,7 @@ STRINGS = {"SmolStr", "OffsetDateTime"}
 def structs():
     found = {}
     for path in sorted(MODELS.glob("*.rs")):
-        if path.name in ("mod.rs", "params.rs"):
+        if path.name in ("mod.rs", "params.rs", "player_filter.rs"):
             continue
         text = path.read_text()
         for name, body in re.findall(r"^pub struct (\w+) \{\n(.*?)^\}", text, re.S | re.M):

@@ -19,6 +19,7 @@ export type EspnErrorCode =
   | 'INVALID_DATE_WINDOW'
   | 'INVALID_WEEK_RANGE'
   | 'INVALID_TRANSACTION_TYPE'
+  | 'INVALID_PLAYER_FILTER'
   | 'PAGE_CAP'
   | 'MISSING_LEAGUE_ID'
 
@@ -32,6 +33,15 @@ export interface EspnError extends Error {
   /** The ESPN field that changed, on `DECODE`, such as `teams[0].record`. */
   field?: string | null
 }
+
+/** The order of a player read, highest first. */
+export type PlayerSort =
+  | 'owned'
+  | 'started'
+  | 'trending'
+  | 'season_points'
+  | 'week_points'
+  | 'week_projection'
 
 // models: begin
 export interface ActivityTopic {
@@ -371,9 +381,9 @@ export declare class Client {
   scoreboardBody(season: number, scoringPeriod: number): Promise<string>
   boxscoreBody(season: number, scoringPeriod: number): Promise<string>
   draftBody(season: number): Promise<string>
-  playersBody(season: number, scoringPeriod: number, offset: number): Promise<string>
-  freeAgentsBody(season: number, scoringPeriod: number, offset: number): Promise<string>
-  projectionsBody(season: number, scoringPeriod: number, offset: number): Promise<string>
+  playersBody(season: number, scoringPeriod: number, offset: number, filter?: PlayerFilter | undefined | null): Promise<string>
+  freeAgentsBody(season: number, scoringPeriod: number, offset: number, filter?: PlayerFilter | undefined | null): Promise<string>
+  projectionsBody(season: number, scoringPeriod: number, offset: number, filter?: PlayerFilter | undefined | null): Promise<string>
   playerCardBody(season: number, playerId: number, scoringPeriod: number): Promise<string>
   transactionsBody(season: number, start: number, end: number, scoringPeriod: number, types?: Array<string> | undefined | null): Promise<string>
   activityBody(season: number, limit?: number | undefined | null): Promise<string>
@@ -402,9 +412,9 @@ export declare class Models {
   scoreboard(season: number, scoringPeriod: number): Promise<Matchup[]>
   boxscores(season: number, scoringPeriod: number): Promise<Boxscore[]>
   draft(season: number): Promise<Draft>
-  players(season: number, scoringPeriod: number): Promise<Player[]>
-  freeAgents(season: number, scoringPeriod: number): Promise<Player[]>
-  projections(season: number, scoringPeriod: number): Promise<Projection[]>
+  players(season: number, scoringPeriod: number, filter?: PlayerFilter | undefined | null): Promise<Player[]>
+  freeAgents(season: number, scoringPeriod: number, filter?: PlayerFilter | undefined | null): Promise<Player[]>
+  projections(season: number, scoringPeriod: number, filter?: PlayerFilter | undefined | null): Promise<Projection[]>
   playerCard(season: number, playerId: number, scoringPeriod: number): Promise<PlayerCard>
   transactions(season: number, start: number, end: number, types?: Array<string> | undefined | null): Promise<Transaction[]>
   recentActivity(season: number, limit?: number | undefined | null): Promise<ActivityTopic[]>
@@ -412,4 +422,13 @@ export declare class Models {
   proTeams(season: number): Promise<ProTeam[]>
   proSchedule(season: number): Promise<ProSchedule>
   nflScoreboard(start: number, end: number): Promise<NflScoreboard>
+}
+
+export interface PlayerFilter {
+  positions?: Array<string>
+  nflTeams?: Array<string>
+  ids?: Array<number>
+  name?: string
+  sort?: PlayerSort
+  limit?: number
 }

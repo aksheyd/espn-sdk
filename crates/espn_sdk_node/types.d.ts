@@ -19,6 +19,7 @@ export type EspnErrorCode =
   | 'INVALID_DATE_WINDOW'
   | 'INVALID_WEEK_RANGE'
   | 'INVALID_TRANSACTION_TYPE'
+  | 'INVALID_PLAYER_FILTER'
   | 'PAGE_CAP'
   | 'MISSING_LEAGUE_ID'
 
@@ -32,6 +33,15 @@ export interface EspnError extends Error {
   /** The ESPN field that changed, on `DECODE`, such as `teams[0].record`. */
   field?: string | null
 }
+
+/** The order of a player read, highest first. */
+export type PlayerSort =
+  | 'owned'
+  | 'started'
+  | 'trending'
+  | 'season_points'
+  | 'week_points'
+  | 'week_projection'
 
 // models: begin
 export interface ActivityTopic {

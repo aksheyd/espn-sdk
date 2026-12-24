@@ -91,6 +91,26 @@ const active = JSON.parse(await pub.playersWlBody(2025));
 
 [coverage.md](coverage.md) maps each method to the ESPN view behind it.
 
+## Choosing players
+
+`players`, `freeAgents`, and `projections`, and their `*Body` reads, take an optional filter last:
+
+```typescript
+const backs = await client.models().freeAgents(2025, 13, { positions: ["RB"], sort: "week_projection", limit: 10 });
+const page = JSON.parse(await client.playersBody(2025, 13, 0, { nflTeams: ["KC"], limit: 25 }));
+```
+
+| Option | Picks |
+|---|---|
+| `positions` | Lineup slots, such as `"RB"`, `"D/ST"`, or `"FLEX"` (every RB, WR, and TE). |
+| `nflTeams` | NFL teams, such as `"KC"`. |
+| `ids` | ESPN player ids. |
+| `name` | Part of a full name, in any letter case. |
+| `sort` | `"owned"` (the default), `"started"`, `"trending"`, `"season_points"`, `"week_points"`, or `"week_projection"`. Highest first. |
+| `limit` | At most this many players. For a `*Body` read this is the page size. The default page is 500. |
+
+ESPN applies the filter, so a filtered read is also a much smaller download.
+
 ## Errors
 
 A failed read rejects with an `Error` that carries a `code`. The `EspnError` and `EspnErrorCode` types describe it:

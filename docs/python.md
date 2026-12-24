@@ -92,6 +92,26 @@ async def main(league_id, espn_s2, swid):
 
 `espn_sdk.pyi` lists every method with its arguments. [coverage.md](coverage.md) maps each method to the ESPN view behind it.
 
+## Choosing players
+
+`players`, `free_agents`, and `projections`, and their `*_body` reads, take optional filters:
+
+```python
+backs = await c.models().free_agents(2025, 13, positions=["RB"], sort="week_projection", limit=10)
+page = json.loads(await c.players_body(2025, 13, 0, nfl_teams=["KC"], limit=25))
+```
+
+| Option | Picks |
+|---|---|
+| `positions` | Lineup slots, such as `"RB"`, `"D/ST"`, or `"FLEX"` (every RB, WR, and TE). |
+| `nfl_teams` | NFL teams, such as `"KC"`. |
+| `ids` | ESPN player ids. |
+| `name` | Part of a full name, in any letter case. |
+| `sort` | `"owned"` (the default), `"started"`, `"trending"`, `"season_points"`, `"week_points"`, or `"week_projection"`. Highest first. |
+| `limit` | At most this many players. For a `*_body` read this is the page size. The default page is 500. |
+
+ESPN applies the filter, so a filtered read is also a much smaller download.
+
 ## Errors
 
 Every failure is an `espn_sdk.EspnError`, with a subclass for each case worth handling on its own:

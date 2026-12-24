@@ -122,6 +122,17 @@ async def main():
     assert json.loads(await c.transactions_body(2025, 1, 1, 1, types=["WAIVER"]))
     assert json.loads(await c.activity_body(2025, limit=5))
     assert await c.models().recent_activity(2025, limit=5)
+    wanted = dict(positions=["RB"], nfl_teams=["KC"], ids=[1], name="a", sort="owned", limit=2)
+    for read in (c.players_body, c.free_agents_body, c.projections_body):
+        assert json.loads(await read(2025, 1, 0, **wanted))
+    for read in (c.models().players, c.models().free_agents, c.models().projections):
+        assert isinstance(await read(2025, 1, **wanted), list)
+    for read in (
+        c.players_body(2025, 1, 0, positions=["NOPE"]),
+        c.models().players(2025, 1, sort="NOPE"),
+        c.models().free_agents(2025, 1, limit=0),
+    ):
+        assert (await raised(read))[1] == "INVALID_PLAYER_FILTER"
     for read in (
         c.transactions_body(2025, 1, 1, 1, types=["NOPE"]),
         c.models().transactions(2025, 1, 1, types=["NOPE"]),

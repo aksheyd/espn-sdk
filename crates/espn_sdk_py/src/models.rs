@@ -1,8 +1,7 @@
 use espn_sdk_core::{
-    BoxscoreParams, Client as Core, DraftParams, Error, FreeAgentsParams, LeagueParams,
-    MessageBoardParams, NflScoreboardParams, PlayerCardParams, PlayersParams, ProScheduleParams,
-    ProTeamsParams, ProjectionsParams, RosterParams, ScoreboardParams, StandingsParams,
-    TeamsParams,
+    BoxscoreParams, Client as Core, DraftParams, Error, LeagueParams, MessageBoardParams,
+    NflScoreboardParams, PlayerCardParams, PlayersParams, ProScheduleParams, ProTeamsParams,
+    RosterParams, ScoreboardParams, StandingsParams, TeamsParams,
 };
 use pyo3::exceptions::PyRuntimeError;
 use pyo3::prelude::*;
@@ -10,7 +9,8 @@ use serde::Serialize;
 use std::future::Future;
 
 use crate::errors::py_err;
-use crate::{activity_params, json_of, transactions_params, Shared};
+use crate::params::{activity_params, player_filter, transactions_params};
+use crate::{json_of, Shared};
 
 #[pyclass]
 pub(crate) struct Models {
@@ -105,38 +105,66 @@ impl Models {
         })
     }
 
+    #[allow(clippy::too_many_arguments)]
+    #[pyo3(signature = (season, scoring_period, positions=None, nfl_teams=None, ids=None, name=None, sort=None, limit=None))]
     fn players<'py>(
         &self,
         py: Python<'py>,
         season: u16,
         scoring_period: u16,
+        positions: Option<Vec<String>>,
+        nfl_teams: Option<Vec<String>>,
+        ids: Option<Vec<i64>>,
+        name: Option<String>,
+        sort: Option<String>,
+        limit: Option<u32>,
     ) -> PyResult<Bound<'py, PyAny>> {
         self.read(py, move |c| async move {
-            c.players(PlayersParams::new(season, scoring_period)).await
+            let filter = player_filter(positions, nfl_teams, ids, name, sort, limit)?;
+            let params = PlayersParams::new(season, scoring_period).filter(filter);
+            c.players(params).await
         })
     }
 
+    #[allow(clippy::too_many_arguments)]
+    #[pyo3(signature = (season, scoring_period, positions=None, nfl_teams=None, ids=None, name=None, sort=None, limit=None))]
     fn free_agents<'py>(
         &self,
         py: Python<'py>,
         season: u16,
         scoring_period: u16,
+        positions: Option<Vec<String>>,
+        nfl_teams: Option<Vec<String>>,
+        ids: Option<Vec<i64>>,
+        name: Option<String>,
+        sort: Option<String>,
+        limit: Option<u32>,
     ) -> PyResult<Bound<'py, PyAny>> {
         self.read(py, move |c| async move {
-            c.free_agents(FreeAgentsParams::new(season, scoring_period))
-                .await
+            let filter = player_filter(positions, nfl_teams, ids, name, sort, limit)?;
+            let params = PlayersParams::new(season, scoring_period).filter(filter);
+            c.free_agents(params).await
         })
     }
 
+    #[allow(clippy::too_many_arguments)]
+    #[pyo3(signature = (season, scoring_period, positions=None, nfl_teams=None, ids=None, name=None, sort=None, limit=None))]
     fn projections<'py>(
         &self,
         py: Python<'py>,
         season: u16,
         scoring_period: u16,
+        positions: Option<Vec<String>>,
+        nfl_teams: Option<Vec<String>>,
+        ids: Option<Vec<i64>>,
+        name: Option<String>,
+        sort: Option<String>,
+        limit: Option<u32>,
     ) -> PyResult<Bound<'py, PyAny>> {
         self.read(py, move |c| async move {
-            c.projections(ProjectionsParams::new(season, scoring_period))
-                .await
+            let filter = player_filter(positions, nfl_teams, ids, name, sort, limit)?;
+            let params = PlayersParams::new(season, scoring_period).filter(filter);
+            c.projections(params).await
         })
     }
 
