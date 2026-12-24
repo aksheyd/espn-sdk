@@ -70,9 +70,18 @@ You need Rust stable and [just](https://github.com/casey/just).
 just check
 ```
 
+To try the local build against live ESPN:
+
+- `just latest` switches to `main`, pulls it, and runs `just try`.
+- `just try` builds the Rust, Python, and Node SDKs and makes a short live read with each. `just try-rust`, `just try-python`, and `just try-node` run one.
+- `just live-check` runs every read.
+- `just playground` starts the playground on http://127.0.0.1:8787.
+
+With no setup these read public NFL data. Put `ESPN_LEAGUE_ID`, `ESPN_S2`, and `ESPN_SWID` in `.env` to read your league too.
+
 - `just python` builds the Python module into the active virtualenv. It needs [maturin](https://www.maturin.rs), for example `uv tool install maturin` or `pip install maturin`.
 - `just node` builds the Node binary. It needs Node 18 or later and npm.
-- `cargo run -p espn_sdk_playground` starts a local playground on http://127.0.0.1:8787 (`PLAYGROUND_PORT` changes the port). It reads `ESPN_LEAGUE_ID`, `ESPN_SEASON`, `ESPN_S2`, and `ESPN_SWID` from `.env`, which is gitignored.
+- `PLAYGROUND_PORT` changes the playground's port. The playground reads `ESPN_LEAGUE_ID`, `ESPN_SEASON`, `ESPN_S2`, and `ESPN_SWID` from `.env`, which is gitignored.
 - [RELEASING.md](RELEASING.md) covers releases.
 
 ## License
