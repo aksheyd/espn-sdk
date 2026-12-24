@@ -21,6 +21,7 @@ mod quality;
 mod raw;
 mod retry;
 mod scrubbed;
+mod stats;
 mod transactions;
 mod views;
 mod views_more;
