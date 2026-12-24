@@ -36,6 +36,7 @@ mod wire;
 
 pub use client::Client;
 pub use error::{AuthReason, DecodeError, Error};
+pub use generated::Scoring;
 pub use models::{
     AcquisitionSettings, ActivityItem, ActivityMessage, ActivityParams, ActivityTopic, Boxscore,
     BoxscoreParams, BoxscorePlayer, BoxscoreSide, Division, Draft, DraftParams, DraftPick,

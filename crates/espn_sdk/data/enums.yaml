@@ -51,6 +51,13 @@ player_sort:
     - { name: WeekPoints, wire: week_points }
     - { name: WeekProjection, wire: week_projection }
 
+# The SDK's own names for ESPN's default scoring.
+scoring:
+  unknown: null
+  variants:
+    - { name: Standard, wire: standard }
+    - { name: Ppr, wire: ppr }
+
 transaction_type:
   unknown: Unknown
   variants:

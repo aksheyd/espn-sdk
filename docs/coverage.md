@@ -40,7 +40,7 @@ League paths are `seasons/{season}/segments/0/leagues/{league_id}` for 2018 and 
 
 `mLiveScoring` and `mTopPerformers` added no keys in the capture that other views in the same request did not also return. The SDK sends each view on its own. Their bodies decode as a league body, and any key they add later lands in `extras`.
 
-`kona_game_state`, `players_wl`, and `proTeamSchedules_wl` need no league and no cookies.
+`kona_game_state`, `players_wl`, and `proTeamSchedules_wl` need no league and no cookies. Without a league, `kona_player_info` and `kona_playercard` read `seasons/{season}/segments/0/leaguedefaults/{id}`, ESPN's default leagues: 3 is PPR and 1 is standard.
 
 ## Supported, not seen in the capture
 

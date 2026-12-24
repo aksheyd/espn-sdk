@@ -9,7 +9,7 @@ cargo add tokio --features macros,rt-multi-thread
 
 ## Client
 
-A public client reads NFL data and the season game state. It needs no league and no cookies.
+A public client reads NFL data, the season game state, and player stats and projections. It needs no league and no cookies. `players`, `projections`, `player_card`, and their `*_body` reads use ESPN's default PPR scoring, or standard scoring after `with_scoring(Scoring::Standard)`, from season 2018 on.
 
 ```rust
 let client = espn_sdk::Client::public()?;

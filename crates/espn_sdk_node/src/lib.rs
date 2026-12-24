@@ -72,6 +72,14 @@ impl Client {
     }
 
     #[napi]
+    pub fn with_scoring(
+        &self,
+        #[napi(ts_arg_type = "'standard' | 'ppr'")] scoring: String,
+    ) -> Result<(), Code> {
+        self.update(|core| core.with_scoring_name(&scoring))
+    }
+
+    #[napi]
     pub fn models(&self) -> Models {
         Models::new(self.inner.clone())
     }

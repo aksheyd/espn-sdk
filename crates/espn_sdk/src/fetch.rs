@@ -4,7 +4,7 @@ use serde_json::Value;
 
 use crate::client::{fill_path, is_history, Client, Fetched};
 use crate::error::Error;
-use crate::generated::urls;
+use crate::generated::{paging, urls, Scoring};
 use crate::http::{fantasy_filter, GetBody};
 
 impl Client {
@@ -66,6 +66,33 @@ impl Client {
             .await
     }
 
+    /// Players from the league, or from ESPN's default league for this scoring
+    /// when the client has none.
+    pub(crate) async fn players_get(
+        &self,
+        season: u16,
+        view: &str,
+        extra: &[(&str, String)],
+        headers: HeaderMap,
+    ) -> Result<Fetched, Error> {
+        if self.league_id.is_some() {
+            return self
+                .fantasy_get(season, &[view], extra, Some(headers))
+                .await;
+        }
+        let id = match self.scoring {
+            Scoring::Standard => paging::DEFAULT_LEAGUE_STANDARD,
+            Scoring::Ppr => paging::DEFAULT_LEAGUE_PPR,
+        };
+        let path = fill_path(urls::DEFAULT_LEAGUE, season, id);
+        let url = self.views_url(&path, &[view], extra, None)?;
+        let got = self
+            .http
+            .get(url, self.cookies.as_ref(), Some(headers))
+            .await?;
+        Ok(Self::fetched(got, false))
+    }
+
     /// One GET. On HTTP 401 only, one GET to the other season URL. The winner
     /// is not stored.
     async fn get_with_401_fallback(
@@ -113,12 +140,21 @@ impl Client {
         } else {
             urls::MODERN_LEAGUE
         };
-        let mut url = self
-            .http
-            .fantasy_url(&fill_path(template, season, league_id))?;
+        let path = fill_path(template, season, league_id);
+        self.views_url(&path, views, extra, history.then_some(season))
+    }
+
+    fn views_url(
+        &self,
+        path: &str,
+        views: &[&str],
+        extra: &[(&str, String)],
+        history_season: Option<u16>,
+    ) -> Result<Url, Error> {
+        let mut url = self.http.fantasy_url(path)?;
         {
             let mut q = url.query_pairs_mut();
-            if history {
+            if let Some(season) = history_season {
                 q.append_pair(urls::QUERY_SEASON_ID, &season.to_string());
             }
             for view in views {

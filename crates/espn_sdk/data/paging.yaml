@@ -27,6 +27,8 @@ playoff_tier_none: "NONE"
 winner_none: "NONE"
 home_away_home: "home"
 owner_fallback: "member"
+default_league_standard: 1
+default_league_ppr: 3
 stat_id_season: "00"
 stat_id_week_projection: "11"
 player_card_stat_prefixes:

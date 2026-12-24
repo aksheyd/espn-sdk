@@ -45,6 +45,7 @@ pub(crate) fn py_err(err: Error) -> PyErr {
         | Error::InvalidWeekRange
         | Error::InvalidTransactionType
         | Error::InvalidPlayerFilter
+        | Error::InvalidScoring
         | Error::MissingLeagueId => InputError::new_err(message),
         _ => EspnError::new_err(message),
     };

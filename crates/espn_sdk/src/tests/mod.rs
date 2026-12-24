@@ -32,6 +32,7 @@ impl Client {
             http: test_http(origins),
             league_id: Some(league_id),
             cookies: None,
+            scoring: crate::Scoring::Ppr,
             page_limit: paging::PAGE_LIMIT,
             max_pages: paging::MAX_PAGES,
         }
@@ -42,6 +43,7 @@ impl Client {
             http: test_http(origins),
             league_id: None,
             cookies: None,
+            scoring: crate::Scoring::Ppr,
             page_limit: paging::PAGE_LIMIT,
             max_pages: paging::MAX_PAGES,
         }

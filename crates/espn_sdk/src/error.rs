@@ -111,6 +111,9 @@ pub enum Error {
     #[error("transaction type is not one the SDK knows")]
     InvalidTransactionType,
 
+    #[error("scoring is not standard or ppr")]
+    InvalidScoring,
+
     #[error("player filter has an unknown position, team, or sort, or a limit of 0")]
     InvalidPlayerFilter,
 
@@ -164,6 +167,7 @@ impl Error {
             Self::InvalidDateWindow => "INVALID_DATE_WINDOW",
             Self::InvalidWeekRange => "INVALID_WEEK_RANGE",
             Self::InvalidTransactionType => "INVALID_TRANSACTION_TYPE",
+            Self::InvalidScoring => "INVALID_SCORING",
             Self::InvalidPlayerFilter => "INVALID_PLAYER_FILTER",
             Self::PageCap { .. } => "PAGE_CAP",
             Self::MissingLeagueId => "MISSING_LEAGUE_ID",

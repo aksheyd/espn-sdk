@@ -54,6 +54,10 @@ impl Client {
         self.update(|core| Ok(core.with_max_retries(max_retries)))
     }
 
+    fn with_scoring(&self, scoring: &str) -> PyResult<()> {
+        self.update(|core| core.with_scoring_name(scoring))
+    }
+
     fn models(&self) -> Models {
         Models::new(self.inner.clone())
     }
