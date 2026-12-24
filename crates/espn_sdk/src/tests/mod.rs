@@ -35,6 +35,7 @@ impl Client {
             scoring: crate::Scoring::Ppr,
             page_limit: paging::PAGE_LIMIT,
             max_pages: paging::MAX_PAGES,
+            sent: None,
         }
     }
 
@@ -46,6 +47,7 @@ impl Client {
             scoring: crate::Scoring::Ppr,
             page_limit: paging::PAGE_LIMIT,
             max_pages: paging::MAX_PAGES,
+            sent: None,
         }
     }
 

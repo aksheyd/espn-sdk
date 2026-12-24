@@ -1,5 +1,6 @@
 use std::collections::HashMap;
-use std::sync::Arc;
+use std::future::Future;
+use std::sync::{Arc, Mutex, PoisonError};
 
 use serde_json::{json, Map, Value};
 use tokio::sync::Semaphore;
@@ -87,7 +88,11 @@ pub struct Client {
     pub(crate) scoring: Scoring,
     pub(crate) page_limit: u32,
     pub(crate) max_pages: u32,
+    pub(crate) sent: Option<Sent>,
 }
+
+/// Where [`Client::text`] keeps the last body that parsed.
+pub(crate) type Sent = Arc<Mutex<Option<Vec<u8>>>>;
 
 pub(crate) struct Fetched {
     pub(crate) bytes: Vec<u8>,
@@ -105,6 +110,7 @@ impl Client {
             scoring: Scoring::Ppr,
             page_limit: paging::PAGE_LIMIT,
             max_pages: paging::MAX_PAGES,
+            sent: None,
         })
     }
 
@@ -119,6 +125,7 @@ impl Client {
             scoring: Scoring::Ppr,
             page_limit: paging::PAGE_LIMIT,
             max_pages: paging::MAX_PAGES,
+            sent: None,
         })
     }
 
@@ -170,6 +177,32 @@ impl Client {
     pub fn with_scoring_name(self, name: &str) -> Result<Self, Error> {
         let scoring = Scoring::from_espn(name).ok_or(Error::InvalidScoring)?;
         Ok(self.with_scoring(scoring))
+    }
+
+    /// Run one `*_body` read and return the JSON text ESPN sent, unchanged.
+    /// The body still has its known fields type-checked first, so a read that
+    /// fails here fails the same way without this call.
+    ///
+    /// ```no_run
+    /// # async fn run(client: espn_sdk::Client) -> Result<(), espn_sdk::Error> {
+    /// let params = espn_sdk::LeagueParams::new(2025);
+    /// let json: String = client.text(|c| async move { c.league_body(params).await }).await?;
+    /// # Ok(())
+    /// # }
+    /// ```
+    pub async fn text<T, F, Fut>(&self, read: F) -> Result<String, Error>
+    where
+        F: FnOnce(Self) -> Fut,
+        Fut: Future<Output = Result<T, Error>>,
+    {
+        let sent = Sent::default();
+        let mut client = self.clone();
+        client.sent = Some(Arc::clone(&sent));
+        read(client).await?;
+        let bytes = sent.lock().unwrap_or_else(PoisonError::into_inner).take();
+        bytes
+            .and_then(|bytes| String::from_utf8(bytes).ok())
+            .ok_or_else(|| Error::decode("response is not JSON"))
     }
 
     pub fn has_cookies(&self) -> bool {

@@ -10,7 +10,7 @@ use std::future::Future;
 
 use crate::errors::py_err;
 use crate::params::{activity_params, player_filter, transactions_params};
-use crate::{json_of, Shared};
+use crate::Shared;
 
 #[pyclass]
 pub(crate) struct Models {
@@ -237,4 +237,8 @@ impl Models {
                 .await
         })
     }
+}
+
+fn json_of<T: Serialize>(value: &T) -> PyResult<String> {
+    serde_json::to_string(value).map_err(|_| PyRuntimeError::new_err("body is not JSON"))
 }

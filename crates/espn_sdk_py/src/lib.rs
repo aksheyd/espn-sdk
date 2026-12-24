@@ -2,16 +2,17 @@ mod errors;
 mod models;
 mod params;
 
+use std::future::Future;
 use std::sync::{Arc, Mutex};
 
 use espn_sdk_core::{
-    BoxscoreParams, Client as Core, DraftParams, GameStateParams, LeagueParams, MatchupParams,
-    MessageBoardParams, NflScoreboardParams, PlayerCardParams, PlayersParams, ProScheduleParams,
-    ProTeamsParams, RosterParams, ScoreboardParams, SeasonParams, StandingsParams, TeamsParams,
+    BoxscoreParams, Client as Core, DraftParams, Error, GameStateParams, LeagueParams,
+    MatchupParams, MessageBoardParams, NflScoreboardParams, PlayerCardParams, PlayersParams,
+    ProScheduleParams, ProTeamsParams, RosterParams, ScoreboardParams, SeasonParams,
+    StandingsParams, TeamsParams,
 };
 use pyo3::exceptions::PyRuntimeError;
 use pyo3::prelude::*;
-use serde::Serialize;
 
 use crate::errors::py_err;
 use crate::models::Models;
@@ -63,24 +64,14 @@ impl Client {
     }
 
     fn league_body<'py>(&self, py: Python<'py>, season: u16) -> PyResult<Bound<'py, PyAny>> {
-        let client = self.clone_core()?;
-        pyo3_async_runtimes::tokio::future_into_py(py, async move {
-            let body = client
-                .league_body(LeagueParams::new(season))
-                .await
-                .map_err(py_err)?;
-            json_of(&body)
+        self.read(py, move |client| async move {
+            client.league_body(LeagueParams::new(season)).await
         })
     }
 
     fn teams_body<'py>(&self, py: Python<'py>, season: u16) -> PyResult<Bound<'py, PyAny>> {
-        let client = self.clone_core()?;
-        pyo3_async_runtimes::tokio::future_into_py(py, async move {
-            let body = client
-                .teams_body(TeamsParams::new(season))
-                .await
-                .map_err(py_err)?;
-            json_of(&body)
+        self.read(py, move |client| async move {
+            client.teams_body(TeamsParams::new(season)).await
         })
     }
 
@@ -90,13 +81,10 @@ impl Client {
         season: u16,
         scoring_period: u16,
     ) -> PyResult<Bound<'py, PyAny>> {
-        let client = self.clone_core()?;
-        pyo3_async_runtimes::tokio::future_into_py(py, async move {
-            let body = client
+        self.read(py, move |client| async move {
+            client
                 .roster_body(RosterParams::new(season, scoring_period))
                 .await
-                .map_err(py_err)?;
-            json_of(&body)
         })
     }
 
@@ -106,13 +94,10 @@ impl Client {
         season: u16,
         scoring_period: u16,
     ) -> PyResult<Bound<'py, PyAny>> {
-        let client = self.clone_core()?;
-        pyo3_async_runtimes::tokio::future_into_py(py, async move {
-            let body = client
+        self.read(py, move |client| async move {
+            client
                 .scoreboard_body(ScoreboardParams::new(season, scoring_period))
                 .await
-                .map_err(py_err)?;
-            json_of(&body)
         })
     }
 
@@ -122,24 +107,16 @@ impl Client {
         season: u16,
         scoring_period: u16,
     ) -> PyResult<Bound<'py, PyAny>> {
-        let client = self.clone_core()?;
-        pyo3_async_runtimes::tokio::future_into_py(py, async move {
-            let body = client
+        self.read(py, move |client| async move {
+            client
                 .boxscore_body(BoxscoreParams::new(season, scoring_period))
                 .await
-                .map_err(py_err)?;
-            json_of(&body)
         })
     }
 
     fn draft_body<'py>(&self, py: Python<'py>, season: u16) -> PyResult<Bound<'py, PyAny>> {
-        let client = self.clone_core()?;
-        pyo3_async_runtimes::tokio::future_into_py(py, async move {
-            let body = client
-                .draft_body(DraftParams::new(season))
-                .await
-                .map_err(py_err)?;
-            json_of(&body)
+        self.read(py, move |client| async move {
+            client.draft_body(DraftParams::new(season)).await
         })
     }
 
@@ -158,13 +135,10 @@ impl Client {
         sort: Option<String>,
         limit: Option<u32>,
     ) -> PyResult<Bound<'py, PyAny>> {
-        let client = self.clone_core()?;
-        pyo3_async_runtimes::tokio::future_into_py(py, async move {
-            let filter =
-                player_filter(positions, nfl_teams, ids, name, sort, limit).map_err(py_err)?;
+        self.read(py, move |client| async move {
+            let filter = player_filter(positions, nfl_teams, ids, name, sort, limit)?;
             let params = PlayersParams::new(season, scoring_period).filter(filter);
-            let body = client.players_body(params, offset).await.map_err(py_err)?;
-            json_of(&body)
+            client.players_body(params, offset).await
         })
     }
 
@@ -183,16 +157,10 @@ impl Client {
         sort: Option<String>,
         limit: Option<u32>,
     ) -> PyResult<Bound<'py, PyAny>> {
-        let client = self.clone_core()?;
-        pyo3_async_runtimes::tokio::future_into_py(py, async move {
-            let filter =
-                player_filter(positions, nfl_teams, ids, name, sort, limit).map_err(py_err)?;
+        self.read(py, move |client| async move {
+            let filter = player_filter(positions, nfl_teams, ids, name, sort, limit)?;
             let params = PlayersParams::new(season, scoring_period).filter(filter);
-            let body = client
-                .free_agents_body(params, offset)
-                .await
-                .map_err(py_err)?;
-            json_of(&body)
+            client.free_agents_body(params, offset).await
         })
     }
 
@@ -211,16 +179,10 @@ impl Client {
         sort: Option<String>,
         limit: Option<u32>,
     ) -> PyResult<Bound<'py, PyAny>> {
-        let client = self.clone_core()?;
-        pyo3_async_runtimes::tokio::future_into_py(py, async move {
-            let filter =
-                player_filter(positions, nfl_teams, ids, name, sort, limit).map_err(py_err)?;
+        self.read(py, move |client| async move {
+            let filter = player_filter(positions, nfl_teams, ids, name, sort, limit)?;
             let params = PlayersParams::new(season, scoring_period).filter(filter);
-            let body = client
-                .projections_body(params, offset)
-                .await
-                .map_err(py_err)?;
-            json_of(&body)
+            client.projections_body(params, offset).await
         })
     }
 
@@ -231,13 +193,10 @@ impl Client {
         player_id: i64,
         scoring_period: u16,
     ) -> PyResult<Bound<'py, PyAny>> {
-        let client = self.clone_core()?;
-        pyo3_async_runtimes::tokio::future_into_py(py, async move {
-            let body = client
+        self.read(py, move |client| async move {
+            client
                 .player_card_body(PlayerCardParams::new(season, player_id, scoring_period))
                 .await
-                .map_err(py_err)?;
-            json_of(&body)
         })
     }
 
@@ -251,14 +210,9 @@ impl Client {
         scoring_period: u16,
         types: Option<Vec<String>>,
     ) -> PyResult<Bound<'py, PyAny>> {
-        let client = self.clone_core()?;
-        pyo3_async_runtimes::tokio::future_into_py(py, async move {
-            let params = transactions_params(season, start, end, types).map_err(py_err)?;
-            let body = client
-                .transactions_body(params, scoring_period)
-                .await
-                .map_err(py_err)?;
-            json_of(&body)
+        self.read(py, move |client| async move {
+            let params = transactions_params(season, start, end, types)?;
+            client.transactions_body(params, scoring_period).await
         })
     }
 
@@ -269,46 +223,30 @@ impl Client {
         season: u16,
         limit: Option<u32>,
     ) -> PyResult<Bound<'py, PyAny>> {
-        let client = self.clone_core()?;
-        pyo3_async_runtimes::tokio::future_into_py(py, async move {
-            let body = client
-                .activity_body(activity_params(season, limit))
-                .await
-                .map_err(py_err)?;
-            json_of(&body)
+        self.read(py, move |client| async move {
+            client.activity_body(activity_params(season, limit)).await
         })
     }
 
     fn message_board_body<'py>(&self, py: Python<'py>, season: u16) -> PyResult<Bound<'py, PyAny>> {
-        let client = self.clone_core()?;
-        pyo3_async_runtimes::tokio::future_into_py(py, async move {
-            let body = client
+        self.read(py, move |client| async move {
+            client
                 .message_board_body(MessageBoardParams::new(season))
                 .await
-                .map_err(py_err)?;
-            json_of(&body)
         })
     }
 
     fn pro_teams_body<'py>(&self, py: Python<'py>, season: u16) -> PyResult<Bound<'py, PyAny>> {
-        let client = self.clone_core()?;
-        pyo3_async_runtimes::tokio::future_into_py(py, async move {
-            let body = client
-                .pro_teams_body(ProTeamsParams::new(season))
-                .await
-                .map_err(py_err)?;
-            json_of(&body)
+        self.read(py, move |client| async move {
+            client.pro_teams_body(ProTeamsParams::new(season)).await
         })
     }
 
     fn pro_schedule_body<'py>(&self, py: Python<'py>, season: u16) -> PyResult<Bound<'py, PyAny>> {
-        let client = self.clone_core()?;
-        pyo3_async_runtimes::tokio::future_into_py(py, async move {
-            let body = client
+        self.read(py, move |client| async move {
+            client
                 .pro_schedule_body(ProScheduleParams::new(season))
                 .await
-                .map_err(py_err)?;
-            json_of(&body)
         })
     }
 
@@ -318,11 +256,9 @@ impl Client {
         start: u32,
         end: u32,
     ) -> PyResult<Bound<'py, PyAny>> {
-        let client = self.clone_core()?;
-        pyo3_async_runtimes::tokio::future_into_py(py, async move {
-            let params = NflScoreboardParams::new(start, end).map_err(py_err)?;
-            let body = client.nfl_scoreboard_body(params).await.map_err(py_err)?;
-            json_of(&body)
+        self.read(py, move |client| async move {
+            let params = NflScoreboardParams::new(start, end)?;
+            client.nfl_scoreboard_body(params).await
         })
     }
 
@@ -332,21 +268,16 @@ impl Client {
         season: u16,
         matchup_period: u16,
     ) -> PyResult<Bound<'py, PyAny>> {
-        let client = self.clone_core()?;
-        pyo3_async_runtimes::tokio::future_into_py(py, async move {
-            let body = client
+        self.read(py, move |client| async move {
+            client
                 .matchup_body(MatchupParams::new(season, matchup_period))
                 .await
-                .map_err(py_err)?;
-            json_of(&body)
         })
     }
 
     fn history_standings_body<'py>(&self, py: Python<'py>) -> PyResult<Bound<'py, PyAny>> {
-        let client = self.clone_core()?;
-        pyo3_async_runtimes::tokio::future_into_py(py, async move {
-            let body = client.history_standings_body().await.map_err(py_err)?;
-            json_of(&body)
+        self.read(py, move |client| async move {
+            client.history_standings_body().await
         })
     }
 
@@ -355,35 +286,22 @@ impl Client {
         py: Python<'py>,
         season: u16,
     ) -> PyResult<Bound<'py, PyAny>> {
-        let client = self.clone_core()?;
-        pyo3_async_runtimes::tokio::future_into_py(py, async move {
-            let body = client
+        self.read(py, move |client| async move {
+            client
                 .current_scoreboard_body(SeasonParams::new(season))
                 .await
-                .map_err(py_err)?;
-            json_of(&body)
         })
     }
 
     fn standings_body<'py>(&self, py: Python<'py>, season: u16) -> PyResult<Bound<'py, PyAny>> {
-        let client = self.clone_core()?;
-        pyo3_async_runtimes::tokio::future_into_py(py, async move {
-            let body = client
-                .standings_body(StandingsParams::new(season))
-                .await
-                .map_err(py_err)?;
-            json_of(&body)
+        self.read(py, move |client| async move {
+            client.standings_body(StandingsParams::new(season)).await
         })
     }
 
     fn live_scoring_body<'py>(&self, py: Python<'py>, season: u16) -> PyResult<Bound<'py, PyAny>> {
-        let client = self.clone_core()?;
-        pyo3_async_runtimes::tokio::future_into_py(py, async move {
-            let body = client
-                .live_scoring_body(SeasonParams::new(season))
-                .await
-                .map_err(py_err)?;
-            json_of(&body)
+        self.read(py, move |client| async move {
+            client.live_scoring_body(SeasonParams::new(season)).await
         })
     }
 
@@ -392,13 +310,10 @@ impl Client {
         py: Python<'py>,
         season: u16,
     ) -> PyResult<Bound<'py, PyAny>> {
-        let client = self.clone_core()?;
-        pyo3_async_runtimes::tokio::future_into_py(py, async move {
-            let body = client
+        self.read(py, move |client| async move {
+            client
                 .pending_transactions_body(SeasonParams::new(season))
                 .await
-                .map_err(py_err)?;
-            json_of(&body)
         })
     }
 
@@ -407,13 +322,10 @@ impl Client {
         py: Python<'py>,
         season: u16,
     ) -> PyResult<Bound<'py, PyAny>> {
-        let client = self.clone_core()?;
-        pyo3_async_runtimes::tokio::future_into_py(py, async move {
-            let body = client
+        self.read(py, move |client| async move {
+            client
                 .positional_ratings_body(SeasonParams::new(season))
                 .await
-                .map_err(py_err)?;
-            json_of(&body)
         })
     }
 
@@ -422,35 +334,20 @@ impl Client {
         py: Python<'py>,
         season: u16,
     ) -> PyResult<Bound<'py, PyAny>> {
-        let client = self.clone_core()?;
-        pyo3_async_runtimes::tokio::future_into_py(py, async move {
-            let body = client
-                .top_performers_body(SeasonParams::new(season))
-                .await
-                .map_err(py_err)?;
-            json_of(&body)
+        self.read(py, move |client| async move {
+            client.top_performers_body(SeasonParams::new(season)).await
         })
     }
 
     fn game_state_body<'py>(&self, py: Python<'py>, season: u16) -> PyResult<Bound<'py, PyAny>> {
-        let client = self.clone_core()?;
-        pyo3_async_runtimes::tokio::future_into_py(py, async move {
-            let body = client
-                .game_state_body(GameStateParams::new(season))
-                .await
-                .map_err(py_err)?;
-            json_of(&body)
+        self.read(py, move |client| async move {
+            client.game_state_body(GameStateParams::new(season)).await
         })
     }
 
     fn players_wl_body<'py>(&self, py: Python<'py>, season: u16) -> PyResult<Bound<'py, PyAny>> {
-        let client = self.clone_core()?;
-        pyo3_async_runtimes::tokio::future_into_py(py, async move {
-            let body = client
-                .players_wl_body(SeasonParams::new(season))
-                .await
-                .map_err(py_err)?;
-            json_of(&body)
+        self.read(py, move |client| async move {
+            client.players_wl_body(SeasonParams::new(season)).await
         })
     }
 
@@ -459,30 +356,33 @@ impl Client {
         py: Python<'py>,
         season: u16,
     ) -> PyResult<Bound<'py, PyAny>> {
-        let client = self.clone_core()?;
-        pyo3_async_runtimes::tokio::future_into_py(py, async move {
-            let body = client
+        self.read(py, move |client| async move {
+            client
                 .communication_index_body(SeasonParams::new(season))
                 .await
-                .map_err(py_err)?;
-            json_of(&body)
         })
     }
 }
 
 impl Client {
-    fn clone_core(&self) -> PyResult<Core> {
-        let guard = self
+    /// The JSON text ESPN sent, unchanged, once the read has checked it.
+    fn read<'py, T, F, Fut>(&self, py: Python<'py>, read: F) -> PyResult<Bound<'py, PyAny>>
+    where
+        F: FnOnce(Core) -> Fut + Send + 'static,
+        Fut: Future<Output = Result<T, Error>> + Send,
+        T: Send,
+    {
+        let core = self
             .inner
             .lock()
-            .map_err(|_| PyRuntimeError::new_err("client lock"))?;
-        Ok(guard.clone())
+            .map_err(|_| PyRuntimeError::new_err("client lock"))?
+            .clone();
+        pyo3_async_runtimes::tokio::future_into_py(py, async move {
+            core.text(read).await.map_err(py_err)
+        })
     }
 
-    fn update(
-        &self,
-        change: impl FnOnce(Core) -> Result<Core, espn_sdk_core::Error>,
-    ) -> PyResult<()> {
+    fn update(&self, change: impl FnOnce(Core) -> Result<Core, Error>) -> PyResult<()> {
         let mut guard = self
             .inner
             .lock()
@@ -497,8 +397,4 @@ fn espn_sdk(m: &Bound<'_, PyModule>) -> PyResult<()> {
     m.add_class::<Client>()?;
     m.add_class::<Models>()?;
     errors::register(m)
-}
-
-fn json_of<T: Serialize>(value: &T) -> PyResult<String> {
-    serde_json::to_string(value).map_err(|_| PyRuntimeError::new_err("body is not JSON"))
 }

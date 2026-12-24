@@ -1,3 +1,5 @@
+use std::sync::PoisonError;
+
 use reqwest::header::HeaderMap;
 use reqwest::Url;
 use serde_json::Value;
@@ -168,9 +170,13 @@ impl Client {
     }
 
     pub(crate) async fn parse_value(&self, fetched: Fetched) -> Result<(Value, bool), Error> {
+        let sent = self.sent.clone();
         tokio::task::spawn_blocking(move || {
             let value: Value = serde_json::from_slice(&fetched.bytes)
                 .map_err(|_| Error::decode("response is not JSON"))?;
+            if let Some(sent) = sent {
+                *sent.lock().unwrap_or_else(PoisonError::into_inner) = Some(fetched.bytes);
+            }
             Ok((value, fetched.history))
         })
         .await

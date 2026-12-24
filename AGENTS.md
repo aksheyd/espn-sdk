@@ -10,7 +10,7 @@ The Rust API returns the typed ESPN body for one response. History stays an arra
 
 The nicer models are mapped from that body. They may unwrap history, join pages, skip a bad sibling row, and choose a point total.
 
-Python and JavaScript expose the passthrough bodies by default. The mapped models are an explicit opt-in through `client.models()`. They serialize without `raw`. `just types` writes their Python and TypeScript types from the Rust structs, and `just check` fails when those are stale. TypeScript types ship in the napi-rs `index.d.ts`, which starts with `types.d.ts`.
+Python and JavaScript expose the passthrough bodies by default, as the exact text ESPN sent (`Client::text`), never re-serialized. The mapped models are an explicit opt-in through `client.models()`. They serialize without `raw`. `just types` writes their Python and TypeScript types from the Rust structs, and `just check` fails when those are stale. TypeScript types ship in the napi-rs `index.d.ts`, which starts with `types.d.ts`.
 
 Cookies stay in memory. They are sent only to the fantasy origins, `lm-api-reads.fantasy.espn.com` and `lm-api-communication.fantasy.espn.com`, never to `site.api.espn.com`. The library never reads the environment, so a proxy is an explicit `with_proxy` URL.
 

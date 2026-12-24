@@ -33,6 +33,13 @@ Every `*_body` method returns the typed ESPN body for one response:
 
 The methods without `_body` map that body into smaller models. They may unwrap history, join pages, skip a bad sibling row, and pick a point total. Use the body when you need every field ESPN sent. Use the mapped model when you want a short, stable shape.
 
+`Client::text` returns the exact JSON text ESPN sent, after the same type check. Python and Node use it for every `*_body` read:
+
+```rust
+let params = espn_sdk::StandingsParams::new(2025);
+let json = client.text(|c| async move { c.standings_body(params).await }).await?;
+```
+
 Mapped models implement `Serialize`. Positions, slots, teams, and closed enums serialize as names such as `"QB"`, dates as ISO 8601, and the `raw` body is left out. Python and Node get this same shape from `client.models()`.
 
 ## Reads

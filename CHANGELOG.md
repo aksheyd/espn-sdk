@@ -4,12 +4,15 @@
 
 Added:
 
+- Rust: `Client::text` returns the exact JSON text of any `*_body` read.
 - `action` on each `recent_activity` message: `free_agent_added`, `waiver_added`, `dropped`, or `traded`.
 - Player stats, projections, and player cards on a public client, with no league and no cookies. `with_scoring` picks ESPN's PPR (the default) or standard scoring.
 - Optional filters for players, free agents, and projections: position, NFL team, player id, name, sort, and limit. Without one, a read sends what it always sent.
 
 Fixed:
 
+- `nfl_scoreboard` and `nfl_scoreboard_body` failed with `DECODE` on any window with an upcoming game, because ESPN sends an empty score before kickoff. In the model, `score` is now null until then.
+- Python and Node: every `*_body` read now returns the exact text ESPN sent. Before, the body was written out again, which added empty fields, turned `4` into `4.0`, and could change the last digit of a decimal.
 - Stat names. In 0.2.1 and earlier, most kicking and defense stats, and some passing, rushing, and receiving ones, had the wrong name. Sacks were called a missed field goal. This changes `stat` in the scoring items of `client.models().league()`, and `Stat` in Rust. Stat ids and the `*_body` reads were always right.
 - Every stat id ESPN uses, 0 to 234, now has a name.
 - A joined player read no longer stops early when ESPN sends a broken row on a full page.

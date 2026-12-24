@@ -219,7 +219,7 @@ export interface NflCompetitor {
   abbrev: string
   name: string
   home: boolean
-  score: number
+  score: number | null
   winner: boolean | null
   record: string | null
 }

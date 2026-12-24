@@ -229,7 +229,7 @@ class NflCompetitor(TypedDict):
     abbrev: str
     name: str
     home: bool
-    score: float
+    score: Optional[float]
     winner: Optional[bool]
     record: Optional[str]
 

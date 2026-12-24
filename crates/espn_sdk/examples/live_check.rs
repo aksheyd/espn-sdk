@@ -9,7 +9,9 @@ use espn_sdk::{
     StandingsParams, TeamsParams, TransactionType, TransactionsParams,
 };
 use strum::IntoEnumIterator;
+use time::{Date, OffsetDateTime};
 
+const WEEK: time::Duration = time::Duration::days(7);
 const PAUSE: Duration = Duration::from_millis(750);
 
 #[tokio::main]
@@ -49,6 +51,13 @@ async fn run(report: &mut Report) -> Result<(), String> {
     let window = NflScoreboardParams::new(20251130, 20251201).map_err(|e| e.to_string())?;
     check(report, "nfl_scoreboard", || async {
         public.nfl_scoreboard_body(window).await
+    })
+    .await;
+    let today = OffsetDateTime::now_utc().date();
+    let upcoming = NflScoreboardParams::new(yyyymmdd(today), yyyymmdd(today + WEEK))
+        .map_err(|e| e.to_string())?;
+    check(report, "nfl_scoreboard, next 7 days", || async {
+        public.nfl_scoreboard_body(upcoming).await
     })
     .await;
     let season: u16 = std::env::var("ESPN_SEASON")
@@ -313,6 +322,12 @@ async fn run(report: &mut Report) -> Result<(), String> {
     })
     .await;
     Ok(())
+}
+
+fn yyyymmdd(date: Date) -> u32 {
+    date.year().unsigned_abs() * 10_000
+        + u32::from(u8::from(date.month())) * 100
+        + u32::from(date.day())
 }
 
 async fn check<T, F, Fut>(report: &mut Report, name: &'static str, call: F)

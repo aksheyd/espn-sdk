@@ -24,7 +24,7 @@ A public client reads NFL data, the season game state, and player stats and proj
 
 Every `*_body` method is a coroutine that returns the ESPN body as a JSON string:
 
-- Keys the SDK knows were type-checked before the string was built. Keys ESPN adds later are kept.
+- The string is exactly what ESPN sent. The SDK checks the types of the fields it knows first, and raises `DecodeError` if one changed.
 - A pre-2018 season returns the array ESPN sent. A modern season returns one object.
 - One player page per call. `offset` selects the page.
 
