@@ -51,7 +51,7 @@ League paths are `seasons/{season}/segments/0/leagues/{league_id}` for 2018 and 
 
 `game_body` / `game_body` / `gameBody` reads `games/ffl` with no view: the current season and week. `current_week` is its mapped form.
 
-The NFL games window on `site.api.espn.com` is also supported as `nfl_scoreboard_body`. It is not a fantasy view.
+The NFL games window on `site.api.espn.com` is also supported as `nfl_scoreboard_body`. It is not a fantasy view. ESPN returns at most 100 games for one window and often fails with HTTP 504 past about a week, so keep a `nfl_scoreboard_body` window that short. The mapped `nfl_scoreboard` splits a longer window for you, up to 366 days.
 
 ## Excluded
 

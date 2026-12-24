@@ -1,13 +1,41 @@
-use std::sync::PoisonError;
+use std::future::Future;
+use std::sync::{Arc, PoisonError};
 
 use reqwest::header::HeaderMap;
 use reqwest::Url;
 use serde_json::Value;
+use tokio::sync::Semaphore;
+use tokio::task::JoinSet;
 
 use crate::client::{fill_path, is_history, Client, Fetched};
 use crate::error::Error;
 use crate::generated::{paging, urls, Scoring};
 use crate::http::{fantasy_filter, GetBody};
+
+/// Run `reads` a few at a time and return their results in order.
+pub(crate) async fn run_bounded<T, Fut>(
+    reads: impl IntoIterator<Item = Fut>,
+) -> Result<Vec<T>, Error>
+where
+    T: Send + 'static,
+    Fut: Future<Output = Result<T, Error>> + Send + 'static,
+{
+    let sem = Arc::new(Semaphore::new(paging::READ_CONCURRENCY as usize));
+    let mut set = JoinSet::new();
+    for (i, read) in reads.into_iter().enumerate() {
+        let sem = Arc::clone(&sem);
+        set.spawn(async move {
+            let _permit = sem.acquire_owned().await.map_err(|_| Error::Request)?;
+            Ok::<_, Error>((i, read.await?))
+        });
+    }
+    let mut out = Vec::with_capacity(set.len());
+    while let Some(joined) = set.join_next().await {
+        out.push(joined.map_err(|_| Error::Request)??);
+    }
+    out.sort_unstable_by_key(|(i, _)| *i);
+    Ok(out.into_iter().map(|(_, item)| item).collect())
+}
 
 impl Client {
     pub(crate) async fn communication_get(

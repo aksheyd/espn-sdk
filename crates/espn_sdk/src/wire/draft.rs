@@ -21,10 +21,7 @@ pub(crate) fn draft_from_payload(league: &payload::League) -> Result<Draft, Erro
         Some(d) => (d.draft_type(), d.auction_budget, d.pick_order.clone()),
         None => (DraftType::Unknown, None, Vec::new()),
     };
-    let mut picks = Vec::new();
-    for p in &detail.picks {
-        picks.push(pick(p, None)?);
-    }
+    let picks = detail.picks.iter().filter_map(|p| pick(p).ok()).collect();
     Ok(Draft {
         drafted: detail.drafted,
         in_progress: detail.in_progress,
@@ -37,12 +34,8 @@ pub(crate) fn draft_from_payload(league: &payload::League) -> Result<Draft, Erro
     })
 }
 
-fn pick(
-    raw: &payload::DraftPick,
-    players: Option<&HashMap<i64, Player>>,
-) -> Result<DraftPick, Error> {
+fn pick(raw: &payload::DraftPick) -> Result<DraftPick, Error> {
     let player_id = require(raw.player_id, "draft pick.playerId")?;
-    let player = players.and_then(|m| m.get(&player_id)).cloned();
     Ok(DraftPick {
         id: raw.id,
         overall: raw.overall_pick_number,
@@ -50,7 +43,7 @@ fn pick(
         round_pick: raw.round_pick_number,
         team_id: require(raw.team_id, "draft pick.teamId")?,
         player_id,
-        player,
+        player: None,
         keeper: raw.keeper,
         bid_amount: raw.bid_amount,
         lineup_slot: raw.lineup_slot_id.map(LineupSlot::from_espn),

@@ -52,7 +52,7 @@ fn game(raw: &payload::NflEvent) -> Result<NflGame, Error> {
         summary: raw.summary.clone(),
         home,
         away,
-        odds: odds_of(raw)?,
+        odds: odds_of(raw),
         venue: raw.venue.as_ref().and_then(|v| v.full_name.clone()),
         raw: raw.clone(),
     })
@@ -87,55 +87,41 @@ fn competitor(raw: &payload::NflCompetitor) -> Result<NflCompetitor, Error> {
     })
 }
 
-fn odds_of(raw: &payload::NflEvent) -> Result<NflOdds, Error> {
+fn odds_of(raw: &payload::NflEvent) -> NflOdds {
     if let Some(first) = raw.pickcenter.first().and_then(Value::as_object) {
-        if let Some(odds) = market(first)? {
-            return Ok(odds);
+        if let Some(odds) = market(first) {
+            return odds;
         }
     }
     // `odds` on this endpoint is often an empty array. Prefer pickcenter.
     for item in &raw.odds {
         if let Some(spread) = item.spread {
-            return Ok(NflOdds::Market {
+            return NflOdds::Market {
                 spread,
                 over_under: item.over_under,
                 home_moneyline: None,
                 away_moneyline: None,
-            });
+            };
         }
     }
-    Ok(NflOdds::Absent)
+    NflOdds::Absent
 }
 
-fn market(map: &Map<String, Value>) -> Result<Option<NflOdds>, Error> {
-    let Some(spread) = map.get(urls::ODDS_SPREAD) else {
-        return Ok(None);
-    };
-    if spread.is_null() {
-        return Ok(None);
-    }
-    let spread = de::value_f64(spread).map_err(Error::decode)?;
-    let over_under = match map.get(urls::ODDS_OVER_UNDER) {
-        None | Some(Value::Null) => None,
-        Some(v) => Some(de::value_f64(v).map_err(Error::decode)?),
-    };
-    Ok(Some(NflOdds::Market {
-        spread,
-        over_under,
-        home_moneyline: moneyline(map, urls::ODDS_HOME_TEAM)?,
-        away_moneyline: moneyline(map, urls::ODDS_AWAY_TEAM)?,
-    }))
+fn market(map: &Map<String, Value>) -> Option<NflOdds> {
+    Some(NflOdds::Market {
+        spread: number(map, urls::ODDS_SPREAD)?,
+        over_under: number(map, urls::ODDS_OVER_UNDER),
+        home_moneyline: moneyline(map, urls::ODDS_HOME_TEAM),
+        away_moneyline: moneyline(map, urls::ODDS_AWAY_TEAM),
+    })
 }
 
-fn moneyline(map: &Map<String, Value>, key: &str) -> Result<Option<i32>, Error> {
-    let Some(side) = map.get(key).and_then(Value::as_object) else {
-        return Ok(None);
-    };
-    match side.get(urls::ODDS_MONEY_LINE) {
-        None | Some(Value::Null) => Ok(None),
-        Some(v) => {
-            let n = de::value_f64(v).map_err(Error::decode)?;
-            Ok(Some(n as i32))
-        }
-    }
+fn moneyline(map: &Map<String, Value>, key: &str) -> Option<i32> {
+    let side = map.get(key)?.as_object()?;
+    number(side, urls::ODDS_MONEY_LINE).map(|n| n as i32)
+}
+
+/// A missing or unreadable odds value is absent. It never drops the game.
+fn number(map: &Map<String, Value>, key: &str) -> Option<f64> {
+    de::value_f64(map.get(key)?).ok()
 }

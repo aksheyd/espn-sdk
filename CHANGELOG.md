@@ -13,6 +13,8 @@ Added:
 
 Fixed:
 
+- `nfl_scoreboard` silently stopped at 100 games on a long date window, or failed with HTTP 504. The mapped read now splits a window over 7 days and joins the parts, up to 366 days. A part that ESPN fails with a 5xx is read again as two halves. `nfl_scoreboard_body` is still one request, so keep its window to about a week.
+- One unreadable betting line no longer removes the game, and one broken draft pick no longer fails `draft` and `league`.
 - A player `name` with an accent, such as `Piñeiro`, matched nobody.
 - `nfl_scoreboard` and `nfl_scoreboard_body` failed with `DECODE` on any window with an upcoming game, because ESPN sends an empty score before kickoff. In the model, `score` is now null until then.
 - Python and Node: every `*_body` read now returns the exact text ESPN sent. Before, the body was written out again, which added empty fields, turned `4` into `4.0`, and could change the last digit of a decimal.
