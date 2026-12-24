@@ -4,6 +4,7 @@
 
 Added:
 
+- `action` on each `recent_activity` message: `free_agent_added`, `waiver_added`, `dropped`, or `traded`.
 - Player stats, projections, and player cards on a public client, with no league and no cookies. `with_scoring` picks ESPN's PPR (the default) or standard scoring.
 - Optional filters for players, free agents, and projections: position, NFL team, player id, name, sort, and limit. Without one, a read sends what it always sent.
 
@@ -13,8 +14,15 @@ Fixed:
 - Every stat id ESPN uses, 0 to 234, now has a name.
 - A joined player read no longer stops early when ESPN sends a broken row on a full page.
 
+- Trade proposals. The SDK asked ESPN for `TRADE_PROPOSE`, which ESPN rejects. The type is `TRADE_PROPOSAL`. In Rust it is now `TransactionType::TradeProposal`.
+- Every transaction type ESPN accepts now has a name, such as `DRAFT` and `ROSTER`, instead of `Unknown`.
+- `recent_activity` put the team that dropped a player in `to_team_id`, and could put a lineup slot in `from_team_id`. A drop now has only `from_team_id`.
+- One broken player no longer removes the whole matchup from `boxscores`.
+- Lineup slot 25 is `Rookie` instead of `Unknown(25)`.
+
 Changed:
 
+- `target` in an activity message is null when `action` is null. ESPN reuses those fields for things that are not players.
 - Rust: `PlayersParams`, `FreeAgentsParams`, and `ProjectionsParams` hold a filter, so they are `Clone` but no longer `Copy`.
 - Rust: `Stat` variants that named a stat wrongly are renamed or moved to the right ESPN id. `Stat::DefSack` is now id 99. A variant that no longer exists is a compile error, but check any `Stat` you use: some kept their name and now return the right number.
 

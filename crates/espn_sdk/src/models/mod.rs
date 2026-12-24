@@ -10,7 +10,7 @@ pub(crate) mod pro;
 pub(crate) mod team;
 pub(crate) mod transaction;
 
-pub use activity::{ActivityItem, ActivityMessage, ActivityTopic, MessageTopic};
+pub use activity::{ActivityAction, ActivityItem, ActivityMessage, ActivityTopic, MessageTopic};
 pub use draft::{Draft, DraftPick, DraftType};
 pub use league::{
     AcquisitionSettings, Division, League, LeagueStatus, MatchupPeriod, RosterSlotCount,

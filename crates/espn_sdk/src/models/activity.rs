@@ -2,6 +2,10 @@ use serde::Serialize;
 use smol_str::SmolStr;
 use time::OffsetDateTime;
 
+use crate::ser;
+
+pub use crate::generated::ActivityAction;
+
 /// A `kona_league_communication` topic.
 #[derive(Clone, Debug, PartialEq, Serialize)]
 pub struct ActivityTopic {
@@ -19,12 +23,17 @@ pub struct ActivityTopic {
 pub struct ActivityMessage {
     pub id: SmolStr,
     pub message_type_id: Option<i64>,
+    /// What the message reports. `None` for a type the SDK does not name.
+    #[serde(serialize_with = "ser::shown_opt")]
+    pub action: Option<ActivityAction>,
     #[serde(with = "time::serde::rfc3339::option")]
     pub date: Option<OffsetDateTime>,
     pub content: Option<SmolStr>,
     pub target: Option<ActivityItem>,
 }
 
+/// The player who moved, the team that gave them up, and the team that got
+/// them.
 #[derive(Clone, Debug, Eq, PartialEq, Serialize)]
 pub struct ActivityItem {
     pub player_id: Option<i64>,

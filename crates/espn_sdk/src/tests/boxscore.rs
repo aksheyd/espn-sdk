@@ -257,3 +257,20 @@ fn unplayed_matchup_with_null_score_by_stat_decodes() {
         Some(Default::default())
     );
 }
+
+#[tokio::test]
+async fn a_broken_player_does_not_drop_the_matchup() {
+    let servers = Servers::start().await;
+    let client = servers.client(123456);
+    let mut body: serde_json::Value = serde_json::from_str(&fixture("boxscore.json")).unwrap();
+    let entries = &mut body["schedule"][0]["home"]["rosterForCurrentScoringPeriod"]["entries"];
+    let sent = entries.as_array().unwrap().len();
+    entries[0]["playerPoolEntry"] = serde_json::Value::Null;
+    mount_league(&servers.fantasy, &body.to_string()).await;
+    let boxes = client
+        .boxscores(BoxscoreParams::new(2025, 1))
+        .await
+        .unwrap();
+    assert_eq!(boxes.len(), 2);
+    assert_eq!(boxes[0].home.as_ref().unwrap().players.len(), sent - 1);
+}

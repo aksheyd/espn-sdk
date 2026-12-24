@@ -83,3 +83,31 @@ fn type_names_set_the_filter_and_reject_unknown_names() {
         .unwrap_err();
     assert!(matches!(err, crate::Error::InvalidTransactionType));
 }
+
+#[test]
+fn every_type_espn_accepts_has_a_name() {
+    let accepted = [
+        "DRAFT",
+        "TRADE_ACCEPT",
+        "WAIVER",
+        "TRADE_VETO",
+        "FUTURE_ROSTER",
+        "ROSTER",
+        "RETRO_ROSTER",
+        "TRADE_PROPOSAL",
+        "TRADE_UPHOLD",
+        "FREEAGENT",
+        "TRADE_DECLINE",
+        "WAIVER_ERROR",
+        "TRADE_ERROR",
+    ];
+    let params = TransactionsParams::new(2025, 1, 1)
+        .type_names(&accepted)
+        .unwrap();
+    assert_eq!(
+        crate::wire::transaction::filter_types(&params.types),
+        accepted
+    );
+    let named = <TransactionType as strum::IntoEnumIterator>::iter().count();
+    assert_eq!(named, accepted.len() + 1, "one more for Unknown");
+}

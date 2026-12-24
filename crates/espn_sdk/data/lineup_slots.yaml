@@ -23,3 +23,4 @@
 - { name: InjuredReserve, id: 21, display: IR }
 - { name: Flex, id: 23, display: FLEX }
 - { name: Emergency, id: 24, display: ER }
+- { name: Rookie, id: 25, display: Rookie }

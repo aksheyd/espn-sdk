@@ -58,6 +58,16 @@ scoring:
     - { name: Standard, wire: standard }
     - { name: Ppr, wire: ppr }
 
+# The SDK's own names for ESPN's activity messageTypeIds. paging.yaml has the ids.
+activity_action:
+  unknown: null
+  variants:
+    - { name: FreeAgentAdded, wire: free_agent_added }
+    - { name: WaiverAdded, wire: waiver_added }
+    - { name: Dropped, wire: dropped }
+    - { name: Traded, wire: traded }
+
+# Every type ESPN accepts, as its own error message lists them.
 transaction_type:
   unknown: Unknown
   variants:
@@ -67,8 +77,13 @@ transaction_type:
     - { name: TradeAccept, wire: TRADE_ACCEPT }
     - { name: TradeVeto, wire: TRADE_VETO }
     - { name: TradeDecline, wire: TRADE_DECLINE }
-    - { name: TradePropose, wire: TRADE_PROPOSE }
+    - { name: TradeProposal, wire: TRADE_PROPOSAL }
     - { name: TradeUphold, wire: TRADE_UPHOLD }
+    - { name: TradeError, wire: TRADE_ERROR }
+    - { name: Draft, wire: DRAFT }
+    - { name: Roster, wire: ROSTER }
+    - { name: FutureRoster, wire: FUTURE_ROSTER }
+    - { name: RetroRoster, wire: RETRO_ROSTER }
 
 transaction_status:
   unknown: Unknown
