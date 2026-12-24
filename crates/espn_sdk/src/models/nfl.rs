@@ -29,7 +29,8 @@ pub struct NflCompetitor {
     pub abbrev: SmolStr,
     pub name: SmolStr,
     pub home: bool,
-    pub score: f64,
+    /// `None` before kickoff.
+    pub score: Option<f64>,
     pub winner: Option<bool>,
     pub record: Option<SmolStr>,
 }

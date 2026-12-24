@@ -76,15 +76,12 @@ fn status_of(raw: &payload::NflEvent) -> NflGameStatus {
 fn competitor(raw: &payload::NflCompetitor) -> Result<NflCompetitor, Error> {
     let team = raw.team();
     let abbrev = crate::nfl_team::abbrev_from_wire(team, raw.abbreviation.as_deref());
-    let score = raw
-        .score
-        .ok_or_else(|| Error::decode("competitor missing score"))?;
     Ok(NflCompetitor {
         team,
         abbrev,
         name: raw.name.clone(),
         home: raw.home_away.as_deref() == Some(paging::HOME_AWAY_HOME),
-        score,
+        score: raw.score,
         winner: raw.winner,
         record: raw.record.clone(),
     })

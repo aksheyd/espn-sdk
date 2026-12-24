@@ -1,6 +1,7 @@
 mod errors;
 mod models;
 
+use std::future::Future;
 use std::sync::{Arc, Mutex, PoisonError};
 
 use espn_sdk_core::{
@@ -11,7 +12,6 @@ use espn_sdk_core::{
 };
 use napi::bindgen_prelude::*;
 use napi_derive::napi;
-use serde::Serialize;
 
 use crate::errors::{input_err, Code, Read};
 use crate::models::Models;
@@ -86,52 +86,50 @@ impl Client {
 
     #[napi(ts_return_type = "Promise<string>")]
     pub async fn league_body(&self, season: u16) -> Read<String> {
-        json_of(
-            self.inner
-                .core()
-                .league_body(LeagueParams::new(season))
-                .await,
-        )
+        self.read(|client| async move { client.league_body(LeagueParams::new(season)).await })
+            .await
     }
 
     #[napi(ts_return_type = "Promise<string>")]
     pub async fn teams_body(&self, season: u16) -> Read<String> {
-        json_of(self.inner.core().teams_body(TeamsParams::new(season)).await)
+        self.read(|client| async move { client.teams_body(TeamsParams::new(season)).await })
+            .await
     }
 
     #[napi(ts_return_type = "Promise<string>")]
     pub async fn roster_body(&self, season: u16, scoring_period: u16) -> Read<String> {
-        json_of(
-            self.inner
-                .core()
+        self.read(|client| async move {
+            client
                 .roster_body(RosterParams::new(season, scoring_period))
-                .await,
-        )
+                .await
+        })
+        .await
     }
 
     #[napi(ts_return_type = "Promise<string>")]
     pub async fn scoreboard_body(&self, season: u16, scoring_period: u16) -> Read<String> {
-        json_of(
-            self.inner
-                .core()
+        self.read(|client| async move {
+            client
                 .scoreboard_body(ScoreboardParams::new(season, scoring_period))
-                .await,
-        )
+                .await
+        })
+        .await
     }
 
     #[napi(ts_return_type = "Promise<string>")]
     pub async fn boxscore_body(&self, season: u16, scoring_period: u16) -> Read<String> {
-        json_of(
-            self.inner
-                .core()
+        self.read(|client| async move {
+            client
                 .boxscore_body(BoxscoreParams::new(season, scoring_period))
-                .await,
-        )
+                .await
+        })
+        .await
     }
 
     #[napi(ts_return_type = "Promise<string>")]
     pub async fn draft_body(&self, season: u16) -> Read<String> {
-        json_of(self.inner.core().draft_body(DraftParams::new(season)).await)
+        self.read(|client| async move { client.draft_body(DraftParams::new(season)).await })
+            .await
     }
 
     #[napi(ts_return_type = "Promise<string>")]
@@ -142,11 +140,11 @@ impl Client {
         offset: u32,
         filter: Option<PlayerFilter>,
     ) -> Read<String> {
-        let read = async {
+        self.read(|client| async move {
             let params = players_params(season, scoring_period, filter)?;
-            self.inner.core().players_body(params, offset).await
-        };
-        json_of(read.await)
+            client.players_body(params, offset).await
+        })
+        .await
     }
 
     #[napi(ts_return_type = "Promise<string>")]
@@ -157,11 +155,11 @@ impl Client {
         offset: u32,
         filter: Option<PlayerFilter>,
     ) -> Read<String> {
-        let read = async {
+        self.read(|client| async move {
             let params = players_params(season, scoring_period, filter)?;
-            self.inner.core().free_agents_body(params, offset).await
-        };
-        json_of(read.await)
+            client.free_agents_body(params, offset).await
+        })
+        .await
     }
 
     #[napi(ts_return_type = "Promise<string>")]
@@ -172,11 +170,11 @@ impl Client {
         offset: u32,
         filter: Option<PlayerFilter>,
     ) -> Read<String> {
-        let read = async {
+        self.read(|client| async move {
             let params = players_params(season, scoring_period, filter)?;
-            self.inner.core().projections_body(params, offset).await
-        };
-        json_of(read.await)
+            client.projections_body(params, offset).await
+        })
+        .await
     }
 
     #[napi(ts_return_type = "Promise<string>")]
@@ -186,12 +184,12 @@ impl Client {
         player_id: i64,
         scoring_period: u16,
     ) -> Read<String> {
-        json_of(
-            self.inner
-                .core()
+        self.read(|client| async move {
+            client
                 .player_card_body(PlayerCardParams::new(season, player_id, scoring_period))
-                .await,
-        )
+                .await
+        })
+        .await
     }
 
     #[napi(ts_return_type = "Promise<string>")]
@@ -203,172 +201,157 @@ impl Client {
         scoring_period: u16,
         types: Option<Vec<String>>,
     ) -> Read<String> {
-        let read = async {
+        self.read(|client| async move {
             let params = transactions_params(season, start, end, types)?;
-            self.inner
-                .core()
-                .transactions_body(params, scoring_period)
-                .await
-        };
-        json_of(read.await)
+            client.transactions_body(params, scoring_period).await
+        })
+        .await
     }
 
     #[napi(ts_return_type = "Promise<string>")]
     pub async fn activity_body(&self, season: u16, limit: Option<u32>) -> Read<String> {
-        json_of(
-            self.inner
-                .core()
-                .activity_body(activity_params(season, limit))
-                .await,
+        self.read(
+            |client| async move { client.activity_body(activity_params(season, limit)).await },
         )
+        .await
     }
 
     #[napi(ts_return_type = "Promise<string>")]
     pub async fn message_board_body(&self, season: u16) -> Read<String> {
-        json_of(
-            self.inner
-                .core()
+        self.read(|client| async move {
+            client
                 .message_board_body(MessageBoardParams::new(season))
-                .await,
-        )
+                .await
+        })
+        .await
     }
 
     #[napi(ts_return_type = "Promise<string>")]
     pub async fn pro_teams_body(&self, season: u16) -> Read<String> {
-        json_of(
-            self.inner
-                .core()
-                .pro_teams_body(ProTeamsParams::new(season))
-                .await,
-        )
+        self.read(|client| async move { client.pro_teams_body(ProTeamsParams::new(season)).await })
+            .await
     }
 
     #[napi(ts_return_type = "Promise<string>")]
     pub async fn pro_schedule_body(&self, season: u16) -> Read<String> {
-        json_of(
-            self.inner
-                .core()
+        self.read(|client| async move {
+            client
                 .pro_schedule_body(ProScheduleParams::new(season))
-                .await,
-        )
+                .await
+        })
+        .await
     }
 
     #[napi(ts_return_type = "Promise<string>")]
     pub async fn nfl_scoreboard_body(&self, start: u32, end: u32) -> Read<String> {
-        let read = async {
+        self.read(|client| async move {
             let params = NflScoreboardParams::new(start, end)?;
-            self.inner.core().nfl_scoreboard_body(params).await
-        };
-        json_of(read.await)
+            client.nfl_scoreboard_body(params).await
+        })
+        .await
     }
 
     #[napi(ts_return_type = "Promise<string>")]
     pub async fn matchup_body(&self, season: u16, matchup_period: u16) -> Read<String> {
-        json_of(
-            self.inner
-                .core()
+        self.read(|client| async move {
+            client
                 .matchup_body(MatchupParams::new(season, matchup_period))
-                .await,
-        )
+                .await
+        })
+        .await
     }
 
     #[napi(ts_return_type = "Promise<string>")]
     pub async fn history_standings_body(&self) -> Read<String> {
-        json_of(self.inner.core().history_standings_body().await)
+        self.read(|client| async move { client.history_standings_body().await })
+            .await
     }
 
     #[napi(ts_return_type = "Promise<string>")]
     pub async fn current_scoreboard_body(&self, season: u16) -> Read<String> {
-        json_of(
-            self.inner
-                .core()
+        self.read(|client| async move {
+            client
                 .current_scoreboard_body(SeasonParams::new(season))
-                .await,
-        )
+                .await
+        })
+        .await
     }
 
     #[napi(ts_return_type = "Promise<string>")]
     pub async fn standings_body(&self, season: u16) -> Read<String> {
-        json_of(
-            self.inner
-                .core()
-                .standings_body(StandingsParams::new(season))
-                .await,
-        )
+        self.read(|client| async move { client.standings_body(StandingsParams::new(season)).await })
+            .await
     }
 
     #[napi(ts_return_type = "Promise<string>")]
     pub async fn live_scoring_body(&self, season: u16) -> Read<String> {
-        json_of(
-            self.inner
-                .core()
-                .live_scoring_body(SeasonParams::new(season))
-                .await,
-        )
+        self.read(|client| async move { client.live_scoring_body(SeasonParams::new(season)).await })
+            .await
     }
 
     #[napi(ts_return_type = "Promise<string>")]
     pub async fn pending_transactions_body(&self, season: u16) -> Read<String> {
-        json_of(
-            self.inner
-                .core()
+        self.read(|client| async move {
+            client
                 .pending_transactions_body(SeasonParams::new(season))
-                .await,
-        )
+                .await
+        })
+        .await
     }
 
     #[napi(ts_return_type = "Promise<string>")]
     pub async fn positional_ratings_body(&self, season: u16) -> Read<String> {
-        json_of(
-            self.inner
-                .core()
+        self.read(|client| async move {
+            client
                 .positional_ratings_body(SeasonParams::new(season))
-                .await,
-        )
+                .await
+        })
+        .await
     }
 
     #[napi(ts_return_type = "Promise<string>")]
     pub async fn top_performers_body(&self, season: u16) -> Read<String> {
-        json_of(
-            self.inner
-                .core()
-                .top_performers_body(SeasonParams::new(season))
-                .await,
+        self.read(
+            |client| async move { client.top_performers_body(SeasonParams::new(season)).await },
         )
+        .await
     }
 
     #[napi(ts_return_type = "Promise<string>")]
     pub async fn game_state_body(&self, season: u16) -> Read<String> {
-        json_of(
-            self.inner
-                .core()
-                .game_state_body(GameStateParams::new(season))
-                .await,
+        self.read(
+            |client| async move { client.game_state_body(GameStateParams::new(season)).await },
         )
+        .await
     }
 
     #[napi(ts_return_type = "Promise<string>")]
     pub async fn players_wl_body(&self, season: u16) -> Read<String> {
-        json_of(
-            self.inner
-                .core()
-                .players_wl_body(SeasonParams::new(season))
-                .await,
-        )
+        self.read(|client| async move { client.players_wl_body(SeasonParams::new(season)).await })
+            .await
     }
 
     #[napi(ts_return_type = "Promise<string>")]
     pub async fn communication_index_body(&self, season: u16) -> Read<String> {
-        json_of(
-            self.inner
-                .core()
+        self.read(|client| async move {
+            client
                 .communication_index_body(SeasonParams::new(season))
-                .await,
-        )
+                .await
+        })
+        .await
     }
 }
 
 impl Client {
+    /// The JSON text ESPN sent, unchanged, once the read has checked it.
+    async fn read<T, F, Fut>(&self, read: F) -> Read<String>
+    where
+        F: FnOnce(Core) -> Fut,
+        Fut: Future<Output = std::result::Result<T, espn_sdk_core::Error>>,
+    {
+        Read(self.inner.core().text(read).await)
+    }
+
     fn from_core(core: Core) -> Self {
         Self {
             inner: Shared(Arc::new(Mutex::new(core))),
@@ -383,14 +366,6 @@ impl Client {
         *core = change(core.clone()).map_err(input_err)?;
         Ok(())
     }
-}
-
-fn json_of<T: Serialize>(read: std::result::Result<T, espn_sdk_core::Error>) -> Read<String> {
-    Read(
-        read.and_then(|body| {
-            serde_json::to_string(&body).map_err(|_| espn_sdk_core::Error::Request)
-        }),
-    )
 }
 
 pub(crate) fn players_params(

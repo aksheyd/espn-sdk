@@ -58,9 +58,28 @@ async fn nfl_scoreboard_maps_scores_odds_and_utc() {
     let g = &board.games[0];
     assert_eq!(g.start.offset(), UtcOffset::UTC);
     let home = g.home.as_ref().unwrap();
-    assert!(home.score.is_finite());
+    assert!(home.score.unwrap().is_finite());
     match g.odds {
         NflOdds::Market { spread, .. } => assert!(spread.is_finite()),
         NflOdds::Absent => panic!("fixture has pickcenter odds"),
     }
+}
+
+#[tokio::test]
+async fn an_upcoming_game_has_no_score() {
+    let servers = Servers::start().await;
+    let mut body: serde_json::Value =
+        serde_json::from_str(&fixture("nfl_scoreboard.json")).unwrap();
+    for side in body["events"][0]["competitors"].as_array_mut().unwrap() {
+        side["score"] = "".into();
+    }
+    Mock::given(method("GET"))
+        .respond_with(json_ok(&body.to_string()))
+        .mount(&servers.site)
+        .await;
+    let params = NflScoreboardParams::new(20251130, 20251201).unwrap();
+    let board = servers.public().nfl_scoreboard(params).await.unwrap();
+    let game = &board.games[0];
+    assert_eq!(game.home.as_ref().unwrap().score, None);
+    assert_eq!(game.away.as_ref().unwrap().score, None);
 }

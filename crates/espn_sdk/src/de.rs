@@ -1,5 +1,6 @@
 //! Flexible ESPN JSON. Extra keys live in `extras`. Numbers may be i64, u64,
-//! f64, or a decimal string. A missing field is `None`, never a silent `0`.
+//! f64, or a decimal string. A missing or empty field is `None`, never a
+//! silent `0`.
 
 use std::collections::BTreeMap;
 use std::fmt::{self, Write as _};
@@ -77,6 +78,7 @@ where
     let v = Option::<Value>::deserialize(d)?;
     match v {
         None | Some(Value::Null) => Ok(None),
+        Some(Value::String(s)) if s.is_empty() => Ok(None),
         Some(other) => Ok(Some(value_i64(&other).map_err(de::Error::custom)?)),
     }
 }
@@ -112,6 +114,7 @@ where
     let v = Option::<Value>::deserialize(d)?;
     match v {
         None | Some(Value::Null) => Ok(None),
+        Some(Value::String(s)) if s.is_empty() => Ok(None),
         Some(other) => Ok(Some(value_f64(&other).map_err(de::Error::custom)?)),
     }
 }
