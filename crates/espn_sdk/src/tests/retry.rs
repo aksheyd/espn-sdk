@@ -137,3 +137,12 @@ fn a_proxy_password_is_not_shown() {
         .unwrap();
     assert!(!format!("{client:?}").contains("proxy-secret"));
 }
+
+#[tokio::test]
+async fn requests_name_this_version() {
+    let servers = Servers::start().await;
+    let _ = servers.public().game_body().await;
+    let sent = servers.fantasy.received_requests().await.unwrap();
+    let want = concat!("espn-sdk/", env!("CARGO_PKG_VERSION"));
+    assert_eq!(sent[0].headers["user-agent"], want);
+}

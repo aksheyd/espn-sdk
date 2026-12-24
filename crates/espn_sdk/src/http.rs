@@ -247,7 +247,11 @@ fn build_client(
     proxy: Option<Proxy>,
 ) -> Result<ReqwestClient, Error> {
     let builder = ReqwestClient::builder()
-        .user_agent(http_cfg::USER_AGENT)
+        .user_agent(format!(
+            "{}/{}",
+            http_cfg::USER_AGENT,
+            env!("CARGO_PKG_VERSION")
+        ))
         .timeout(request_timeout)
         .connect_timeout(connect_timeout)
         .redirect(reqwest::redirect::Policy::none())

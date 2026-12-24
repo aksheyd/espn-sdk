@@ -11,6 +11,7 @@ Fixed:
 
 - `player_card` for a player id ESPN does not have fails with `PLAYER_NOT_FOUND`, which is a `NotFoundError` in Python. Before, it was `DECODE`, which means ESPN changed something.
 - Node: a negative `limit` in a player filter is refused. Before, it was ignored.
+- Requests name the real SDK version in `User-Agent`. They said 0.2 until now.
 
 Changed:
 
