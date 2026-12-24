@@ -50,3 +50,4 @@ Cookies stay in memory. They are sent only to the fantasy origins, `lm-api-reads
 - On 2026-12-04, `espn_sdk` on crates.io, `espn-sdk` on PyPI, and `espn-sdk` on npm each held a 0.0.1 placeholder owned by `aksheyd`. Releases go out as `espn_sdk`, `espn-sdk`, and `espn-sdk`.
 - cwendt94/espn-api covers fantasy football and basketball. Its own page says hockey, baseball, and WNBA are in development. This SDK stays on fantasy football reads unless that scope changes.
 - On 2026-12-24, maturin 1.17.0 filled the release runner's disk. It packs the sdist output folder into the sdist when that folder is inside the crate. The sdist now goes to `target/sdist`, and the release pins maturin.
+- On 2026-12-24, `seasons/{season}/segments/0/leaguedefaults/3` returned default scoring and `kona_player_info` with no league and no cookies. `data/stats.yaml` was checked against 45,365 weekly stat lines from it. `tests/stats.rs` keeps 27 of those lines.

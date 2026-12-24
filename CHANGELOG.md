@@ -1,5 +1,16 @@
 # Changelog
 
+## Unreleased
+
+Fixed:
+
+- Stat names. In 0.2.1 and earlier, most kicking and defense stats, and some passing, rushing, and receiving ones, had the wrong name. Sacks were called a missed field goal. This changes `stat` in the scoring items of `client.models().league()`, and `Stat` in Rust. Stat ids and the `*_body` reads were always right.
+- Every stat id ESPN uses, 0 to 234, now has a name.
+
+Changed:
+
+- Rust: `Stat` variants that named a stat wrongly are renamed or moved to the right ESPN id. `Stat::DefSack` is now id 99. A variant that no longer exists is a compile error, but check any `Stat` you use: some kept their name and now return the right number.
+
 ## 0.2.1
 
 0.2.0 was tagged but never published, because its release build failed. 0.2.1 is the first release with these changes.
