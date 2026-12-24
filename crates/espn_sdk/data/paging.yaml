@@ -9,7 +9,7 @@ max_nfl_window_days: 366
 activity_default_limit: 25
 activity_limit_per_message_set: 25
 players_wl_scoring_period: 0
-player_card_top_periods: 16
+player_card_top_periods: 18
 stat_source_actual: 0
 stat_source_projected: 1
 stat_split_weekly: 1

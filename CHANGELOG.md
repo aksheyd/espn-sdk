@@ -1,6 +1,8 @@
 # Changelog
 
-## Unreleased
+## 0.3.0
+
+Python and Node code written for 0.2 keeps working, but stat names in the models change because the old ones were wrong. Rust code may need a small change; see Changed.
 
 Added:
 
@@ -13,6 +15,7 @@ Added:
 
 Fixed:
 
+- `player_card` left out a week for a player with 17 games in a season. It now asks ESPN for 18 weeks instead of 16.
 - `nfl_scoreboard` silently stopped at 100 games on a long date window, or failed with HTTP 504. The mapped read now splits a window over 7 days and joins the parts, up to 366 days. A part that ESPN fails with a 5xx is read again as two halves. `nfl_scoreboard_body` is still one request, so keep its window to about a week.
 - One unreadable betting line no longer removes the game, and one broken draft pick no longer fails `draft` and `league`.
 - A player `name` with an accent, such as `Piñeiro`, matched nobody.
@@ -31,6 +34,8 @@ Changed:
 
 - `target` in an activity message is null when `action` is null. ESPN reuses those fields for things that are not players.
 - Rust: `PlayersParams`, `FreeAgentsParams`, and `ProjectionsParams` hold a filter, so they are `Clone` but no longer `Copy`.
+- `nfl_scoreboard` refuses a window over 366 days with `INVALID_DATE_WINDOW`.
+- Rust: `NflCompetitor.score` is `Option<f64>`.
 - Rust: `Stat` variants that named a stat wrongly are renamed or moved to the right ESPN id. `Stat::DefSack` is now id 99. A variant that no longer exists is a compile error, but check any `Stat` you use: some kept their name and now return the right number.
 
 ## 0.2.1
