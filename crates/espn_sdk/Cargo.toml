@@ -1,6 +1,6 @@
 [package]
 name = "espn_sdk"
-version = "0.3.0"
+version = "0.3.1"
 edition = "2021"
 license = "MIT"
 description = "Unofficial ESPN Fantasy Football SDK: typed reads of ESPN's fantasy football web APIs. Not affiliated with ESPN."
@@ -24,7 +24,7 @@ include = [
 [dependencies]
 reqwest = { version = "0.13", default-features = false, features = ["gzip", "json", "query", "rustls"] }
 serde = { version = "1", features = ["derive"] }
-serde_json = { version = "1", features = ["float_roundtrip"] }
+serde_json = { version = "1.0.157", features = ["float_roundtrip"] }
 serde_path_to_error = "0.1"
 smallvec = { version = "1", features = ["const_generics", "serde", "union"] }
 smol_str = { version = "0.3", features = ["serde"] }

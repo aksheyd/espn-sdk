@@ -35,7 +35,7 @@ pub(crate) fn py_err(err: Error) -> PyErr {
         Error::Unauthorized { .. } => AuthError::new_err(message),
         Error::LeagueNotVisible => LeagueNotVisibleError::new_err(message),
         Error::Forbidden => ForbiddenError::new_err(message),
-        Error::NotFound => NotFoundError::new_err(message),
+        Error::NotFound | Error::PlayerNotFound => NotFoundError::new_err(message),
         Error::RateLimited { .. } => RateLimitError::new_err(message),
         Error::Timeout | Error::Connect | Error::Request => NetworkError::new_err(message),
         Error::Decode(_) => DecodeError::new_err(message),

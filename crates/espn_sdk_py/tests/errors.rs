@@ -36,10 +36,10 @@ fn every_player_sort_is_typed_and_documented() {
         .map(|rest| rest.split(' ').next().unwrap())
         .collect();
     assert_eq!(sorts.len(), 6);
-    let stub = read("espn_sdk_py/espn_sdk.pyi");
+    let stub = read("espn_sdk_py/python/espn_sdk/types.py");
     let quoted: Vec<String> = sorts.iter().map(|s| format!("\"{s}\"")).collect();
     let literal = format!("PlayerSort = Literal[{}]\n", quoted.join(", "));
-    assert!(stub.contains(&literal), "espn_sdk.pyi: {literal}");
+    assert!(stub.contains(&literal), "types.py: {literal}");
     let node = read("espn_sdk_node/index.d.ts");
     let variants: Vec<String> = sorts.iter().map(|s| format!("\n  | '{s}'")).collect();
     let union = format!("export type PlayerSort ={}\n", variants.concat());
@@ -55,13 +55,15 @@ fn every_player_sort_is_typed_and_documented() {
 #[test]
 fn every_python_exception_is_registered_and_in_the_stub() {
     let src = read("espn_sdk_py/src/errors.rs");
-    let stub = read("espn_sdk_py/espn_sdk.pyi");
+    let stub = read("espn_sdk_py/python/espn_sdk/_native.pyi");
+    let init = read("espn_sdk_py/python/espn_sdk/__init__.py");
     let mut count = 0;
     for line in src.lines().filter(|l| l.starts_with("create_exception!")) {
         let mut names = line.split([',', ')']).map(str::trim).skip(1);
         let (name, base) = (names.next().unwrap(), names.next().unwrap());
         let base = base.strip_prefix("Py").unwrap_or(base);
         assert!(src.contains(&format!("\"{name}\"")), "{name} not added");
+        assert_eq!(init.matches(&format!(" {name},")).count(), 1, "{name}");
         assert!(stub.contains(&format!("class {name}({base}):")), "{name}");
         count += 1;
     }

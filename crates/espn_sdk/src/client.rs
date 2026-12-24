@@ -186,7 +186,8 @@ impl Client {
     /// ```no_run
     /// # async fn run(client: espn_sdk::Client) -> Result<(), espn_sdk::Error> {
     /// let params = espn_sdk::LeagueParams::new(2025);
-    /// let json: String = client.text(|c| async move { c.league_body(params).await }).await?;
+    /// let json: String = client.text(|c| async move {
+    /// c.league_body(params).await }).await?;
     /// # Ok(())
     /// # }
     /// ```
@@ -205,10 +206,12 @@ impl Client {
             .ok_or_else(|| Error::decode("response is not JSON"))
     }
 
+    /// Whether cookies are stored.
     pub fn has_cookies(&self) -> bool {
         self.cookies.is_some()
     }
 
+    /// The league this client reads, if it has one.
     pub fn league_id(&self) -> Option<u32> {
         self.league_id
     }
@@ -229,16 +232,19 @@ impl Client {
             .map_err(|_| Error::Request)?
     }
 
+    /// Teams, owners, records, and current rosters.
     pub async fn teams(&self, params: TeamsParams) -> Result<Vec<Team>, Error> {
         let raw = one_body(self.teams_body(params).await?)?;
         map_blocking(move || wire::team::teams_from_payload(raw)).await
     }
 
+    /// Every team's roster in one week.
     pub async fn roster_for_week(&self, params: RosterParams) -> Result<Vec<TeamRoster>, Error> {
         let raw = one_body(self.roster_body(params).await?)?;
         map_blocking(move || wire::team::rosters_from_payload(raw)).await
     }
 
+    /// Matchups and scores in one week.
     pub async fn scoreboard(
         &self,
         params: ScoreboardParams,
@@ -248,6 +254,7 @@ impl Client {
             .await
     }
 
+    /// Matchups in one week, with each player's points and projection.
     pub async fn boxscores(&self, params: BoxscoreParams) -> Result<Vec<Boxscore>, Error> {
         let raw = one_body(self.boxscore_body(params).await?)?;
         map_blocking(move || {
@@ -256,6 +263,7 @@ impl Client {
         .await
     }
 
+    /// Draft picks, with the player for each.
     pub async fn draft(&self, params: DraftParams) -> Result<Draft, Error> {
         let raw = one_body(self.draft_body(params).await?)?;
         let mut draft = map_blocking(move || wire::draft::draft_from_payload(&raw)).await?;
@@ -270,20 +278,25 @@ impl Client {
         Ok(draft)
     }
 
+    /// Players on no team, or those the filter picks. Needs a league.
     pub async fn free_agents(&self, params: FreeAgentsParams) -> Result<Vec<Player>, Error> {
         self.require_league()?;
         self.kona_pages(&params, available_filter()).await
     }
 
+    /// Every player ESPN lists, or those the filter picks. Reads as many
+    /// pages as it takes.
     pub async fn players(&self, params: PlayersParams) -> Result<Vec<Player>, Error> {
         self.kona_pages(&params, everyone_filter()).await
     }
 
+    /// NFL teams and their bye weeks. Needs no league.
     pub async fn pro_teams(&self, params: ProTeamsParams) -> Result<Vec<ProTeam>, Error> {
         let raw = self.pro_teams_body(params).await?;
         map_blocking(move || wire::pro::pro_teams_from_payload(raw)).await
     }
 
+    /// NFL teams and games for a season. Needs no league.
     pub async fn pro_schedule(&self, params: ProScheduleParams) -> Result<ProSchedule, Error> {
         let raw = self.pro_schedule_body(params).await?;
         map_blocking(move || wire::pro::pro_schedule_from_payload(raw, params.season)).await
@@ -312,11 +325,13 @@ impl Client {
         Ok(run_bounded(reads).await?.into_iter().flatten().collect())
     }
 
+    /// One player with stats for every week of the season.
     pub async fn player_card(&self, params: PlayerCardParams) -> Result<PlayerCard, Error> {
         let raw = one_body(self.player_card_body(params).await?)?;
         map_blocking(move || wire::player::player_card_from_payload(raw)).await
     }
 
+    /// The league's recent activity feed, newest first.
     pub async fn recent_activity(
         &self,
         params: ActivityParams,
@@ -325,6 +340,7 @@ impl Client {
         map_blocking(move || wire::activity::activity_from_body(raw)).await
     }
 
+    /// The league's message board.
     pub async fn message_board(
         &self,
         params: MessageBoardParams,

@@ -25,7 +25,7 @@ pub struct PlayerFilter {
     pub name: Option<String>,
     #[napi(ts_type = "PlayerSort")]
     pub sort: Option<String>,
-    pub limit: Option<u32>,
+    pub limit: Option<i64>,
 }
 
 #[derive(Clone)]
@@ -47,16 +47,19 @@ pub struct Client {
 
 #[napi]
 impl Client {
+    /// A client for one league.
     #[napi(factory)]
     pub fn new(league_id: u32) -> Result<Self, Code> {
         Core::new(league_id).map(Self::from_core).map_err(input_err)
     }
 
+    /// A client with no league, for NFL data, player stats, and projections.
     #[napi(factory)]
     pub fn public_client() -> Result<Self, Code> {
         Core::public().map(Self::from_core).map_err(input_err)
     }
 
+    /// The name of every ESPN stat id.
     #[napi(ts_return_type = "{ [id: string]: string }")]
     pub fn stat_names() -> HashMap<String, String> {
         espn_sdk_core::stat_names()
@@ -65,21 +68,28 @@ impl Client {
             .collect()
     }
 
+    /// Sign in to a private league with the `espn_s2` and `SWID` cookies
+    /// from a browser. They stay in memory.
     #[napi]
     pub fn with_cookies(&self, espn_s2: String, swid: String) -> Result<(), Code> {
         self.update(|core| core.with_cookies(&espn_s2, &swid))
     }
 
+    /// Send every request through an `http` or `https` proxy.
     #[napi]
     pub fn with_proxy(&self, url: String) -> Result<(), Code> {
         self.update(|core| core.with_proxy(&url))
     }
 
+    /// How many times a request is retried after a brief failure. The
+    /// default is 2, and 0 turns retries off.
     #[napi]
     pub fn with_max_retries(&self, max_retries: u32) -> Result<(), Code> {
         self.update(|core| Ok(core.with_max_retries(max_retries)))
     }
 
+    /// Which default scoring a client with no league uses, `ppr` (the
+    /// default) or `standard`.
     #[napi]
     pub fn with_scoring(
         &self,
@@ -88,23 +98,27 @@ impl Client {
         self.update(|core| core.with_scoring_name(&scoring))
     }
 
+    /// Small typed results instead of ESPN's own JSON.
     #[napi]
     pub fn models(&self) -> Models {
         Models::new(self.inner.clone())
     }
 
+    /// League settings, status, and draft.
     #[napi(ts_return_type = "Promise<string>")]
     pub async fn league_body(&self, season: u16) -> Read<String> {
         self.read(|client| async move { client.league_body(LeagueParams::new(season)).await })
             .await
     }
 
+    /// Teams, owners, records, and current rosters.
     #[napi(ts_return_type = "Promise<string>")]
     pub async fn teams_body(&self, season: u16) -> Read<String> {
         self.read(|client| async move { client.teams_body(TeamsParams::new(season)).await })
             .await
     }
 
+    /// Every team's roster in one week.
     #[napi(ts_return_type = "Promise<string>")]
     pub async fn roster_body(&self, season: u16, scoring_period: u16) -> Read<String> {
         self.read(|client| async move {
@@ -115,6 +129,7 @@ impl Client {
         .await
     }
 
+    /// Matchups and scores in one week.
     #[napi(ts_return_type = "Promise<string>")]
     pub async fn scoreboard_body(&self, season: u16, scoring_period: u16) -> Read<String> {
         self.read(|client| async move {
@@ -125,6 +140,7 @@ impl Client {
         .await
     }
 
+    /// Matchups in one week, with each player's points.
     #[napi(ts_return_type = "Promise<string>")]
     pub async fn boxscore_body(&self, season: u16, scoring_period: u16) -> Read<String> {
         self.read(|client| async move {
@@ -135,12 +151,15 @@ impl Client {
         .await
     }
 
+    /// Draft picks and draft settings.
     #[napi(ts_return_type = "Promise<string>")]
     pub async fn draft_body(&self, season: u16) -> Read<String> {
         self.read(|client| async move { client.draft_body(DraftParams::new(season)).await })
             .await
     }
 
+    /// One page of players, starting at `offset`. The page is 500 players
+    /// unless the filter sets a limit.
     #[napi(ts_return_type = "Promise<string>")]
     pub async fn players_body(
         &self,
@@ -156,6 +175,7 @@ impl Client {
         .await
     }
 
+    /// One page of players on no team, starting at `offset`.
     #[napi(ts_return_type = "Promise<string>")]
     pub async fn free_agents_body(
         &self,
@@ -171,6 +191,7 @@ impl Client {
         .await
     }
 
+    /// One page of players with their projections, starting at `offset`.
     #[napi(ts_return_type = "Promise<string>")]
     pub async fn projections_body(
         &self,
@@ -186,6 +207,7 @@ impl Client {
         .await
     }
 
+    /// One player with stats for every week of the season.
     #[napi(ts_return_type = "Promise<string>")]
     pub async fn player_card_body(
         &self,
@@ -201,6 +223,8 @@ impl Client {
         .await
     }
 
+    /// Adds, drops, waivers, and trades in one week. The week must be
+    /// inside `start` to `end`.
     #[napi(ts_return_type = "Promise<string>")]
     pub async fn transactions_body(
         &self,
@@ -217,6 +241,7 @@ impl Client {
         .await
     }
 
+    /// The league's recent activity feed, newest first.
     #[napi(ts_return_type = "Promise<string>")]
     pub async fn activity_body(&self, season: u16, limit: Option<u32>) -> Read<String> {
         self.read(
@@ -225,6 +250,7 @@ impl Client {
         .await
     }
 
+    /// The league's message board.
     #[napi(ts_return_type = "Promise<string>")]
     pub async fn message_board_body(&self, season: u16) -> Read<String> {
         self.read(|client| async move {
@@ -235,12 +261,14 @@ impl Client {
         .await
     }
 
+    /// NFL teams, with bye weeks and games.
     #[napi(ts_return_type = "Promise<string>")]
     pub async fn pro_teams_body(&self, season: u16) -> Read<String> {
         self.read(|client| async move { client.pro_teams_body(ProTeamsParams::new(season)).await })
             .await
     }
 
+    /// The NFL season schedule. The same body as the pro teams read.
     #[napi(ts_return_type = "Promise<string>")]
     pub async fn pro_schedule_body(&self, season: u16) -> Read<String> {
         self.read(|client| async move {
@@ -251,6 +279,8 @@ impl Client {
         .await
     }
 
+    /// NFL games in an inclusive YYYYMMDD window. ESPN often fails on a
+    /// window longer than about a week.
     #[napi(ts_return_type = "Promise<string>")]
     pub async fn nfl_scoreboard_body(&self, start: u32, end: u32) -> Read<String> {
         self.read(|client| async move {
@@ -260,6 +290,7 @@ impl Client {
         .await
     }
 
+    /// Matchups in one matchup period, with rosters.
     #[napi(ts_return_type = "Promise<string>")]
     pub async fn matchup_body(&self, season: u16, matchup_period: u16) -> Read<String> {
         self.read(|client| async move {
@@ -270,12 +301,14 @@ impl Client {
         .await
     }
 
+    /// Final standings for every past season of the league.
     #[napi(ts_return_type = "Promise<string>")]
     pub async fn history_standings_body(&self) -> Read<String> {
         self.read(|client| async move { client.history_standings_body().await })
             .await
     }
 
+    /// The current matchups, with live scores, projections, and win chances.
     #[napi(ts_return_type = "Promise<string>")]
     pub async fn current_scoreboard_body(&self, season: u16) -> Read<String> {
         self.read(|client| async move {
@@ -286,18 +319,21 @@ impl Client {
         .await
     }
 
+    /// Standings, with playoff odds.
     #[napi(ts_return_type = "Promise<string>")]
     pub async fn standings_body(&self, season: u16) -> Read<String> {
         self.read(|client| async move { client.standings_body(StandingsParams::new(season)).await })
             .await
     }
 
+    /// ESPN's live scoring view of the league.
     #[napi(ts_return_type = "Promise<string>")]
     pub async fn live_scoring_body(&self, season: u16) -> Read<String> {
         self.read(|client| async move { client.live_scoring_body(SeasonParams::new(season)).await })
             .await
     }
 
+    /// Waiver claims and trades that are not processed yet.
     #[napi(ts_return_type = "Promise<string>")]
     pub async fn pending_transactions_body(&self, season: u16) -> Read<String> {
         self.read(|client| async move {
@@ -308,6 +344,7 @@ impl Client {
         .await
     }
 
+    /// How many points each NFL team gives up to each position.
     #[napi(ts_return_type = "Promise<string>")]
     pub async fn positional_ratings_body(&self, season: u16) -> Read<String> {
         self.read(|client| async move {
@@ -318,6 +355,7 @@ impl Client {
         .await
     }
 
+    /// ESPN's top performers view for the current matchup.
     #[napi(ts_return_type = "Promise<string>")]
     pub async fn top_performers_body(&self, season: u16) -> Read<String> {
         self.read(
@@ -326,12 +364,14 @@ impl Client {
         .await
     }
 
+    /// ESPN's fantasy football game: the season and week it is in now. Needs no league.
     #[napi(ts_return_type = "Promise<string>")]
     pub async fn game_body(&self) -> Read<String> {
         self.read(|client| async move { client.game_body().await })
             .await
     }
 
+    /// ESPN's game settings for a season. Needs no league.
     #[napi(ts_return_type = "Promise<string>")]
     pub async fn game_state_body(&self, season: u16) -> Read<String> {
         self.read(
@@ -340,12 +380,15 @@ impl Client {
         .await
     }
 
+    /// Every active player's name, team, and position, in one short list.
+    /// Needs no league.
     #[napi(ts_return_type = "Promise<string>")]
     pub async fn players_wl_body(&self, season: u16) -> Read<String> {
         self.read(|client| async move { client.players_wl_body(SeasonParams::new(season)).await })
             .await
     }
 
+    /// The first page of the message board, notes, and polls.
     #[napi(ts_return_type = "Promise<string>")]
     pub async fn communication_index_body(&self, season: u16) -> Read<String> {
         self.read(|client| async move {
@@ -403,6 +446,7 @@ pub(crate) fn players_params(
         filter = filter.sort_name(&sort)?;
     }
     if let Some(limit) = wanted.limit {
+        let limit = u32::try_from(limit).unwrap_or(0);
         filter = filter.limit(limit);
     }
     Ok(params.filter(filter))

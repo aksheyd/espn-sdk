@@ -4,7 +4,7 @@ build-backend = "maturin"
 
 [project]
 name = "espn-sdk"
-version = "0.3.0"
+version = "0.3.1"
 description = "Unofficial ESPN Fantasy Football SDK: typed reads of ESPN's fantasy football web APIs. Not affiliated with ESPN."
 readme = "README.md"
 requires-python = ">=3.9"
@@ -23,4 +23,5 @@ Repository = "https://github.com/aksheyd/espn-sdk"
 Documentation = "https://github.com/aksheyd/espn-sdk/blob/main/docs/python.md"
 
 [tool.maturin]
-module-name = "espn_sdk"
+module-name = "espn_sdk._native"
+python-source = "python"

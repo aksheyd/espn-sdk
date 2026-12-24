@@ -13,7 +13,7 @@ import sys
 
 ROOT = pathlib.Path(__file__).parent.parent
 MODELS = ROOT / "crates/espn_sdk/src/models"
-PYTHON = ROOT / "crates/espn_sdk_py/espn_sdk.pyi"
+PYTHON = ROOT / "crates/espn_sdk_py/python/espn_sdk/types.py"
 NODE = ROOT / "crates/espn_sdk_node/types.d.ts"
 RENAMED = {"Record": "TeamRecord"}
 INTEGERS = {"u16", "u32", "i32", "i64"}
@@ -91,6 +91,8 @@ def python_block(models):
         lines.append(f"class {RENAMED.get(name, name)}(TypedDict):")
         lines += [f"    {field}: {convert(rust, shown, models, 'python')}" for field, rust, shown in members]
         lines.append("")
+    names = sorted(["PlayerSort", *(RENAMED.get(name, name) for name in models)])
+    lines += ["__all__ = [", *(f'    "{name}",' for name in names), "]", ""]
     return lines
 
 

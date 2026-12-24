@@ -38,6 +38,7 @@ fn topic_page() -> Value {
 }
 
 impl Client {
+    /// Matchups in one matchup period, with rosters.
     pub async fn matchup_body(
         &self,
         params: MatchupParams,
@@ -50,6 +51,7 @@ impl Client {
             .await
     }
 
+    /// The current matchups, with live scores, projections, and win chances.
     pub async fn current_scoreboard_body(
         &self,
         params: SeasonParams,
@@ -59,6 +61,7 @@ impl Client {
             .await
     }
 
+    /// Standings, with playoff odds.
     pub async fn standings_body(
         &self,
         params: StandingsParams,
@@ -67,6 +70,7 @@ impl Client {
             .await
     }
 
+    /// ESPN's live scoring view of the league.
     pub async fn live_scoring_body(
         &self,
         params: SeasonParams,
@@ -75,6 +79,7 @@ impl Client {
             .await
     }
 
+    /// Waiver claims and trades that are not processed yet.
     pub async fn pending_transactions_body(
         &self,
         params: SeasonParams,
@@ -83,6 +88,7 @@ impl Client {
             .await
     }
 
+    /// How many points each NFL team gives up to each position.
     pub async fn positional_ratings_body(
         &self,
         params: SeasonParams,
@@ -91,6 +97,7 @@ impl Client {
             .await
     }
 
+    /// ESPN's top performers view for the current matchup.
     pub async fn top_performers_body(
         &self,
         params: SeasonParams,
@@ -105,6 +112,7 @@ impl Client {
         .await
     }
 
+    /// Final standings for every past season of the league.
     pub async fn history_standings_body(&self) -> Result<Vec<payload::League>, Error> {
         let league_id = self.require_league()?;
         let mut url = self
@@ -140,6 +148,7 @@ impl Client {
         ))
     }
 
+    /// ESPN's game settings for a season. Needs no league.
     pub async fn game_state_body(
         &self,
         params: GameStateParams,
@@ -152,6 +161,8 @@ impl Client {
         self.decoded(url, None, "game state").await
     }
 
+    /// Every active player's name, team, and position, in one short list.
+    /// Needs no league.
     pub async fn players_wl_body(&self, params: SeasonParams) -> Result<payload::PlayersWl, Error> {
         let mut url = self
             .http
@@ -169,6 +180,7 @@ impl Client {
         self.decoded(url, Some(headers), "players_wl").await
     }
 
+    /// The first page of the message board, notes, and polls.
     pub async fn communication_index_body(
         &self,
         params: SeasonParams,
@@ -190,6 +202,7 @@ impl Client {
         self.typed_history(fetched).await
     }
 
+    /// Teams in playoff seed order.
     pub async fn standings(&self, params: StandingsParams) -> Result<Vec<Team>, Error> {
         let raw = one_body(self.standings_body(params).await?)?;
         let mut teams = map_blocking(move || wire::team::teams_from_payload(raw)).await?;

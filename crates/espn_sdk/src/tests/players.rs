@@ -395,3 +395,21 @@ async fn a_client_with_no_league_reads_players_under_default_scoring() {
         Err(Error::InvalidScoring)
     ));
 }
+
+#[tokio::test]
+async fn a_card_for_an_unknown_player_is_not_a_decode_error() {
+    let servers = Servers::start().await;
+    for (body, code) in [(r#"{"players": []}"#, "PLAYER_NOT_FOUND"), ("{}", "DECODE")] {
+        servers.fantasy.reset().await;
+        Mock::given(method("GET"))
+            .respond_with(json_ok(body))
+            .mount(&servers.fantasy)
+            .await;
+        let err = servers
+            .public()
+            .player_card(PlayerCardParams::new(2025, 1, 1))
+            .await
+            .unwrap_err();
+        assert_eq!(err.code(), code);
+    }
+}

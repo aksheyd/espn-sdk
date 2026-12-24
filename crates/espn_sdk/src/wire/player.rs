@@ -78,10 +78,10 @@ pub(crate) fn kona_players_from_payload(raw: payload::KonaBody) -> Result<Vec<Pl
 pub(crate) fn player_card_from_payload(raw: payload::KonaBody) -> Result<PlayerCard, Error> {
     let first = raw
         .players
-        .unwrap_or_default()
+        .ok_or_else(|| Error::decode("kona_playercard missing players"))?
         .into_iter()
         .next()
-        .ok_or_else(|| Error::decode("kona_playercard has no players"))?;
+        .ok_or(Error::PlayerNotFound)?;
     let applied_stat_total = first.applied_stat_total;
     let player = kona_entry_from(first)?;
     Ok(PlayerCard {

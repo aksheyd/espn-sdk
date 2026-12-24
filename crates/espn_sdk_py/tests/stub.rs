@@ -2,7 +2,7 @@
 fn stub_lists_every_python_method() {
     let dir = env!("CARGO_MANIFEST_DIR");
     let src = std::fs::read_to_string(format!("{dir}/src/lib.rs")).unwrap();
-    let stub = std::fs::read_to_string(format!("{dir}/espn_sdk.pyi")).unwrap();
+    let stub = std::fs::read_to_string(format!("{dir}/python/espn_sdk/_native.pyi")).unwrap();
     let models = std::fs::read_to_string(format!("{dir}/src/models.rs")).unwrap();
     let names: Vec<&str> = [src.as_str(), models.as_str()]
         .into_iter()
@@ -20,11 +20,11 @@ fn stub_lists_every_python_method() {
         .iter()
         .filter(|n| !stub.contains(&format!("def {n}(")))
         .collect();
-    assert!(missing.is_empty(), "missing from espn_sdk.pyi: {missing:?}");
+    assert!(missing.is_empty(), "missing from _native.pyi: {missing:?}");
     let stub_defs = stub.matches("def ").count();
     assert_eq!(
         stub_defs,
         names.len(),
-        "espn_sdk.pyi lists a method the module lacks"
+        "_native.pyi lists a method the module lacks"
     );
 }

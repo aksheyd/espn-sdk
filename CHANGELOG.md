@@ -1,5 +1,22 @@
 # Changelog
 
+## 0.3.1
+
+Added:
+
+- Python: the result types, such as `League` and `Player`, can be imported from `espn_sdk` when a program runs. Before, only a type checker could see them.
+- Every method has a short description, shown by `help()` in Python and by editors in all three languages.
+
+Fixed:
+
+- `player_card` for a player id ESPN does not have fails with `PLAYER_NOT_FOUND`, which is a `NotFoundError` in Python. Before, it was `DECODE`, which means ESPN changed something.
+- Node: a negative `limit` in a player filter is refused. Before, it was ignored.
+- Requests name the real SDK version in `User-Agent`. They said 0.2 until now.
+
+Changed:
+
+- `serde_json` is at least 1.0.157, which fixes [RUSTSEC-2026-0650](https://rustsec.org/advisories/RUSTSEC-2026-0650): a deeply nested response could crash the program. Every other locked dependency is updated too.
+
 ## 0.3.0
 
 Python and Node code written for 0.2 keeps working, but stat names in the models change because the old ones were wrong. Rust code may need a small change; see Changed.

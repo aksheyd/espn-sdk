@@ -78,6 +78,7 @@ assert.ok(await c.models().players(2025, 1, { limit: 2 }));
 assert.ok(await c.models().freeAgents(2025, 1, { limit: 2 }));
 assert.ok(await c.models().projections(2025, 1, { limit: 2 }));
 await rejects(c.playersBody(2025, 1, 0, { positions: ["NOPE"] }), "INVALID_PLAYER_FILTER");
+await rejects(c.models().players(2025, 1, { limit: -1 }), "INVALID_PLAYER_FILTER");
 await rejects(c.models().players(2025, 1, { sort: "NOPE" }), "INVALID_PLAYER_FILTER");
 await rejects(c.transactionsBody(2025, 1, 1, 1, ["NOPE"]), "INVALID_TRANSACTION_TYPE");
 await rejects(c.models().transactions(2025, 1, 1, ["NOPE"]), "INVALID_TRANSACTION_TYPE");
