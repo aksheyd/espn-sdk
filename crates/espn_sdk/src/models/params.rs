@@ -1,3 +1,4 @@
+use serde::Serialize;
 use time::{Date, Month};
 
 use crate::error::Error;
@@ -23,8 +24,9 @@ impl Season {
 }
 
 /// Season and scoring period. Used as [`RosterParams`], [`ScoreboardParams`],
-/// and the other week aliases.
-#[derive(Clone, Copy, Debug, Eq, PartialEq)]
+/// and the other week aliases, and returned by
+/// [`Client::current_week`](crate::Client::current_week).
+#[derive(Clone, Copy, Debug, Eq, PartialEq, Serialize)]
 pub struct SeasonWeek {
     pub season: u16,
     pub scoring_period: u16,

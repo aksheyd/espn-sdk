@@ -56,6 +56,13 @@ for player in await models.free_agents(2025, 13):
 
 `espn_sdk.pyi` types each result as a `TypedDict`, such as `League` or `Team`. Those names exist for type checkers only, so import them under `typing.TYPE_CHECKING`.
 
+`stats` is keyed by ESPN stat id, here and in the raw body. `Client.stat_names()` turns ids into names:
+
+```python
+names = espn_sdk.Client.stat_names()
+named = {names.get(id, id): value for id, value in line["stats"].items()}
+```
+
 ## Reads
 
 ```python
@@ -86,11 +93,21 @@ async def main(league_id, espn_s2, swid):
 
     public = espn_sdk.Client.public()
     games = json.loads(await public.nfl_scoreboard_body(20251130, 20251201))
+    game = json.loads(await public.game_body())
     state = json.loads(await public.game_state_body(2025))
     active = json.loads(await public.players_wl_body(2025))
 ```
 
 `espn_sdk.pyi` lists every method with its arguments. [coverage.md](coverage.md) maps each method to the ESPN view behind it.
+
+## The current week
+
+`current_week` returns the season and week ESPN is in now. It needs no league:
+
+```python
+now = await c.models().current_week()
+games = await c.models().scoreboard(now["season"], now["scoring_period"])
+```
 
 ## Choosing players
 

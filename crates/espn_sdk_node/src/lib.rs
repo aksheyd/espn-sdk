@@ -1,6 +1,7 @@
 mod errors;
 mod models;
 
+use std::collections::HashMap;
 use std::future::Future;
 use std::sync::{Arc, Mutex, PoisonError};
 
@@ -54,6 +55,14 @@ impl Client {
     #[napi(factory)]
     pub fn public_client() -> Result<Self, Code> {
         Core::public().map(Self::from_core).map_err(input_err)
+    }
+
+    #[napi(ts_return_type = "{ [id: string]: string }")]
+    pub fn stat_names() -> HashMap<String, String> {
+        espn_sdk_core::stat_names()
+            .into_iter()
+            .map(|(id, name)| (id.to_string(), name.into_owned()))
+            .collect()
     }
 
     #[napi]
@@ -315,6 +324,12 @@ impl Client {
             |client| async move { client.top_performers_body(SeasonParams::new(season)).await },
         )
         .await
+    }
+
+    #[napi(ts_return_type = "Promise<string>")]
+    pub async fn game_body(&self) -> Read<String> {
+        self.read(|client| async move { client.game_body().await })
+            .await
     }
 
     #[napi(ts_return_type = "Promise<string>")]

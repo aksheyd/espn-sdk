@@ -17,6 +17,11 @@ pub struct Models {
 
 #[napi]
 impl Models {
+    #[napi(ts_return_type = "Promise<SeasonWeek>")]
+    pub async fn current_week(&self) -> Read<Value> {
+        model_of(self.client.core().current_week().await)
+    }
+
     #[napi(ts_return_type = "Promise<League>")]
     pub async fn league(&self, season: u16) -> Read<Value> {
         model_of(self.client.core().league(LeagueParams::new(season)).await)

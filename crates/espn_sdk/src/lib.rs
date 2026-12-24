@@ -54,7 +54,7 @@ pub use models::{
 pub use nfl_team::NflTeam;
 pub use position::{LineupSlot, Position};
 pub use raw::{HistoryBody, LeagueBody};
-pub use stats::{receptions, Stat};
+pub use stats::{receptions, stat_names, Stat};
 
 #[cfg(test)]
 mod tests;

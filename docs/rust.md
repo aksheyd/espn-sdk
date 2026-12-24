@@ -118,8 +118,11 @@ use espn_sdk::{GameStateParams, NflScoreboardParams, ProScheduleParams};
 
 let games = client.nfl_scoreboard(NflScoreboardParams::new(20251130, 20251201)?).await?;
 let schedule = client.pro_schedule(ProScheduleParams::new(2025)).await?;
+let now = client.current_week().await?;
 let state = client.game_state_body(GameStateParams::new(2025)).await?;
 ```
+
+`current_week` returns the season and week ESPN is in now, ready to pass to a week read: `client.scoreboard(client.current_week().await?)`.
 
 League history:
 

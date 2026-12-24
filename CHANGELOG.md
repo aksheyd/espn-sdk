@@ -4,6 +4,8 @@
 
 Added:
 
+- `models().current_week()`, and `current_week()` in Rust: the season and week ESPN is in now. `game_body()` returns the raw body. No league needed.
+- `Client.stat_names()` in Python, `Client.statNames()` in Node, and `stat_names()` in Rust: the name of every ESPN stat id.
 - Rust: `Client::text` returns the exact JSON text of any `*_body` read.
 - `action` on each `recent_activity` message: `free_agent_added`, `waiver_added`, `dropped`, or `traded`.
 - Player stats, projections, and player cards on a public client, with no league and no cookies. `with_scoring` picks ESPN's PPR (the default) or standard scoring.
@@ -11,12 +13,12 @@ Added:
 
 Fixed:
 
+- A player `name` with an accent, such as `Piñeiro`, matched nobody.
 - `nfl_scoreboard` and `nfl_scoreboard_body` failed with `DECODE` on any window with an upcoming game, because ESPN sends an empty score before kickoff. In the model, `score` is now null until then.
 - Python and Node: every `*_body` read now returns the exact text ESPN sent. Before, the body was written out again, which added empty fields, turned `4` into `4.0`, and could change the last digit of a decimal.
 - Stat names. In 0.2.1 and earlier, most kicking and defense stats, and some passing, rushing, and receiving ones, had the wrong name. Sacks were called a missed field goal. This changes `stat` in the scoring items of `client.models().league()`, and `Stat` in Rust. Stat ids and the `*_body` reads were always right.
 - Every stat id ESPN uses, 0 to 234, now has a name.
 - A joined player read no longer stops early when ESPN sends a broken row on a full page.
-
 - Trade proposals. The SDK asked ESPN for `TRADE_PROPOSE`, which ESPN rejects. The type is `TRADE_PROPOSAL`. In Rust it is now `TransactionType::TradeProposal`.
 - Every transaction type ESPN accepts now has a name, such as `DRAFT` and `ROSTER`, instead of `Unknown`.
 - `recent_activity` put the team that dropped a player in `to_team_id`, and could put a lineup slot in `from_team_id`. A drop now has only `from_team_id`.

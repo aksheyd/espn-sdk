@@ -57,6 +57,13 @@ for (const player of await models.freeAgents(2025, 13)) {
 - Fields the model leaves out are only in the body. Use the `*Body` read for those.
 - Cookies, proxy, and retry settings are shared with the client.
 
+`stats` is keyed by ESPN stat id, here and in the raw body. `Client.statNames()` turns ids into names:
+
+```typescript
+const names = Client.statNames();
+const named = Object.fromEntries(Object.entries(line.stats).map(([id, value]) => [names[id] ?? id, value]));
+```
+
 ## Reads
 
 ```typescript
@@ -85,11 +92,21 @@ const seasons = JSON.parse(await c.historyStandingsBody());
 
 const pub = Client.publicClient();
 const games = JSON.parse(await pub.nflScoreboardBody(20251130, 20251201));
+const game = JSON.parse(await pub.gameBody());
 const state = JSON.parse(await pub.gameStateBody(2025));
 const active = JSON.parse(await pub.playersWlBody(2025));
 ```
 
 [coverage.md](coverage.md) maps each method to the ESPN view behind it.
+
+## The current week
+
+`currentWeek` returns the season and week ESPN is in now. It needs no league:
+
+```typescript
+const now = await client.models().currentWeek();
+const games = await client.models().scoreboard(now.season, now.scoringPeriod);
+```
 
 ## Choosing players
 

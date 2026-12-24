@@ -30,6 +30,9 @@ def structs():
             found[name] = fields(body, r"    pub (\w+): (.+),")
         for name, body in re.findall(r"^pub enum (\w+) \{\n.*?^    Market \{\n(.*?)^    \}", text, re.S | re.M):
             found[name] = fields(body, r"        (\w+): (.+),")
+    params = (MODELS / "params.rs").read_text()
+    body = re.search(r"^pub struct SeasonWeek \{\n(.*?)^\}", params, re.S | re.M)[1]
+    found["SeasonWeek"] = fields(body, r"    pub (\w+): (.+),")
     return found
 
 

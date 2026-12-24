@@ -7,10 +7,12 @@ use crate::client::{fill_path, map_blocking, obj, one_body, sort_owned, Client, 
 use crate::error::Error;
 use crate::generated::{paging, urls};
 use crate::http::fantasy_filter;
-use crate::models::{GameStateParams, MatchupParams, SeasonParams, StandingsParams, Team};
+use crate::models::{
+    GameStateParams, MatchupParams, SeasonParams, SeasonWeek, StandingsParams, Team,
+};
 use crate::payload;
 use crate::raw::{decode_typed, HistoryBody};
-use crate::wire;
+use crate::wire::{self, require};
 
 fn schedule_filter(key: &'static str, value: Value) -> Result<HeaderMap, Error> {
     fantasy_filter(&obj([(
@@ -115,6 +117,27 @@ impl Client {
             return Err(Error::decode("history body is an empty array"));
         }
         Ok(seasons)
+    }
+
+    /// ESPN's fantasy football game: the season and week it is in now. Needs
+    /// no league, cookies, or season.
+    pub async fn game_body(&self) -> Result<payload::Game, Error> {
+        let url = self.http.fantasy_url(urls::GAME)?;
+        self.decoded(url, None, "game").await
+    }
+
+    /// The season and scoring period ESPN is in now, ready to pass to a week
+    /// read such as [`Client::scoreboard`].
+    pub async fn current_week(&self) -> Result<SeasonWeek, Error> {
+        let game = self.game_body().await?;
+        let period = game
+            .current_season
+            .and_then(|season| season.current_scoring_period)
+            .and_then(|period| period.id);
+        Ok(SeasonWeek::new(
+            require(game.current_season_id, "game.currentSeasonId")?,
+            require(period, "game.currentSeason.currentScoringPeriod.id")?,
+        ))
     }
 
     pub async fn game_state_body(

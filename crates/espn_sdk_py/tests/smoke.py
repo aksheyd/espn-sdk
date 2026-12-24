@@ -53,7 +53,8 @@ async def check_models():
         assert result, method.name
         matches(result, method.returns, method.name)
         results[method.name] = result
-    assert len(results) == 17
+    assert len(results) == 18
+    assert results["current_week"] == {"season": 2026, "scoring_period": 16}
     slots = {row["slot"] for row in results["league"]["roster_slots"]}
     assert "QB" in slots, slots
     assert results["players"][0]["position"] in {"QB", "RB", "WR", "TE", "K", "D/ST"}
@@ -121,6 +122,9 @@ async def main():
         espn_sdk.NetworkError, "CONNECT", None, None, None)
     assert await raised(espn_sdk.Client.public().league_body(2025)) == (
         espn_sdk.InputError, "MISSING_LEAGUE_ID", None, None, None)
+
+    names = espn_sdk.Client.stat_names()
+    assert (names["99"], names["3"], len(names)) == ("def_sack", "pass_yd", 235)
 
     c = client(123456)
     assert json.loads(await c.transactions_body(2025, 1, 1, 1, types=["WAIVER"]))

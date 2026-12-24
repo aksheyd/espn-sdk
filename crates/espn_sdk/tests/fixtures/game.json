@@ -1,0 +1,25 @@
+{
+    "abbrev": "FFL",
+    "active": true,
+    "currentSeason": {
+        "abbrev": "FFL 2026",
+        "active": true,
+        "currentScoringPeriod": {
+            "id": 16
+        },
+        "display": true,
+        "displayOrder": 0,
+        "endDate": 1837580400000,
+        "gameId": 1,
+        "id": 2026,
+        "name": "Fantasy Football 2026",
+        "startDate": 1774422000000
+    },
+    "currentSeasonId": 2026,
+    "display": true,
+    "displayOrder": 1,
+    "id": 1,
+    "name": "Fantasy Football",
+    "proSportAbbrev": "NFL",
+    "proSportName": "football"
+}
