@@ -40,6 +40,17 @@ nfl_game_status:
     - { name: In, wire: in }
     - { name: Post, wire: post }
 
+# The SDK's own names for the sorts ESPN offers.
+player_sort:
+  unknown: null
+  variants:
+    - { name: Owned, wire: owned }
+    - { name: Started, wire: started }
+    - { name: Trending, wire: trending }
+    - { name: SeasonPoints, wire: season_points }
+    - { name: WeekPoints, wire: week_points }
+    - { name: WeekProjection, wire: week_projection }
+
 transaction_type:
   unknown: Unknown
   variants:

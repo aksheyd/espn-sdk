@@ -5,6 +5,7 @@ pub(crate) mod matchup;
 pub(crate) mod nfl;
 pub(crate) mod params;
 pub(crate) mod player;
+pub(crate) mod player_filter;
 pub(crate) mod pro;
 pub(crate) mod team;
 pub(crate) mod transaction;
@@ -25,6 +26,7 @@ pub use params::{
     MAX_TRANSACTION_WEEKS,
 };
 pub use player::{InjuryStatus, Player, PlayerCard, PlayerStatLine, PlayerStatus, Projection};
+pub use player_filter::{PlayerFilter, PlayerSort};
 pub use pro::{ProGame, ProSchedule, ProTeam};
 pub use team::{Record, RosterEntry, Team, TeamRoster};
 pub use transaction::{

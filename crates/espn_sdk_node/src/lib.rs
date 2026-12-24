@@ -4,10 +4,10 @@ mod models;
 use std::sync::{Arc, Mutex, PoisonError};
 
 use espn_sdk_core::{
-    ActivityParams, BoxscoreParams, Client as Core, DraftParams, FreeAgentsParams, GameStateParams,
-    LeagueParams, MatchupParams, MessageBoardParams, NflScoreboardParams, PlayerCardParams,
-    PlayersParams, ProScheduleParams, ProTeamsParams, ProjectionsParams, RosterParams,
-    ScoreboardParams, SeasonParams, StandingsParams, TeamsParams, TransactionsParams,
+    ActivityParams, BoxscoreParams, Client as Core, DraftParams, GameStateParams, LeagueParams,
+    MatchupParams, MessageBoardParams, NflScoreboardParams, PlayerCardParams, PlayersParams,
+    ProScheduleParams, ProTeamsParams, RosterParams, ScoreboardParams, SeasonParams,
+    StandingsParams, TeamsParams, TransactionsParams,
 };
 use napi::bindgen_prelude::*;
 use napi_derive::napi;
@@ -15,6 +15,17 @@ use serde::Serialize;
 
 use crate::errors::{input_err, Code, Read};
 use crate::models::Models;
+
+#[napi(object)]
+pub struct PlayerFilter {
+    pub positions: Option<Vec<String>>,
+    pub nfl_teams: Option<Vec<String>>,
+    pub ids: Option<Vec<i64>>,
+    pub name: Option<String>,
+    #[napi(ts_type = "PlayerSort")]
+    pub sort: Option<String>,
+    pub limit: Option<u32>,
+}
 
 #[derive(Clone)]
 pub(crate) struct Shared(Arc<Mutex<Core>>);
@@ -121,13 +132,13 @@ impl Client {
         season: u16,
         scoring_period: u16,
         offset: u32,
+        filter: Option<PlayerFilter>,
     ) -> Read<String> {
-        json_of(
-            self.inner
-                .core()
-                .players_body(PlayersParams::new(season, scoring_period), offset)
-                .await,
-        )
+        let read = async {
+            let params = players_params(season, scoring_period, filter)?;
+            self.inner.core().players_body(params, offset).await
+        };
+        json_of(read.await)
     }
 
     #[napi(ts_return_type = "Promise<string>")]
@@ -136,13 +147,13 @@ impl Client {
         season: u16,
         scoring_period: u16,
         offset: u32,
+        filter: Option<PlayerFilter>,
     ) -> Read<String> {
-        json_of(
-            self.inner
-                .core()
-                .free_agents_body(FreeAgentsParams::new(season, scoring_period), offset)
-                .await,
-        )
+        let read = async {
+            let params = players_params(season, scoring_period, filter)?;
+            self.inner.core().free_agents_body(params, offset).await
+        };
+        json_of(read.await)
     }
 
     #[napi(ts_return_type = "Promise<string>")]
@@ -151,13 +162,13 @@ impl Client {
         season: u16,
         scoring_period: u16,
         offset: u32,
+        filter: Option<PlayerFilter>,
     ) -> Read<String> {
-        json_of(
-            self.inner
-                .core()
-                .projections_body(ProjectionsParams::new(season, scoring_period), offset)
-                .await,
-        )
+        let read = async {
+            let params = players_params(season, scoring_period, filter)?;
+            self.inner.core().projections_body(params, offset).await
+        };
+        json_of(read.await)
     }
 
     #[napi(ts_return_type = "Promise<string>")]
@@ -372,6 +383,31 @@ fn json_of<T: Serialize>(read: std::result::Result<T, espn_sdk_core::Error>) -> 
             serde_json::to_string(&body).map_err(|_| espn_sdk_core::Error::Request)
         }),
     )
+}
+
+pub(crate) fn players_params(
+    season: u16,
+    scoring_period: u16,
+    filter: Option<PlayerFilter>,
+) -> std::result::Result<PlayersParams, espn_sdk_core::Error> {
+    let params = PlayersParams::new(season, scoring_period);
+    let Some(wanted) = filter else {
+        return Ok(params);
+    };
+    let mut filter = espn_sdk_core::PlayerFilter::new()
+        .position_names(&wanted.positions.unwrap_or_default())?
+        .nfl_team_names(&wanted.nfl_teams.unwrap_or_default())?
+        .ids(wanted.ids.unwrap_or_default());
+    if let Some(name) = wanted.name {
+        filter = filter.name(name);
+    }
+    if let Some(sort) = wanted.sort {
+        filter = filter.sort_name(&sort)?;
+    }
+    if let Some(limit) = wanted.limit {
+        filter = filter.limit(limit);
+    }
+    Ok(params.filter(filter))
 }
 
 pub(crate) fn activity_params(season: u16, limit: Option<u32>) -> ActivityParams {

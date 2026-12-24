@@ -3,6 +3,7 @@ use time::{Date, Month};
 use crate::error::Error;
 use crate::generated::paging;
 use crate::generated::transactions::DEFAULT_TYPES;
+use crate::models::player_filter::PlayerFilter;
 use crate::models::transaction::TransactionType;
 
 /// Inclusive scoring-period span a transactions call may cover.
@@ -67,9 +68,32 @@ impl MatchupParams {
 pub type RosterParams = SeasonWeek;
 pub type ScoreboardParams = SeasonWeek;
 pub type BoxscoreParams = SeasonWeek;
-pub type FreeAgentsParams = SeasonWeek;
-pub type PlayersParams = SeasonWeek;
-pub type ProjectionsParams = SeasonWeek;
+pub type FreeAgentsParams = PlayersParams;
+pub type ProjectionsParams = PlayersParams;
+
+/// Season, scoring period, and an optional [`PlayerFilter`]. Without a filter
+/// a read returns every player ESPN lists, most owned first.
+#[derive(Clone, Debug, Eq, PartialEq)]
+pub struct PlayersParams {
+    pub season: u16,
+    pub scoring_period: u16,
+    pub filter: PlayerFilter,
+}
+
+impl PlayersParams {
+    pub fn new(season: u16, scoring_period: u16) -> Self {
+        Self {
+            season,
+            scoring_period,
+            filter: PlayerFilter::default(),
+        }
+    }
+
+    pub fn filter(mut self, filter: PlayerFilter) -> Self {
+        self.filter = filter;
+        self
+    }
+}
 
 /// Inclusive YYYYMMDD window for the NFL scoreboard. Validated before HTTP.
 #[derive(Clone, Copy, Debug, Eq, PartialEq)]

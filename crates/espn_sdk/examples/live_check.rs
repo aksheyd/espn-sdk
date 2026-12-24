@@ -3,9 +3,10 @@ use std::time::Duration;
 
 use espn_sdk::{
     ActivityParams, BoxscoreParams, Client, DraftParams, Error, FreeAgentsParams, GameStateParams,
-    LeagueParams, MatchupParams, MessageBoardParams, NflScoreboardParams, PlayerCardParams,
-    PlayersParams, ProScheduleParams, ProTeamsParams, ProjectionsParams, RosterParams,
-    ScoreboardParams, SeasonParams, StandingsParams, TeamsParams, TransactionsParams,
+    LeagueParams, LineupSlot, MatchupParams, MessageBoardParams, NflScoreboardParams, Player,
+    PlayerCardParams, PlayerFilter, PlayerSort, PlayersParams, Position, ProScheduleParams,
+    ProTeamsParams, ProjectionsParams, RosterParams, ScoreboardParams, SeasonParams,
+    StandingsParams, TeamsParams, TransactionsParams,
 };
 
 const PAUSE: Duration = Duration::from_millis(750);
@@ -227,6 +228,21 @@ async fn run(report: &mut Report) -> Result<(), String> {
     .await;
     check(report, "models.players", || async {
         client.players(PlayersParams::new(season, week)).await
+    })
+    .await;
+    check(report, "models.players filtered", || async {
+        let filter = PlayerFilter::new()
+            .positions([LineupSlot::RunningBack])
+            .sort(PlayerSort::WeekProjection)
+            .limit(5);
+        let params = PlayersParams::new(season, week).filter(filter);
+        let players = client.players(params).await?;
+        let wanted = |p: &Player| p.position == Some(Position::Rb);
+        if players.len() == 5 && players.iter().all(wanted) {
+            Ok(())
+        } else {
+            Err(Error::InvalidPlayerFilter)
+        }
     })
     .await;
     check(report, "models.free_agents", || async {

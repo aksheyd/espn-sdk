@@ -1,13 +1,13 @@
 mod errors;
 mod models;
+mod params;
 
 use std::sync::{Arc, Mutex};
 
 use espn_sdk_core::{
-    ActivityParams, BoxscoreParams, Client as Core, DraftParams, FreeAgentsParams, GameStateParams,
-    LeagueParams, MatchupParams, MessageBoardParams, NflScoreboardParams, PlayerCardParams,
-    PlayersParams, ProScheduleParams, ProTeamsParams, ProjectionsParams, RosterParams,
-    ScoreboardParams, SeasonParams, StandingsParams, TeamsParams, TransactionsParams,
+    BoxscoreParams, Client as Core, DraftParams, GameStateParams, LeagueParams, MatchupParams,
+    MessageBoardParams, NflScoreboardParams, PlayerCardParams, PlayersParams, ProScheduleParams,
+    ProTeamsParams, RosterParams, ScoreboardParams, SeasonParams, StandingsParams, TeamsParams,
 };
 use pyo3::exceptions::PyRuntimeError;
 use pyo3::prelude::*;
@@ -15,6 +15,7 @@ use serde::Serialize;
 
 use crate::errors::py_err;
 use crate::models::Models;
+use crate::params::{activity_params, player_filter, transactions_params};
 
 type Shared = Arc<Mutex<Core>>;
 
@@ -138,51 +139,81 @@ impl Client {
         })
     }
 
+    #[allow(clippy::too_many_arguments)]
+    #[pyo3(signature = (season, scoring_period, offset, positions=None, nfl_teams=None, ids=None, name=None, sort=None, limit=None))]
     fn players_body<'py>(
         &self,
         py: Python<'py>,
         season: u16,
         scoring_period: u16,
         offset: u32,
+        positions: Option<Vec<String>>,
+        nfl_teams: Option<Vec<String>>,
+        ids: Option<Vec<i64>>,
+        name: Option<String>,
+        sort: Option<String>,
+        limit: Option<u32>,
     ) -> PyResult<Bound<'py, PyAny>> {
         let client = self.clone_core()?;
         pyo3_async_runtimes::tokio::future_into_py(py, async move {
-            let body = client
-                .players_body(PlayersParams::new(season, scoring_period), offset)
-                .await
-                .map_err(py_err)?;
+            let filter =
+                player_filter(positions, nfl_teams, ids, name, sort, limit).map_err(py_err)?;
+            let params = PlayersParams::new(season, scoring_period).filter(filter);
+            let body = client.players_body(params, offset).await.map_err(py_err)?;
             json_of(&body)
         })
     }
 
+    #[allow(clippy::too_many_arguments)]
+    #[pyo3(signature = (season, scoring_period, offset, positions=None, nfl_teams=None, ids=None, name=None, sort=None, limit=None))]
     fn free_agents_body<'py>(
         &self,
         py: Python<'py>,
         season: u16,
         scoring_period: u16,
         offset: u32,
+        positions: Option<Vec<String>>,
+        nfl_teams: Option<Vec<String>>,
+        ids: Option<Vec<i64>>,
+        name: Option<String>,
+        sort: Option<String>,
+        limit: Option<u32>,
     ) -> PyResult<Bound<'py, PyAny>> {
         let client = self.clone_core()?;
         pyo3_async_runtimes::tokio::future_into_py(py, async move {
+            let filter =
+                player_filter(positions, nfl_teams, ids, name, sort, limit).map_err(py_err)?;
+            let params = PlayersParams::new(season, scoring_period).filter(filter);
             let body = client
-                .free_agents_body(FreeAgentsParams::new(season, scoring_period), offset)
+                .free_agents_body(params, offset)
                 .await
                 .map_err(py_err)?;
             json_of(&body)
         })
     }
 
+    #[allow(clippy::too_many_arguments)]
+    #[pyo3(signature = (season, scoring_period, offset, positions=None, nfl_teams=None, ids=None, name=None, sort=None, limit=None))]
     fn projections_body<'py>(
         &self,
         py: Python<'py>,
         season: u16,
         scoring_period: u16,
         offset: u32,
+        positions: Option<Vec<String>>,
+        nfl_teams: Option<Vec<String>>,
+        ids: Option<Vec<i64>>,
+        name: Option<String>,
+        sort: Option<String>,
+        limit: Option<u32>,
     ) -> PyResult<Bound<'py, PyAny>> {
         let client = self.clone_core()?;
         pyo3_async_runtimes::tokio::future_into_py(py, async move {
+            let filter =
+                player_filter(positions, nfl_teams, ids, name, sort, limit).map_err(py_err)?;
+            let params = PlayersParams::new(season, scoring_period).filter(filter);
             let body = client
-                .projections_body(ProjectionsParams::new(season, scoring_period), offset)
+                .projections_body(params, offset)
                 .await
                 .map_err(py_err)?;
             json_of(&body)
@@ -466,25 +497,4 @@ fn espn_sdk(m: &Bound<'_, PyModule>) -> PyResult<()> {
 
 fn json_of<T: Serialize>(value: &T) -> PyResult<String> {
     serde_json::to_string(value).map_err(|_| PyRuntimeError::new_err("body is not JSON"))
-}
-
-pub(crate) fn activity_params(season: u16, limit: Option<u32>) -> ActivityParams {
-    let params = ActivityParams::new(season);
-    match limit {
-        Some(limit) => params.limit(limit),
-        None => params,
-    }
-}
-
-pub(crate) fn transactions_params(
-    season: u16,
-    start: u16,
-    end: u16,
-    types: Option<Vec<String>>,
-) -> Result<TransactionsParams, espn_sdk_core::Error> {
-    let params = TransactionsParams::new(season, start, end);
-    match types {
-        Some(types) => params.type_names(&types),
-        None => Ok(params),
-    }
 }

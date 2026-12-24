@@ -20,6 +20,7 @@ Every failure has a stable `code`, the same in Rust (`Error::code()`), Python (`
 | `INVALID_DATE_WINDOW` | `InputError` | The dates are not a valid YYYYMMDD range. |
 | `INVALID_WEEK_RANGE` | `InputError` | The week range is backwards or longer than a season. |
 | `INVALID_TRANSACTION_TYPE` | `InputError` | A transaction type name is not one the SDK knows. |
+| `INVALID_PLAYER_FILTER` | `InputError` | A player filter names a position, NFL team, or sort the SDK does not know, or has a limit of 0. |
 | `MISSING_LEAGUE_ID` | `InputError` | A league read ran on a public client. |
 | `PAGE_CAP` | `EspnError` | A joined player read stopped at the page limit instead of returning a partial list. |
 

@@ -7,7 +7,6 @@ use tokio::sync::Semaphore;
 use crate::cookies::Cookies;
 use crate::error::Error;
 use crate::generated::paging;
-use crate::generated::slots::PROJECTION_SLOTS;
 use crate::generated::urls;
 use crate::http::Http;
 use crate::models::params::MAX_TRANSACTION_WEEKS;
@@ -18,6 +17,7 @@ use crate::models::{
     ProTeamsParams, Projection, ProjectionsParams, RosterParams, ScoreboardParams, Team,
     TeamRoster, TeamsParams, Transaction, TransactionsParams,
 };
+use crate::raw::{available_filter, everyone_filter, projections_filter};
 use crate::wire;
 
 pub(crate) fn one_body<T>(body: crate::HistoryBody<T>) -> Result<T, Error> {
@@ -220,24 +220,11 @@ impl Client {
     }
 
     pub async fn free_agents(&self, params: FreeAgentsParams) -> Result<Vec<Player>, Error> {
-        let filter = players_filter([
-            (
-                urls::FILTER_STATUS,
-                obj([(
-                    urls::VALUE,
-                    json!([urls::STATUS_FREEAGENT, urls::STATUS_WAIVERS]),
-                )]),
-            ),
-            (urls::LIMIT, json!(self.page_limit)),
-        ]);
-        self.kona_pages(params.season, params.scoring_period, filter)
-            .await
+        self.kona_pages(&params, available_filter()).await
     }
 
     pub async fn players(&self, params: PlayersParams) -> Result<Vec<Player>, Error> {
-        let filter = players_filter([(urls::LIMIT, json!(self.page_limit))]);
-        self.kona_pages(params.season, params.scoring_period, filter)
-            .await
+        self.kona_pages(&params, everyone_filter()).await
     }
 
     pub async fn pro_teams(&self, params: ProTeamsParams) -> Result<Vec<ProTeam>, Error> {
@@ -325,27 +312,7 @@ impl Client {
 
     /// Kona `appliedTotal` for rostered and available QB, RB, WR, TE, D/ST, K.
     pub async fn projections(&self, params: ProjectionsParams) -> Result<Vec<Projection>, Error> {
-        let filter = players_filter([
-            (
-                urls::FILTER_STATUS,
-                obj([(
-                    urls::VALUE,
-                    json!([
-                        urls::STATUS_FREEAGENT,
-                        urls::STATUS_WAIVERS,
-                        urls::STATUS_ONTEAM
-                    ]),
-                )]),
-            ),
-            (
-                urls::FILTER_SLOT_IDS,
-                obj([(urls::VALUE, json!(PROJECTION_SLOTS))]),
-            ),
-            (urls::LIMIT, json!(self.page_limit)),
-        ]);
-        let players = self
-            .kona_pages(params.season, params.scoring_period, filter)
-            .await?;
+        let players = self.kona_pages(&params, projections_filter()).await?;
         Ok(wire::player::projections(
             players,
             params.season,
@@ -368,48 +335,34 @@ impl Client {
 
     async fn kona_pages(
         &self,
-        season: u16,
-        scoring_period: u16,
-        mut filter: Value,
+        params: &PlayersParams,
+        filter: Value,
     ) -> Result<Vec<Player>, Error> {
         let mut out = Vec::new();
         let mut offset: u32 = paging::KONA_EMPTY_OFFSET;
         let mut pages: u32 = 0;
         let mut total: Option<u32> = None;
+        let mut wanted = params.filter.limit.unwrap_or(u32::MAX);
         loop {
-            {
-                let players = filter
-                    .get_mut(urls::FILTER_PLAYERS)
-                    .and_then(Value::as_object_mut)
-                    .ok_or_else(|| Error::decode("kona filter missing players"))?;
-                players.insert(urls::LIMIT.into(), json!(self.page_limit));
-                players.insert(urls::OFFSET.into(), json!(offset));
-            }
+            let limit = wanted.min(self.page_limit);
             let (body, player_count) = self
-                .kona_page_body(season, scoring_period, filter.clone(), offset)
+                .kona_page_body(params, filter.clone(), limit, offset)
                 .await?;
             if let Some(n) = player_count {
                 total = Some(n);
             }
-            let page =
-                map_blocking(move || wire::player::kona_players_from_payload(one_body(body)?))
-                    .await?;
-            let n = u32::try_from(page.len()).unwrap_or(u32::MAX);
+            let body = one_body(body)?;
+            let sent = body.players.as_ref().map_or(0, Vec::len);
+            let n = u32::try_from(sent).unwrap_or(u32::MAX);
+            let page = map_blocking(move || wire::player::kona_players_from_payload(body)).await?;
             pages += 1;
-            if page.is_empty() {
-                break;
-            }
             out.extend(page);
             offset = offset
                 .checked_add(n)
                 .ok_or_else(|| Error::decode("kona offset overflow"))?;
-            if n < self.page_limit {
+            wanted = wanted.saturating_sub(n);
+            if n < limit || wanted == 0 || total.is_some_and(|t| offset >= t) {
                 break;
-            }
-            if let Some(t) = total {
-                if offset >= t {
-                    break;
-                }
             }
             if pages >= self.max_pages {
                 let fetched = u32::try_from(out.len()).unwrap_or(u32::MAX);

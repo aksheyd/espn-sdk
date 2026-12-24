@@ -71,6 +71,20 @@ let card = client.player_card(PlayerCardParams::new(2025, 3139477, 13)).await?;
 let active = client.players_wl_body(espn_sdk::SeasonParams::new(2025)).await?;
 ```
 
+A `PlayerFilter` narrows `players`, `free_agents`, `projections`, and their `*_body` reads. ESPN applies it, so the download is smaller too:
+
+```rust
+use espn_sdk::{FreeAgentsParams, LineupSlot, PlayerFilter, PlayerSort};
+
+let filter = PlayerFilter::new()
+    .positions([LineupSlot::RunningBack])
+    .sort(PlayerSort::WeekProjection)
+    .limit(10);
+let backs = client.free_agents(FreeAgentsParams::new(2025, 13).filter(filter)).await?;
+```
+
+It can also pick by `nfl_teams`, `ids`, and `name`. For a `*_body` read, `limit` is the page size.
+
 Transactions:
 
 ```rust

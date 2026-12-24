@@ -123,9 +123,7 @@ impl Client {
         params: PlayersParams,
         offset: u32,
     ) -> Result<HistoryBody<payload::KonaBody>, Error> {
-        let filter = players_filter([(urls::LIMIT, json!(self.page_limit))]);
-        self.kona_body(params.season, params.scoring_period, filter, offset)
-            .await
+        self.kona_body(&params, everyone_filter(), offset).await
     }
 
     pub async fn free_agents_body(
@@ -133,18 +131,7 @@ impl Client {
         params: FreeAgentsParams,
         offset: u32,
     ) -> Result<HistoryBody<payload::KonaBody>, Error> {
-        let filter = players_filter([
-            (
-                urls::FILTER_STATUS,
-                obj([(
-                    urls::VALUE,
-                    json!([urls::STATUS_FREEAGENT, urls::STATUS_WAIVERS]),
-                )]),
-            ),
-            (urls::LIMIT, json!(self.page_limit)),
-        ]);
-        self.kona_body(params.season, params.scoring_period, filter, offset)
-            .await
+        self.kona_body(&params, available_filter(), offset).await
     }
 
     pub async fn projections_body(
@@ -152,26 +139,7 @@ impl Client {
         params: ProjectionsParams,
         offset: u32,
     ) -> Result<HistoryBody<payload::KonaBody>, Error> {
-        let filter = players_filter([
-            (
-                urls::FILTER_STATUS,
-                obj([(
-                    urls::VALUE,
-                    json!([
-                        urls::STATUS_FREEAGENT,
-                        urls::STATUS_WAIVERS,
-                        urls::STATUS_ONTEAM
-                    ]),
-                )]),
-            ),
-            (
-                urls::FILTER_SLOT_IDS,
-                obj([(urls::VALUE, json!(PROJECTION_SLOTS))]),
-            ),
-            (urls::LIMIT, json!(self.page_limit)),
-        ]);
-        self.kona_body(params.season, params.scoring_period, filter, offset)
-            .await
+        self.kona_body(&params, projections_filter(), offset).await
     }
 
     pub async fn player_card_body(
@@ -322,15 +290,35 @@ impl Client {
         self.typed_history(fetched).await
     }
 
+    /// One page of players, and the number ESPN says match the filter.
     pub(crate) async fn kona_page_body(
         &self,
-        season: u16,
-        scoring_period: u16,
-        filter: Value,
+        params: &PlayersParams,
+        mut filter: Value,
+        limit: u32,
         offset: u32,
     ) -> Result<(HistoryBody<payload::KonaBody>, Option<u32>), Error> {
+        let players = filter
+            .get_mut(urls::FILTER_PLAYERS)
+            .and_then(Value::as_object_mut)
+            .ok_or_else(|| Error::decode("kona filter missing players"))?;
+        params
+            .filter
+            .apply(players, params.season, params.scoring_period)?;
+        players.insert(urls::LIMIT.into(), json!(limit));
+        players.insert(urls::OFFSET.into(), json!(offset));
+        let headers = fantasy_filter(&filter)?;
+        let extra = [(
+            urls::QUERY_SCORING_PERIOD,
+            params.scoring_period.to_string(),
+        )];
         let fetched = self
-            .kona_fetch(season, scoring_period, filter, offset)
+            .fantasy_get(
+                params.season,
+                &[urls::VIEW_KONA_PLAYER_INFO],
+                &extra,
+                Some(headers),
+            )
             .await?;
         let player_count = fetched.player_count;
         let body = self.typed_history(fetched).await?;
@@ -353,41 +341,15 @@ impl Client {
         self.typed_history(fetched).await
     }
 
-    async fn kona_fetch(
-        &self,
-        season: u16,
-        scoring_period: u16,
-        mut filter: Value,
-        offset: u32,
-    ) -> Result<Fetched, Error> {
-        let players = filter
-            .get_mut(urls::FILTER_PLAYERS)
-            .and_then(Value::as_object_mut)
-            .ok_or_else(|| Error::decode("kona filter missing players"))?;
-        players.insert(urls::LIMIT.into(), json!(self.page_limit));
-        players.insert(urls::OFFSET.into(), json!(offset));
-        let headers = fantasy_filter(&filter)?;
-        let extra = [(urls::QUERY_SCORING_PERIOD, scoring_period.to_string())];
-        self.fantasy_get(
-            season,
-            &[urls::VIEW_KONA_PLAYER_INFO],
-            &extra,
-            Some(headers),
-        )
-        .await
-    }
-
     async fn kona_body(
         &self,
-        season: u16,
-        scoring_period: u16,
+        params: &PlayersParams,
         filter: Value,
         offset: u32,
     ) -> Result<HistoryBody<payload::KonaBody>, Error> {
-        let fetched = self
-            .kona_fetch(season, scoring_period, filter, offset)
-            .await?;
-        self.typed_history(fetched).await
+        let limit = params.filter.limit.unwrap_or(self.page_limit);
+        let (body, _) = self.kona_page_body(params, filter, limit, offset).await?;
+        Ok(body)
     }
 
     async fn season_body(&self, season: u16) -> Result<payload::SeasonBody, Error> {
@@ -405,6 +367,40 @@ impl Client {
             .await
             .map_err(|_| Error::Request)?
     }
+}
+
+pub(crate) fn everyone_filter() -> Value {
+    players_filter([])
+}
+
+pub(crate) fn available_filter() -> Value {
+    players_filter([(
+        urls::FILTER_STATUS,
+        obj([(
+            urls::VALUE,
+            json!([urls::STATUS_FREEAGENT, urls::STATUS_WAIVERS]),
+        )]),
+    )])
+}
+
+pub(crate) fn projections_filter() -> Value {
+    players_filter([
+        (
+            urls::FILTER_STATUS,
+            obj([(
+                urls::VALUE,
+                json!([
+                    urls::STATUS_FREEAGENT,
+                    urls::STATUS_WAIVERS,
+                    urls::STATUS_ONTEAM
+                ]),
+            )]),
+        ),
+        (
+            urls::FILTER_SLOT_IDS,
+            obj([(urls::VALUE, json!(PROJECTION_SLOTS))]),
+        ),
+    ])
 }
 
 fn history_body<T: DeserializeOwned>(value: Value, history: bool) -> Result<HistoryBody<T>, Error> {
